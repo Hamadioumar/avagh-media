@@ -107,150 +107,246 @@ export class ServicesComponent implements OnInit {
       ar: [
         {
           id: 1,
-          title: 'الإعلام والإنتاج',
-          description: 'إنتاج محتوى إعلامي احترافي، وثائقيات، وأفلام ترويجية عالية الجودة تحكي قصتك بطريقة مؤثرة.',
-          icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z',
+          title: 'تصميم الهويات البصرية',
+          description: 'ابتكار هوية متكاملة تشمل بطاقات الأعمال، المراسلات الرسمية، الأظرف، البوسترات، وسائر المطبوعات المؤسسية.',
+          icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01',
           features: [
-            'إنتاج فيديوهات ترويجية',
-            'الوثائقيات المؤسسية',
-            'تغطية الأحداث المباشرة',
-            'المونتاج والإخراج'
+            'تصميم الشعارات',
+            'بطاقات الأعمال',
+            'الترويسة والمراسلات',
+            'المطبوعات المؤسسية'
           ],
           metrics: [
-            { value: '50+', label: 'فيديو منتج' },
-            { value: '15+', label: 'وثائقي' }
+            { value: '200+', label: 'هوية مصممة' },
+            { value: '98%', label: 'رضا العملاء' }
           ]
         },
         {
           id: 2,
-          title: 'التسويق والإعلان',
-          description: 'استراتيجيات تسويقية رقمية مبتكرة وحملات إعلانية مؤثرة لبناء علامتك التجارية وتحقيق أهدافك.',
-          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z',
+          title: 'المحتوى الرقمي',
+          description: 'إعداد قوالب ومنشورات عصرية تواكب توجهات المنصات الاجتماعية وتُبرز هوية العلامة.',
+          icon: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z',
           features: [
-            'استراتيجية التسويق الرقمي',
-            'إدارة منصات التواصل',
-            'تصميم الحملات الإعلانية',
-            'تطوير الهوية البصرية'
+            'تصميم منشورات السوشيال ميديا',
+            'استراتيجيات النشر',
+            'إدارة المحتوى',
+            'تعزيز التفاعل'
           ],
           metrics: [
-            { value: '25+', label: 'حملة ناجحة' },
-            { value: '100K+', label: 'متابع وصلنا إليه' }
+            { value: '500+', label: 'محتوى منشور' },
+            { value: '150K+', label: 'متابع' }
           ]
         },
         {
           id: 3,
-          title: 'العلاقات العامة',
-          description: 'إدارة الصورة المؤسسية والتواصل الفعال مع الجمهور ووسائل الإعلام لبناء سمعة قوية ومستدامة.',
-          icon: 'M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z',
+          title: 'التصميم الغرافيكي والفيديو',
+          description: 'إنتاج مواد بصرية متميزة من نصوص وصور وفيديوهات تُجسّد هوية العلامة وتوصل رسالتها بفعالية.',
+          icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z',
           features: [
-            'إدارة الأزمات والسمعة',
-            'العلاقات الإعلامية',
-            'تنظيم الفعاليات',
-            'التواصل المؤسسي'
+            'تصميم جرافيكي احترافي',
+            'فيديو غرافيك',
+            'رسوم متحركة',
+            'مواد دعائية'
           ],
           metrics: [
-            { value: '30+', label: 'فعالية نُظمت' },
-            { value: '95%', label: 'رضا العملاء' }
+            { value: '300+', label: 'فيديو منتج' },
+            { value: '50+', label: 'حملة إعلانية' }
+          ]
+        },
+        {
+          id: 4,
+          title: 'الإنتاج الإعلامي',
+          description: 'إعداد وإنتاج تقارير ومواد إخبارية مهنية، محتويات تسويقية، ومواد دعائية سياسية وانتخابية مصممة بإبداع.',
+          icon: 'M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z',
+          features: [
+            'تقارير إخبارية',
+            'محتويات تسويقية',
+            'مواد دعائية سياسية',
+            'تغطية احترافية'
+          ],
+          metrics: [
+            { value: '100+', label: 'تقرير إعلامي' },
+            { value: '30+', label: 'حملة انتخابية' }
+          ]
+        },
+        {
+          id: 5,
+          title: 'الاستشارات الإعلامية',
+          description: 'تصميم استراتيجيات إعلامية، إدارة العلاقات العامة، تنظيم الفعاليات، وإجراء استطلاعات الرأي.',
+          icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
+          features: [
+            'استراتيجيات إعلامية',
+            'إدارة العلاقات العامة',
+            'تنظيم الفعاليات',
+            'استطلاعات الرأي'
+          ],
+          metrics: [
+            { value: '50+', label: 'فعالية منظمة' },
+            { value: '20+', label: 'استشارة استراتيجية' }
           ]
         }
       ],
       en: [
         {
           id: 1,
-          title: 'Media & Production',
-          description: 'Professional media content production, documentaries, and high-quality promotional films that tell your story in an impactful way.',
-          icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z',
+          title: 'Visual Identity Design',
+          description: 'Creating comprehensive identity including business cards, official correspondence, envelopes, posters, and all corporate prints.',
+          icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01',
           features: [
-            'Promotional video production',
-            'Corporate documentaries',
-            'Live event coverage',
-            'Editing & post-production'
+            'Logo Design',
+            'Business Cards',
+            'Letterhead & Correspondence',
+            'Corporate Prints'
           ],
           metrics: [
-            { value: '50+', label: 'Videos produced' },
-            { value: '15+', label: 'Documentaries' }
+            { value: '200+', label: 'Identities Designed' },
+            { value: '98%', label: 'Client Satisfaction' }
           ]
         },
         {
           id: 2,
-          title: 'Marketing & Advertising',
-          description: 'Innovative digital marketing strategies and impactful advertising campaigns to build your brand and achieve your goals.',
-          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z',
+          title: 'Digital Content',
+          description: 'Creating modern templates and posts that align with social media trends and highlight brand identity.',
+          icon: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z',
           features: [
-            'Digital marketing strategy',
-            'Social media management',
-            'Advertising campaign design',
-            'Brand identity development'
+            'Social Media Post Design',
+            'Publishing Strategies',
+            'Content Management',
+            'Engagement Enhancement'
           ],
           metrics: [
-            { value: '25+', label: 'Successful campaigns' },
-            { value: '100K+', label: 'People reached' }
+            { value: '500+', label: 'Content Published' },
+            { value: '150K+', label: 'Followers' }
           ]
         },
         {
           id: 3,
-          title: 'Public Relations',
-          description: 'Corporate image management and effective communication with audiences and media to build a strong and sustainable reputation.',
-          icon: 'M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z',
+          title: 'Graphic & Video Design',
+          description: 'Producing distinctive visual materials from texts, images, and videos that embody brand identity and effectively convey messages.',
+          icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z',
           features: [
-            'Crisis & reputation management',
-            'Media relations',
-            'Event organization',
-            'Corporate communication'
+            'Professional Graphic Design',
+            'Video Graphics',
+            'Motion Graphics',
+            'Promotional Materials'
           ],
           metrics: [
-            { value: '30+', label: 'Events organized' },
-            { value: '95%', label: 'Client satisfaction' }
+            { value: '300+', label: 'Videos Produced' },
+            { value: '50+', label: 'Ad Campaigns' }
+          ]
+        },
+        {
+          id: 4,
+          title: 'Media Production',
+          description: 'Preparing and producing professional reports and news materials, marketing content, and creatively designed political and electoral promotional materials.',
+          icon: 'M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z',
+          features: [
+            'News Reports',
+            'Marketing Content',
+            'Political Promotional Materials',
+            'Professional Coverage'
+          ],
+          metrics: [
+            { value: '100+', label: 'Media Reports' },
+            { value: '30+', label: 'Electoral Campaigns' }
+          ]
+        },
+        {
+          id: 5,
+          title: 'Media Consulting',
+          description: 'Designing media strategies, managing public relations, organizing events, and conducting opinion polls.',
+          icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
+          features: [
+            'Media Strategies',
+            'Public Relations Management',
+            'Event Organization',
+            'Opinion Polls'
+          ],
+          metrics: [
+            { value: '50+', label: 'Events Organized' },
+            { value: '20+', label: 'Strategic Consultations' }
           ]
         }
       ],
       fr: [
         {
           id: 1,
-          title: 'Médias & Production',
-          description: 'Production de contenu médiatique professionnel, documentaires et films promotionnels de haute qualité qui racontent votre histoire de manière percutante.',
-          icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z',
+          title: 'Design d\'Identité Visuelle',
+          description: 'Création d\'une identité complète incluant cartes de visite, correspondance officielle, enveloppes, affiches et toutes publications corporatives.',
+          icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01',
           features: [
-            'Production vidéos promotionnelles',
-            'Documentaires corporatifs',
-            'Couverture événements live',
-            'Montage & post-production'
+            'Design de Logo',
+            'Cartes de Visite',
+            'En-tête & Correspondance',
+            'Publications Corporatives'
           ],
           metrics: [
-            { value: '50+', label: 'Vidéos produites' },
-            { value: '15+', label: 'Documentaires' }
+            { value: '200+', label: 'Identités Conçues' },
+            { value: '98%', label: 'Satisfaction Clients' }
           ]
         },
         {
           id: 2,
-          title: 'Marketing & Publicité',
-          description: 'Stratégies marketing digitales innovantes et campagnes publicitaires percutantes pour construire votre marque et atteindre vos objectifs.',
-          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z',
+          title: 'Contenu Numérique',
+          description: 'Création de modèles et publications modernes alignés sur les tendances des réseaux sociaux et mettant en valeur l\'identité de marque.',
+          icon: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z',
           features: [
-            'Stratégie marketing digital',
-            'Gestion réseaux sociaux',
-            'Design campagnes publicitaires',
-            'Développement identité marque'
+            'Design Publications Réseaux Sociaux',
+            'Stratégies de Publication',
+            'Gestion de Contenu',
+            'Amélioration Engagement'
           ],
           metrics: [
-            { value: '25+', label: 'Campagnes réussies' },
-            { value: '100K+', label: 'Personnes touchées' }
+            { value: '500+', label: 'Contenus Publiés' },
+            { value: '150K+', label: 'Abonnés' }
           ]
         },
         {
           id: 3,
-          title: 'Relations Publiques',
-          description: 'Gestion de l\'image corporate et communication efficace avec les audiences et médias pour construire une réputation forte et durable.',
-          icon: 'M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z',
+          title: 'Design Graphique & Vidéo',
+          description: 'Production de matériaux visuels distinctifs à partir de textes, images et vidéos incarnant l\'identité de marque et transmettant efficacement les messages.',
+          icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z',
           features: [
-            'Gestion crises & réputation',
-            'Relations médias',
-            'Organisation événements',
-            'Communication corporate'
+            'Design Graphique Professionnel',
+            'Motion Graphics',
+            'Animations',
+            'Matériel Promotionnel'
           ],
           metrics: [
-            { value: '30+', label: 'Événements organisés' },
-            { value: '95%', label: 'Satisfaction clients' }
+            { value: '300+', label: 'Vidéos Produites' },
+            { value: '50+', label: 'Campagnes Publicitaires' }
+          ]
+        },
+        {
+          id: 4,
+          title: 'Production Médiatique',
+          description: 'Préparation et production de rapports et matériaux d\'actualité professionnels, contenus marketing et matériel promotionnel politique et électoral créatif.',
+          icon: 'M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z',
+          features: [
+            'Reportages',
+            'Contenu Marketing',
+            'Matériel Promotionnel Politique',
+            'Couverture Professionnelle'
+          ],
+          metrics: [
+            { value: '100+', label: 'Reportages Médias' },
+            { value: '30+', label: 'Campagnes Électorales' }
+          ]
+        },
+        {
+          id: 5,
+          title: 'Conseil en Communication',
+          description: 'Conception de stratégies médiatiques, gestion des relations publiques, organisation d\'événements et réalisation de sondages d\'opinion.',
+          icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
+          features: [
+            'Stratégies Médiatiques',
+            'Gestion Relations Publiques',
+            'Organisation Événements',
+            'Sondages d\'Opinion'
+          ],
+          metrics: [
+            { value: '50+', label: 'Événements Organisés' },
+            { value: '20+', label: 'Consultations Stratégiques' }
           ]
         }
       ]
@@ -300,9 +396,11 @@ export class ServicesComponent implements OnInit {
 
   getIconClass(serviceId: number): string {
     const classes = {
-      1: 'media-icon',
-      2: 'marketing-icon',
-      3: 'pr-icon'
+      1: 'identity-icon',
+      2: 'digital-icon',
+      3: 'graphic-icon',
+      4: 'media-icon',
+      5: 'consulting-icon'
     };
     return classes[serviceId as keyof typeof classes] || '';
   }

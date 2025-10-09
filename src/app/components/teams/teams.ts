@@ -6,18 +6,9 @@ interface TeamMember {
   id: number;
   name: string;
   position: string;
-  experience: string;
-  bio: string;
-  image: string;
-  specialties: string[];
-  skills: string[];
-  achievements: string[];
+  department: string;
+  gender: 'male' | 'female';
   isFeatured: boolean;
-  socialLinks?: {
-    linkedin?: string;
-    twitter?: string;
-    github?: string;
-  };
 }
 
 @Component({
@@ -36,117 +27,174 @@ interface TeamMember {
       
       <div class="container">
         <header class="section-header" [attr.data-aos]="'fade-up'">
-          <h2 id="teams-title" class="section-title">{{ translate('teams.title') }}</h2>
-          <p class="section-subtitle">{{ translate('teams.subtitle') }}</p>
+          <h2 id="teams-title" class="section-title">{{ getOurTeamsText() }}</h2>
         </header>
         
-        <!-- Team Grid -->
-        <div class="team-grid" role="list">
-          <article 
-            class="team-member" 
-            [class.featured]="member.isFeatured"
-            *ngFor="let member of getLocalizedTeamMembers(); trackBy: trackByMember; index as i"
-            [attr.data-aos]="'fade-up'"
-            [attr.data-aos-delay]="i * 200"
-            role="listitem">
-            
-            <div class="member-card">
-              <!-- Image Section -->
-              <div class="member-image-container">
-                <div class="member-image">
-                  <img 
-                    [src]="member.image" 
-                    [alt]="getMemberAltText(member)"
-                    loading="lazy"
-                  />
-                  <div class="image-overlay">
-                    <div class="social-links">
-                      <a 
-                        *ngIf="member.socialLinks?.linkedin"
-                        class="social-link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        [attr.aria-label]="getSocialLinkLabel('linkedin', member.name)">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                      </a>
-                      <a 
-                        *ngIf="member.socialLinks?.twitter"
-                        class="social-link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        [attr.aria-label]="getSocialLinkLabel('twitter', member.name)">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
-                        </svg>
-                      </a>
-                    </div>
+        <!-- Leadership Section -->
+        <div class="leadership-section" [attr.data-aos]="'fade-up'">
+          <h3 class="department-title">{{ getLeadershipTitle() }}</h3>
+          <div class="team-grid leadership-grid">
+            <article 
+              class="team-member featured" 
+              *ngFor="let member of getLeadershipTeam(); trackBy: trackByMember; index as i"
+              [attr.data-aos]="'fade-up'"
+              [attr.data-aos-delay]="i * 200"
+              role="listitem">
+              
+              <div class="member-card">
+                <div class="member-icon-container">
+                  <div class="member-icon" [attr.data-gender]="member.gender">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" *ngIf="member.gender === 'male'">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" *ngIf="member.gender === 'female'">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                      <circle cx="12" cy="7" r="1" fill="currentColor"/>
+                    </svg>
+                  </div>
+                  <div class="member-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
                   </div>
                 </div>
                 
-                <!-- Featured Badge -->
-                <div class="member-badge" *ngIf="member.isFeatured" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                  </svg>
-                </div>
-              </div>
-              
-              <!-- Content Section -->
-              <div class="member-content">
-                <header class="member-header">
+                <div class="member-content">
                   <h3 class="member-name">{{ member.name }}</h3>
                   <p class="member-position">{{ member.position }}</p>
-                  <p class="member-experience">{{ member.experience }}</p>
-                </header>
-                
-                <div class="member-bio">
-                  <p>{{ member.bio }}</p>
+                  <p class="member-department">{{ member.department }}</p>
                 </div>
-                
-                <!-- Specialties -->
-                <div class="member-specialties" *ngIf="member.specialties.length">
-                  <h4 class="specialties-title">{{ getSpecialtiesTitle() }}</h4>
-                  <ul class="specialties-list" role="list">
-                    <li 
-                      class="specialty-item" 
-                      *ngFor="let specialty of member.specialties; trackBy: trackBySpecialty"
-                      role="listitem">
-                      <span class="specialty-check" aria-hidden="true">✓</span>
-                      <span>{{ specialty }}</span>
-                    </li>
-                  </ul>
-                </div>
-                
-                <!-- Skills -->
-                <div class="member-skills" *ngIf="member.skills.length">
-                  <h4 class="skills-title">{{ getSkillsTitle() }}</h4>
-                  <div class="skills-list">
-                    <span 
-                      class="skill-tag" 
-                      *ngFor="let skill of member.skills; trackBy: trackBySkill">
-                      {{ skill }}
-                    </span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Editorial & Production Section -->
+        <div class="department-section" [attr.data-aos]="'fade-up'">
+          <h3 class="department-title">{{ getEditorialTitle() }}</h3>
+          <div class="team-grid">
+            <article 
+              class="team-member" 
+              *ngFor="let member of getEditorialTeam(); trackBy: trackByMember; index as i"
+              [attr.data-aos]="'fade-up'"
+              [attr.data-aos-delay]="i * 150">
+              
+              <div class="member-card">
+                <div class="member-icon-container">
+                  <div class="member-icon" [attr.data-gender]="member.gender">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" *ngIf="member.gender === 'male'">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" *ngIf="member.gender === 'female'">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                      <circle cx="12" cy="7" r="1" fill="currentColor"/>
+                    </svg>
                   </div>
                 </div>
                 
-                <!-- Achievements -->
-                <div class="member-achievements" *ngIf="member.achievements.length">
-                  <h4 class="achievements-title">{{ getAchievementsTitle() }}</h4>
-                  <ul class="achievements-list" role="list">
-                    <li 
-                      class="achievement-item" 
-                      *ngFor="let achievement of member.achievements; trackBy: trackByAchievement"
-                      role="listitem">
-                      <span class="achievement-icon" aria-hidden="true">🏆</span>
-                      <span>{{ achievement }}</span>
-                    </li>
-                  </ul>
+                <div class="member-content">
+                  <h3 class="member-name">{{ member.name }}</h3>
+                  <p class="member-position">{{ member.position }}</p>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </div>
+        </div>
+
+        <!-- Design & Production Section -->
+        <div class="department-section" [attr.data-aos]="'fade-up'">
+          <h3 class="department-title">{{ getDesignTitle() }}</h3>
+          <div class="team-grid">
+            <article 
+              class="team-member" 
+              *ngFor="let member of getDesignTeam(); trackBy: trackByMember; index as i"
+              [attr.data-aos]="'fade-up'"
+              [attr.data-aos-delay]="i * 150">
+              
+              <div class="member-card">
+                <div class="member-icon-container">
+                  <div class="member-icon" [attr.data-gender]="member.gender">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" *ngIf="member.gender === 'male'">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" *ngIf="member.gender === 'female'">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                      <circle cx="12" cy="7" r="1" fill="currentColor"/>
+                    </svg>
+                  </div>
+                </div>
+                
+                <div class="member-content">
+                  <h3 class="member-name">{{ member.name }}</h3>
+                  <p class="member-position">{{ member.position }}</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Marketing & PR Section -->
+        <div class="department-section" [attr.data-aos]="'fade-up'">
+          <h3 class="department-title">{{ getMarketingTitle() }}</h3>
+          <div class="team-grid">
+            <article 
+              class="team-member" 
+              *ngFor="let member of getMarketingTeam(); trackBy: trackByMember; index as i"
+              [attr.data-aos]="'fade-up'"
+              [attr.data-aos-delay]="i * 150">
+              
+              <div class="member-card">
+                <div class="member-icon-container">
+                  <div class="member-icon" [attr.data-gender]="member.gender">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" *ngIf="member.gender === 'male'">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" *ngIf="member.gender === 'female'">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                      <circle cx="12" cy="7" r="1" fill="currentColor"/>
+                    </svg>
+                  </div>
+                </div>
+                
+                <div class="member-content">
+                  <h3 class="member-name">{{ member.name }}</h3>
+                  <p class="member-position">{{ member.position }}</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Technical & Support Section -->
+        <div class="department-section" [attr.data-aos]="'fade-up'">
+          <h3 class="department-title">{{ getTechnicalTitle() }}</h3>
+          <div class="team-grid">
+            <article 
+              class="team-member" 
+              *ngFor="let member of getTechnicalTeam(); trackBy: trackByMember; index as i"
+              [attr.data-aos]="'fade-up'"
+              [attr.data-aos-delay]="i * 150">
+              
+              <div class="member-card">
+                <div class="member-icon-container">
+                  <div class="member-icon" [attr.data-gender]="member.gender">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" *ngIf="member.gender === 'male'">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" *ngIf="member.gender === 'female'">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                      <circle cx="12" cy="7" r="1" fill="currentColor"/>
+                    </svg>
+                  </div>
+                </div>
+                
+                <div class="member-content">
+                  <h3 class="member-name">{{ member.name }}</h3>
+                  <p class="member-position">{{ member.position }}</p>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
         
         <!-- Join Team CTA -->
@@ -202,212 +250,533 @@ export class TeamsComponent implements OnInit {
   ngOnInit() {
     // Initialize component
   }
+getOurTeamsText(): string {
+  const currentLang = this.languageService.getCurrentLanguage();
+  const texts = {
+    ar: 'فرقنا',
+    en: 'Our Teams',
+    fr: 'Nos équipes'
+  };
+  return texts[currentLang as keyof typeof texts];
+}
 
-  getLocalizedTeamMembers(): TeamMember[] {
+  getLeadershipTeam(): TeamMember[] {
     const currentLang = this.languageService.getCurrentLanguage();
-    const members = {
+    const leadership = {
       ar: [
         {
           id: 1,
-          name: 'أحمدعمري',
-          position: 'مدير الإنتاج',
-          experience: '10+ سنوات خبرة',
-          bio: 'محترف في الإعلام والإنتاج مع خبرة واسعة في إدارة المشاريع الإبداعية وتطوير المحتوى المؤثر.',
-          image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face',
-          specialties: ['إنتاج الفيديو', 'الإخراج', 'إدارة المشاريع'],
-          skills: ['Premiere Pro', 'After Effects', 'إدارة الفريق'],
-          achievements: ['50+ مشروع منجز', 'جائزة أفضل إنتاج'],
-          isFeatured: true,
-          socialLinks: {
-            linkedin: '#',
-            twitter: '#'
-          }
+          name: 'هانيفي دهاه',
+          position: 'المدير التنفيذي',
+          department: 'القيادة التنفيذية',
+          gender: 'male' as const,
+          isFeatured: true
         },
         {
           id: 2,
-          name: 'فاطمة الزهراء',
-          position: 'خبيرة التسويق',
-          experience: '8+ سنوات خبرة',
-          bio: 'متخصصة في التسويق الرقمي واستراتيجيات العلامات التجارية مع شغف لتحويل الأفكار إلى نتائج ملموسة.',
-          image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face',
-          specialties: ['التسويق الرقمي', 'استراتيجية العلامة', 'تحليل البيانات'],
-          skills: ['Google Analytics', 'SEO', 'إدارة الحملات'],
-          achievements: ['25+ حملة ناجحة', 'زيادة المبيعات 300%'],
-          isFeatured: false,
-          socialLinks: {
-            linkedin: '#',
-            twitter: '#'
-          }
+          name: 'عزيزة حسنة',
+          position: 'مدير العمليات',
+          department: 'القيادة التنفيذية',
+          gender: 'female' as const,
+          isFeatured: true
         },
         {
           id: 3,
-          name: 'محمد الشريف',
-          position: 'مصمم جرافيك',
-          experience: '6+ سنوات خبرة',
-          bio: 'مصمم مبدع متخصص في الهوية البصرية وتصميم الواجهات مع عين للتفاصيل وشغف للإبداع.',
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face',
-          specialties: ['التصميم الجرافيكي', 'الهوية البصرية', 'تصميم UI/UX'],
-          skills: ['Photoshop', 'Illustrator', 'Figma'],
-          achievements: ['100+ تصميم', 'جوائز تصميم متعددة'],
-          isFeatured: false,
-          socialLinks: {
-            linkedin: '#',
-            github: '#'
-          }
+          name: 'تيجاني محمد فال',
+          position: 'المدير المالي',
+          department: 'القيادة التنفيذية',
+          gender: 'male' as const,
+          isFeatured: true
+        },
+        {
+          id: 4,
+          name: 'ابتسام محمد',
+          position: 'مساعد تنفيذي / مدير المكتب',
+          department: 'القيادة التنفيذية',
+          gender: 'female' as const,
+          isFeatured: true
         }
       ],
       en: [
         {
           id: 1,
-          name: 'Ahmed Al-Amri',
-          position: 'Production Manager',
-          experience: '10+ Years Experience',
-          bio: 'Media and production professional with extensive experience in managing creative projects and developing impactful content.',
-          image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face',
-          specialties: ['Video Production', 'Direction', 'Project Management'],
-          skills: ['Premiere Pro', 'After Effects', 'Team Leadership'],
-          achievements: ['50+ Projects Completed', 'Best Production Award'],
-          isFeatured: true,
-          socialLinks: {
-            linkedin: '#',
-            twitter: '#'
-          }
+          name: 'Hanevy Dahah',
+          position: 'Chief Executive Officer',
+          department: 'Executive Leadership',
+          gender: 'male' as const,
+          isFeatured: true
         },
         {
           id: 2,
-          name: 'Fatima Al-Zahra',
-          position: 'Marketing Expert',
-          experience: '8+ Years Experience',
-          bio: 'Digital marketing specialist and brand strategist with a passion for turning ideas into tangible results.',
-          image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face',
-          specialties: ['Digital Marketing', 'Brand Strategy', 'Data Analysis'],
-          skills: ['Google Analytics', 'SEO', 'Campaign Management'],
-          achievements: ['25+ Successful Campaigns', '300% Sales Increase'],
-          isFeatured: false,
-          socialLinks: {
-            linkedin: '#',
-            twitter: '#'
-          }
+          name: 'Aziza Hassana',
+          position: 'Chief Operations Officer',
+          department: 'Executive Leadership',
+          gender: 'female' as const,
+          isFeatured: true
         },
         {
           id: 3,
-          name: 'Mohamed Al-Sharif',
-          position: 'Graphic Designer',
-          experience: '6+ Years Experience',
-          bio: 'Creative designer specializing in visual identity and UI/UX design with an eye for detail and passion for innovation.',
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face',
-          specialties: ['Graphic Design', 'Visual Identity', 'UI/UX Design'],
-          skills: ['Photoshop', 'Illustrator', 'Figma'],
-          achievements: ['100+ Designs', 'Multiple Design Awards'],
-          isFeatured: false,
-          socialLinks: {
-            linkedin: '#',
-            github: '#'
-          }
+          name: 'Tijani Mohamed Vall',
+          position: 'Chief Financial Officer',
+          department: 'Executive Leadership',
+          gender: 'male' as const,
+          isFeatured: true
+        },
+        {
+          id: 4,
+          name: 'Ibtissam Mohamed',
+          position: 'Executive Assistant / Office Manager',
+          department: 'Executive Leadership',
+          gender: 'female' as const,
+          isFeatured: true
         }
       ],
       fr: [
         {
           id: 1,
-          name: 'Ahmed Al-Amri',
-          position: 'Directeur de Production',
-          experience: '10+ Ans d\'Expérience',
-          bio: 'Professionnel des médias et de la production avec une vaste expérience dans la gestion de projets créatifs et le développement de contenu percutant.',
-          image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face',
-          specialties: ['Production Vidéo', 'Réalisation', 'Gestion de Projet'],
-          skills: ['Premiere Pro', 'After Effects', 'Leadership d\'Équipe'],
-          achievements: ['50+ Projets Réalisés', 'Prix Meilleure Production'],
-          isFeatured: true,
-          socialLinks: {
-            linkedin: '#',
-            twitter: '#'
-          }
+          name: 'Hanevy Dahah',
+          position: 'Directeur Général',
+          department: 'Direction Exécutive',
+          gender: 'male' as const,
+          isFeatured: true
         },
         {
           id: 2,
-          name: 'Fatima Al-Zahra',
-          position: 'Experte en Marketing',
-          experience: '8+ Ans d\'Expérience',
-          bio: 'Spécialiste du marketing digital et de la stratégie de marque avec une passion pour transformer les idées en résultats tangibles.',
-          image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face',
-          specialties: ['Marketing Digital', 'Stratégie de Marque', 'Analyse de Données'],
-          skills: ['Google Analytics', 'SEO', 'Gestion de Campagnes'],
-          achievements: ['25+ Campagnes Réussies', 'Augmentation des Ventes 300%'],
-          isFeatured: false,
-          socialLinks: {
-            linkedin: '#',
-            twitter: '#'
-          }
+          name: 'Aziza Hassana',
+          position: 'Directrice des Opérations',
+          department: 'Direction Exécutive',
+          gender: 'female' as const,
+          isFeatured: true
         },
         {
           id: 3,
-          name: 'Mohamed Al-Sharif',
-          position: 'Designer Graphique',
-          experience: '6+ Ans d\'Expérience',
-          bio: 'Designer créatif spécialisé dans l\'identité visuelle et le design UI/UX avec un œil pour les détails et une passion pour l\'innovation.',
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face',
-          specialties: ['Design Graphique', 'Identité Visuelle', 'Design UI/UX'],
-          skills: ['Photoshop', 'Illustrator', 'Figma'],
-          achievements: ['100+ Designs', 'Plusieurs Prix de Design'],
-          isFeatured: false,
-          socialLinks: {
-            linkedin: '#',
-            github: '#'
-          }
+          name: 'Tijani Mohamed Vall',
+          position: 'Directeur Financier',
+          department: 'Direction Exécutive',
+          gender: 'male' as const,
+          isFeatured: true
+        },
+        {
+          id: 4,
+          name: 'Ibtissam Mohamed',
+          position: 'Assistant Exécutif / Gestionnaire de Bureau',
+          department: 'Direction Exécutive',
+          gender: 'female' as const,
+          isFeatured: true
         }
       ]
     };
-    return members[currentLang as keyof typeof members];
+    return leadership[currentLang as keyof typeof leadership];
+  }
+
+  getEditorialTeam(): TeamMember[] {
+    const currentLang = this.languageService.getCurrentLanguage();
+    const editorial = {
+      ar: [
+        {
+          id: 5,
+          name: 'محمدي موسى',
+          position: 'مدير المحتوى / مدير التحرير',
+          department: 'التحرير والإنتاج',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 6,
+          name: 'حسين تراد',
+          position: 'منتج تلفزيوني / منتج أول',
+          department: 'التحرير والإنتاج',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 7,
+          name: 'محمد محمد الشيباني',
+          position: 'محرر أخبار',
+          department: 'التحرير والإنتاج',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 8,
+          name: 'مايا أغ غالي',
+          position: 'قسم اللغة الفرنسية',
+          department: 'التحرير والإنتاج',
+          gender: 'female' as const,
+          isFeatured: false
+        },
+        {
+          id: 9,
+          name: 'جبريل',
+          position: 'قسم اللغة الفرنسية',
+          department: 'التحرير والإنتاج',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 10,
+          name: 'نجاح دهاه',
+          position: 'قسم اللغة الإنجليزية',
+          department: 'التحرير والإنتاج',
+          gender: 'female' as const,
+          isFeatured: false
+        }
+      ],
+      en: [
+        {
+          id: 5,
+          name: 'Mouhamdi Moussa',
+          position: 'Head of Content / Editorial Director',
+          department: 'Editorial & Production',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 6,
+          name: 'Houcein Tourad',
+          position: 'TV Producer / Senior Producer',
+          department: 'Editorial & Production',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 7,
+          name: 'Mohamed Mohamed Cheibani',
+          position: 'News Editor',
+          department: 'Editorial & Production',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 8,
+          name: 'Maya Ag Ghali',
+          position: 'French Language Department',
+          department: 'Editorial & Production',
+          gender: 'female' as const,
+          isFeatured: false
+        },
+        {
+          id: 9,
+          name: 'Jibril',
+          position: 'French Language Department',
+          department: 'Editorial & Production',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 10,
+          name: 'Najah Dahah',
+          position: 'English Language Department',
+          department: 'Editorial & Production',
+          gender: 'female' as const,
+          isFeatured: false
+        }
+      ],
+      fr: [
+        {
+          id: 5,
+          name: 'Mouhamdi Moussa',
+          position: 'Chef du Contenu / Directeur Éditorial',
+          department: 'Édition & Production',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 6,
+          name: 'Houcein Tourad',
+          position: 'Producteur TV / Producteur Senior',
+          department: 'Édition & Production',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 7,
+          name: 'Mohamed Mohamed Cheibani',
+          position: 'Rédacteur d\'Actualités',
+          department: 'Édition & Production',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 8,
+          name: 'Maya Ag Ghali',
+          position: 'Département Langue Française',
+          department: 'Édition & Production',
+          gender: 'female' as const,
+          isFeatured: false
+        },
+        {
+          id: 9,
+          name: 'Jibril',
+          position: 'Département Langue Française',
+          department: 'Édition & Production',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 10,
+          name: 'Najah Dahah',
+          position: 'Département Langue Anglaise',
+          department: 'Édition & Production',
+          gender: 'female' as const,
+          isFeatured: false
+        }
+      ]
+    };
+    return editorial[currentLang as keyof typeof editorial];
+  }
+
+  getDesignTeam(): TeamMember[] {
+    const currentLang = this.languageService.getCurrentLanguage();
+    const design = {
+      ar: [
+        {
+          id: 11,
+          name: 'مريم المهدي',
+          position: 'مسؤول قسم التصميم والإنتاج الفني',
+          department: 'التصميم',
+          gender: 'female' as const,
+          isFeatured: false
+        }
+      ],
+      en: [
+        {
+          id: 11,
+          name: 'Marieme Elmehdi',
+          position: 'Head of Design & Artistic Production',
+          department: 'Design',
+          gender: 'female' as const,
+          isFeatured: false
+        }
+      ],
+      fr: [
+        {
+          id: 11,
+          name: 'Marieme Elmehdi',
+          position: 'Chef du Design & Production Artistique',
+          department: 'Design',
+          gender: 'female' as const,
+          isFeatured: false
+        }
+      ]
+    };
+    return design[currentLang as keyof typeof design];
+  }
+
+  getMarketingTeam(): TeamMember[] {
+    const currentLang = this.languageService.getCurrentLanguage();
+    const marketing = {
+      ar: [
+        {
+          id: 12,
+          name: 'حنان شيخنا',
+          position: 'مدير التسويق والاتصال',
+          department: 'التسويق',
+          gender: 'female' as const,
+          isFeatured: false
+        },
+        {
+          id: 13,
+          name: 'مريم تومي',
+          position: 'مسؤول العلاقات العامة',
+          department: 'التسويق',
+          gender: 'female' as const,
+          isFeatured: false
+        },
+        {
+          id: 14,
+          name: 'أحمد',
+          position: 'استراتيجي رقمي / متخصص SEO',
+          department: 'التسويق',
+          gender: 'male' as const,
+          isFeatured: false
+        }
+      ],
+      en: [
+        {
+          id: 12,
+          name: 'Hanan Cheikhne',
+          position: 'Marketing & Communications Manager',
+          department: 'Marketing',
+          gender: 'female' as const,
+          isFeatured: false
+        },
+        {
+          id: 13,
+          name: 'Mariem Towmy',
+          position: 'Public Relations Officer',
+          department: 'Marketing',
+          gender: 'female' as const,
+          isFeatured: false
+        },
+        {
+          id: 14,
+          name: 'Ahmed',
+          position: 'Digital Strategist / SEO Specialist',
+          department: 'Marketing',
+          gender: 'male' as const,
+          isFeatured: false
+        }
+      ],
+      fr: [
+        {
+          id: 12,
+          name: 'Hanan Cheikhne',
+          position: 'Directrice Marketing & Communication',
+          department: 'Marketing',
+          gender: 'female' as const,
+          isFeatured: false
+        },
+        {
+          id: 13,
+          name: 'Mariem Towmy',
+          position: 'Chargée de Relations Publiques',
+          department: 'Marketing',
+          gender: 'female' as const,
+          isFeatured: false
+        },
+        {
+          id: 14,
+          name: 'Ahmed',
+          position: 'Stratège Digital / Spécialiste SEO',
+          department: 'Marketing',
+          gender: 'male' as const,
+          isFeatured: false
+        }
+      ]
+    };
+    return marketing[currentLang as keyof typeof marketing];
+  }
+
+  getTechnicalTeam(): TeamMember[] {
+    const currentLang = this.languageService.getCurrentLanguage();
+    const technical = {
+      ar: [
+        {
+          id: 15,
+          name: 'محمد ولد أحمدو',
+          position: 'مسؤول الدعم اللوجستي والإداري',
+          department: 'الدعم',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 16,
+          name: 'ساتوغي محمد',
+          position: 'مسؤول القسم الفني والتقني',
+          department: 'التقني',
+          gender: 'male' as const,
+          isFeatured: false
+        }
+      ],
+      en: [
+        {
+          id: 15,
+          name: 'Mohamed Ould Ahmedou',
+          position: 'Logistics & Administrative Support Manager',
+          department: 'Support',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 16,
+          name: 'Satugué Mohamed',
+          position: 'Head of Technical Department',
+          department: 'Technical',
+          gender: 'male' as const,
+          isFeatured: false
+        }
+      ],
+      fr: [
+        {
+          id: 15,
+          name: 'Mohamed Ould Ahmedou',
+          position: 'Responsable Support Logistique & Administratif',
+          department: 'Support',
+          gender: 'male' as const,
+          isFeatured: false
+        },
+        {
+          id: 16,
+          name: 'Satugué Mohamed',
+          position: 'Chef du Département Technique',
+          department: 'Technique',
+          gender: 'male' as const,
+          isFeatured: false
+        }
+      ]
+    };
+    return technical[currentLang as keyof typeof technical];
   }
 
   getTeamStats() {
     const currentLang = this.languageService.getCurrentLanguage();
     const stats = {
       ar: [
-        { number: '15+', label: 'خبير محترف' },
-        { number: '50+', label: 'مشروع منجز' },
+        { number: '16+', label: 'خبير محترف' },
+        { number: '100+', label: 'مشروع منجز' },
         { number: '95%', label: 'رضا العملاء' }
       ],
       en: [
-        { number: '15+', label: 'Professional Experts' },
-        { number: '50+', label: 'Projects Completed' },
+        { number: '16+', label: 'Professional Experts' },
+        { number: '100+', label: 'Projects Completed' },
         { number: '95%', label: 'Client Satisfaction' }
       ],
       fr: [
-        { number: '15+', label: 'Experts Professionnels' },
-        { number: '50+', label: 'Projets Réalisés' },
+        { number: '16+', label: 'Experts Professionnels' },
+        { number: '100+', label: 'Projets Réalisés' },
         { number: '95%', label: 'Satisfaction Clients' }
       ]
     };
     return stats[currentLang as keyof typeof stats];
   }
 
-  getSpecialtiesTitle(): string {
+  getLeadershipTitle(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const titles = {
-      ar: 'التخصصات',
-      en: 'Specialties',
-      fr: 'Spécialités'
+      ar: 'القيادة التنفيذية',
+      en: 'Executive Leadership',
+      fr: 'Direction Exécutive'
     };
     return titles[currentLang as keyof typeof titles];
   }
 
-  getSkillsTitle(): string {
+  getEditorialTitle(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const titles = {
-      ar: 'المهارات',
-      en: 'Skills',
-      fr: 'Compétences'
+      ar: 'قسم التحرير والإنتاج الإعلامي',
+      en: 'Editorial & Media Production Department',
+      fr: 'Département Édition & Production Médiatique'
     };
     return titles[currentLang as keyof typeof titles];
   }
 
-  getAchievementsTitle(): string {
+  getDesignTitle(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const titles = {
-      ar: 'الإنجازات',
-      en: 'Achievements',
-      fr: 'Réalisations'
+      ar: 'قسم التصميم والإنتاج الفني',
+      en: 'Design & Artistic Production Department',
+      fr: 'Département Design & Production Artistique'
+    };
+    return titles[currentLang as keyof typeof titles];
+  }
+
+  getMarketingTitle(): string {
+    const currentLang = this.languageService.getCurrentLanguage();
+    const titles = {
+      ar: 'قسم التسويق والعلاقات العامة',
+      en: 'Marketing & Public Relations Department',
+      fr: 'Département Marketing & Relations Publiques'
+    };
+    return titles[currentLang as keyof typeof titles];
+  }
+
+  getTechnicalTitle(): string {
+    const currentLang = this.languageService.getCurrentLanguage();
+    const titles = {
+      ar: 'الدعم الفني واللوجستي',
+      en: 'Technical & Logistics Support',
+      fr: 'Support Technique & Logistique'
     };
     return titles[currentLang as keyof typeof titles];
   }
@@ -425,9 +794,9 @@ export class TeamsComponent implements OnInit {
   getCtaDescription(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const descriptions = {
-      ar: 'كن جزءًا من فريقنا المبدع وساهم في صنع محتوى مؤثر يلامس قلوب الجمهور.',
-      en: 'Be part of our creative team and contribute to making impactful content that touches audiences.',
-      fr: 'Faites partie de notre équipe créative et contribuez à créer un contenu percutant qui touche le public.'
+      ar: 'كن جزءًا من فريقنا المبدع وساهم في صنع محتوى إعلامي مؤثر يلامس قلوب الجمهور.',
+      en: 'Be part of our creative team and contribute to making impactful media content that touches audiences.',
+      fr: 'Faites partie de notre équipe créative et contribuez à créer un contenu médiatique percutant qui touche le public.'
     };
     return descriptions[currentLang as keyof typeof descriptions];
   }
@@ -450,20 +819,6 @@ export class TeamsComponent implements OnInit {
       fr: 'En savoir plus'
     };
     return texts[currentLang as keyof typeof texts];
-  }
-
-  getMemberAltText(member: TeamMember): string {
-    return `${member.name} - ${member.position}`;
-  }
-
-  getSocialLinkLabel(platform: string, name: string): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const labels = {
-      ar: `تابع ${name} على ${platform}`,
-      en: `Follow ${name} on ${platform}`,
-      fr: `Suivez ${name} sur ${platform}`
-    };
-    return labels[currentLang as keyof typeof labels];
   }
 
   getJoinButtonLabel(): string {
@@ -522,18 +877,6 @@ export class TeamsComponent implements OnInit {
 
   trackByMember(index: number, member: TeamMember): number {
     return member.id;
-  }
-
-  trackBySpecialty(index: number, specialty: string): string {
-    return specialty;
-  }
-
-  trackBySkill(index: number, skill: string): string {
-    return skill;
-  }
-
-  trackByAchievement(index: number, achievement: string): string {
-    return achievement;
   }
 
   trackByStat(index: number, stat: any): string {

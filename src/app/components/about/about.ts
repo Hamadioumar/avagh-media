@@ -28,7 +28,7 @@ interface CompanyValue {
           <div class="about-text" [attr.data-aos]="'fade-right'">
             <header>
               <h2 id="about-title" class="about-title">{{ translate('about.title') }}</h2>
-              <p class="about-description">{{ translate('about.description') }}</p>
+              <p class="about-description">{{ getAboutDescription() }}</p>
             </header>
             
             <!-- Company Stats -->
@@ -207,66 +207,76 @@ export class AboutComponent implements OnInit {
     return this.languageService.translate(key);
   }
 
+  getAboutDescription(): string {
+    const currentLang = this.languageService.getCurrentLanguage();
+    const descriptions = {
+      ar: 'آفاق ميديا للإعلام والإعلان، شركة موريتانية رائدة في صناعة المحتوى والخدمات الاتصالية، وحلقة وصل فاعلة بين العلامات التجارية وجمهورها. تقدم منظومة متكاملة من الحلول الإعلامية والإعلانية تشمل الإشهار، الترويج، التخطيط الاتصالي، وتصميم وإدارة صفحات التواصل الاجتماعي.',
+      en: 'AVAGH MEDIA for Media and Advertising, a leading Mauritanian company in content creation and communication services, an effective link between brands and their audience. We offer an integrated system of media and advertising solutions including promotion, planning, and social media management.',
+      fr: 'AVAGH MEDIA pour les Médias et la Publicité, une entreprise mauritanienne leader dans la création de contenu et les services de communication, un lien efficace entre les marques et leur public. Nous offrons un système intégré de solutions médias et publicitaires incluant la promotion, la planification et la gestion des réseaux sociaux.'
+    };
+    return descriptions[currentLang as keyof typeof descriptions];
+  }
+
   getLocalizedStats(): CompanyStat[] {
     const currentLang = this.languageService.getCurrentLanguage();
     const stats = {
       ar: [
         { 
-          number: '50+', 
+          number: '100+', 
           label: 'مشروع منجز',
           description: 'مشاريع متنوعة في الإعلام والتسويق',
           icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
         },
         { 
-          number: '25+', 
+          number: '50+', 
           label: 'عميل راض',
-          description: 'شركات وفقًا لنا ثقتها',
+          description: 'شركات ومؤسسات أوكلت إلينا ثقتها',
           icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
         },
         { 
-          number: '5+', 
+          number: '10+', 
           label: 'سنوات خبرة',
-          description: 'خبرة متراكمة في السوق المحلي',
+          description: 'خبرة متراكمة في السوق المحلي والإقليمي',
           icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'
         }
       ],
       en: [
         { 
-          number: '50+', 
+          number: '100+', 
           label: 'Projects Completed',
           description: 'Diverse projects in media and marketing',
           icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
         },
         { 
-          number: '25+', 
+          number: '50+', 
           label: 'Satisfied Clients',
-          description: 'Companies that trusted us',
+          description: 'Companies and institutions that trusted us',
           icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
         },
         { 
-          number: '5+', 
+          number: '10+', 
           label: 'Years Experience',
-          description: 'Accumulated experience in local market',
+          description: 'Accumulated experience in local and regional markets',
           icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'
         }
       ],
       fr: [
         { 
-          number: '50+', 
+          number: '100+', 
           label: 'Projets Réalisés',
           description: 'Projets diversifiés en médias et marketing',
           icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
         },
         { 
-          number: '25+', 
+          number: '50+', 
           label: 'Clients Satisfaits',
-          description: 'Entreprises qui nous ont fait confiance',
+          description: 'Entreprises et institutions qui nous ont fait confiance',
           icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
         },
         { 
-          number: '5+', 
+          number: '10+', 
           label: 'Années d\'Expérience',
-          description: 'Expérience accumulée sur le marché local',
+          description: 'Expérience accumulée sur les marchés locaux et régionaux',
           icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'
         }
       ]
@@ -279,52 +289,52 @@ export class AboutComponent implements OnInit {
     const values = {
       ar: [
         {
-          title: 'الإبداع',
-          description: 'نؤمن بقوة الأفكار المبتكرة في صنع الفارق',
+          title: 'الإبداع والابتكار',
+          description: 'نجمع بين الخبرة المهنية والرؤية الاستراتيجية لتقديم حلول إعلامية مبتكرة',
           icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z'
         },
         {
-          title: 'الجودة',
-          description: 'التميز في كل تفصيل هو أساس عملنا',
+          title: 'الجودة والاحترافية',
+          description: 'نلتزم بأعلى معايير الجودة في كل مشروع نقدمه لشركائنا',
           icon: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z'
         },
         {
-          title: 'الشراكة',
-          description: 'نبني علاقات طويلة المدى مع عملائنا',
+          title: 'الشراكة الفاعلة',
+          description: 'نبني علاقات طويلة المدى ونساهم في بناء صورة متماسكة لشركائنا',
           icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
         }
       ],
       en: [
         {
-          title: 'Creativity',
-          description: 'We believe in the power of innovative ideas to make a difference',
+          title: 'Creativity & Innovation',
+          description: 'We combine professional expertise with strategic vision to deliver innovative media solutions',
           icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z'
         },
         {
-          title: 'Quality',
-          description: 'Excellence in every detail is the foundation of our work',
+          title: 'Quality & Professionalism',
+          description: 'We commit to the highest quality standards in every project we deliver to our partners',
           icon: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z'
         },
         {
-          title: 'Partnership',
-          description: 'We build long-term relationships with our clients',
+          title: 'Effective Partnership',
+          description: 'We build long-term relationships and contribute to building a cohesive image for our partners',
           icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
         }
       ],
       fr: [
         {
-          title: 'Créativité',
-          description: 'Nous croyons au pouvoir des idées innovantes pour faire la différence',
+          title: 'Créativité & Innovation',
+          description: 'Nous combinons expertise professionnelle et vision stratégique pour offrir des solutions médias innovantes',
           icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z'
         },
         {
-          title: 'Qualité',
-          description: 'L\'excellence dans chaque détail est la base de notre travail',
+          title: 'Qualité & Professionnalisme',
+          description: 'Nous nous engageons aux plus hauts standards de qualité dans chaque projet livré à nos partenaires',
           icon: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z'
         },
         {
-          title: 'Partenariat',
-          description: 'Nous construisons des relations à long terme avec nos clients',
+          title: 'Partenariat Efficace',
+          description: 'Nous construisons des relations à long terme et contribuons à bâtir une image cohérente pour nos partenaires',
           icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
         }
       ]
@@ -336,9 +346,9 @@ export class AboutComponent implements OnInit {
   getVideoTitle(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const titles = {
-      ar: 'اكتشف الاستوديو',
-      en: 'Discover Our Studio',
-      fr: 'Découvrez Notre Studio'
+      ar: 'اكتشف آفاق ميديا',
+      en: 'Discover AVAGH MEDIA',
+      fr: 'Découvrez AVAGH MEDIA'
     };
     return titles[currentLang as keyof typeof titles];
   }
@@ -381,9 +391,9 @@ export class AboutComponent implements OnInit {
   getMissionDescription(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const descriptions = {
-      ar: 'تمكين الشركات والمؤسسات من التواصل الفعال مع جمهورها من خلال حلول إعلامية وتسويقية مبتكرة تعكس هويتها وتحقق أهدافها.',
-      en: 'Empowering companies and institutions to communicate effectively with their audience through innovative media and marketing solutions that reflect their identity and achieve their goals.',
-      fr: 'Permettre aux entreprises et institutions de communiquer efficacement avec leur public grâce à des solutions médiatiques et marketing innovantes qui reflètent leur identité et atteignent leurs objectifs.'
+      ar: 'تقديم حلول إعلامية وإعلانية متكاملة لا تقتصر على الترويج، بل تسهم في بناء صورة متماسكة وراسخة لشركائها في فضاء الإعلام الجديد.',
+      en: 'Providing comprehensive media and advertising solutions that go beyond promotion to contribute to building a cohesive and solid image for our partners in the new media space.',
+      fr: 'Fournir des solutions médias et publicitaires complètes qui vont au-delà de la promotion pour contribuer à construire une image cohérente et solide pour nos partenaires dans le nouvel espace médiatique.'
     };
     return descriptions[currentLang as keyof typeof descriptions];
   }
@@ -401,9 +411,9 @@ export class AboutComponent implements OnInit {
   getVisionDescription(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const descriptions = {
-      ar: 'أن نكون الشريك الأول والموثوق في المجال الإعلامي والتسويقي في موريتانيا والمنطقة، معروفين بإبداعنا وجودتنا والتزامنا بنجاح عملائنا.',
-      en: 'To be the first and trusted partner in the media and marketing field in Mauritania and the region, known for our creativity, quality, and commitment to our clients\' success.',
-      fr: 'Être le partenaire de premier plan et de confiance dans le domaine des médias et du marketing en Mauritanie et dans la région, reconnus pour notre créativité, notre qualité et notre engagement envers le succès de nos clients.'
+      ar: 'أن نكون الشريك الأول والموثوق في المجال الإعلامي والإعلاني في موريتانيا والمنطقة، معروفين بإبداعنا وجودتنا والتزامنا بنجاح شركائنا.',
+      en: 'To be the first and trusted partner in the media and advertising field in Mauritania and the region, known for our creativity, quality, and commitment to our partners\' success.',
+      fr: 'Être le partenaire de premier plan et de confiance dans le domaine des médias et de la publicité en Mauritanie et dans la région, reconnus pour notre créativité, notre qualité et notre engagement envers le succès de nos partenaires.'
     };
     return descriptions[currentLang as keyof typeof descriptions];
   }
@@ -422,9 +432,9 @@ export class AboutComponent implements OnInit {
   getCtaDescription(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const descriptions = {
-      ar: 'دعنا نتعاون لتحويل أفكارك إلى مشاريع ناجحة تحقق أهدافك وتترك أثرًا إيجابيًا.',
-      en: 'Let\'s collaborate to transform your ideas into successful projects that achieve your goals and leave a positive impact.',
-      fr: 'Collaborons pour transformer vos idées en projets réussis qui atteignent vos objectifs et laissent un impact positif.'
+      ar: 'دعنا نتعاون لتحويل أفكارك إلى محتوى إعلامي مؤثر يحقق أهدافك ويترك أثرًا إيجابيًا.',
+      en: 'Let\'s collaborate to transform your ideas into impactful media content that achieves your goals and leaves a positive impact.',
+      fr: 'Collaborons pour transformer vos idées en contenu médiatique percutant qui atteint vos objectifs et laisse un impact positif.'
     };
     return descriptions[currentLang as keyof typeof descriptions];
   }

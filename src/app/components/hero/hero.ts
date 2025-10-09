@@ -122,16 +122,15 @@ export class HeroComponent implements OnInit, OnDestroy {
 
   getAnimatedTitle(): string {
     const title = this.translate('hero.title');
-    // Split into words for potential word-by-word animation
     return title;
   }
 
   getCardTitle(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const titles = {
-      ar: 'إنتاج إعلامي مبتكر',
-      en: 'Innovative Media Production',
-      fr: 'Production médiatique innovante'
+      ar: 'آفاق ميديا للإعلام والإعلان',
+      en: 'AVAGH MEDIA for Media and Advertising',
+      fr: 'AVAGH MEDIA pour les Médias et la Publicité'
     };
     return titles[currentLang as keyof typeof titles];
   }
@@ -139,9 +138,9 @@ export class HeroComponent implements OnInit, OnDestroy {
   getCardDescription(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const descriptions = {
-      ar: 'نحول أفكارك إلى محتوى إعلامي مؤثر باستخدام أحدث التقنيات والإبداع.',
-      en: 'We transform your ideas into impactful media content using cutting-edge technology and creativity.',
-      fr: 'Nous transformons vos idées en contenu médiatique percutant grâce aux dernières technologies et à la créativité.'
+      ar: 'شركة موريتانية رائدة في صناعة المحتوى والخدمات الاتصالية، حلقة وصل فاعلة بين العلامات التجارية وجمهورها.',
+      en: 'A leading Mauritanian company in content creation and communication services, an effective link between brands and their audience.',
+      fr: 'Une entreprise mauritanienne leader dans la création de contenu et les services de communication, un lien efficace entre les marques et leur public.'
     };
     return descriptions[currentLang as keyof typeof descriptions];
   }
@@ -150,19 +149,19 @@ export class HeroComponent implements OnInit, OnDestroy {
     const currentLang = this.languageService.getCurrentLanguage();
     const indicators = {
       ar: [
-        { number: '50+', label: 'مشروع مُنجز' },
-        { number: '25+', label: 'عميل سعيد' },
-        { number: '5+', label: 'سنوات خبرة' }
+        { number: '100+', label: 'مشروع مُنجز' },
+        { number: '50+', label: 'عميل سعيد' },
+        { number: '10+', label: 'سنوات خبرة' }
       ],
       en: [
-        { number: '50+', label: 'Projects Done' },
-        { number: '25+', label: 'Happy Clients' },
-        { number: '5+', label: 'Years Experience' }
+        { number: '100+', label: 'Projects Done' },
+        { number: '50+', label: 'Happy Clients' },
+        { number: '10+', label: 'Years Experience' }
       ],
       fr: [
-        { number: '50+', label: 'Projets Réalisés' },
-        { number: '25+', label: 'Clients Satisfaits' },
-        { number: '5+', label: 'Années d\'Expérience' }
+        { number: '100+', label: 'Projets Réalisés' },
+        { number: '50+', label: 'Clients Satisfaits' },
+        { number: '10+', label: 'Années d\'Expérience' }
       ]
     };
     return indicators[currentLang as keyof typeof indicators];
@@ -174,51 +173,51 @@ export class HeroComponent implements OnInit, OnDestroy {
       ar: [
         { 
           icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z', 
-          label: 'فيديو احترافي', 
+          label: 'إنتاج إعلامي', 
           delay: 0 
         },
         { 
-          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z', 
-          label: 'تسويق رقمي', 
+          icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01', 
+          label: 'هوية بصرية', 
           delay: 200 
         },
         { 
-          icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z', 
-          label: 'أفكار مبتكرة', 
+          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z', 
+          label: 'محتوى رقمي', 
           delay: 400 
         }
       ],
       en: [
         { 
           icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z', 
-          label: 'Professional Video', 
+          label: 'Media Production', 
           delay: 0 
         },
         { 
-          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z', 
-          label: 'Digital Marketing', 
+          icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01', 
+          label: 'Visual Identity', 
           delay: 200 
         },
         { 
-          icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z', 
-          label: 'Creative Ideas', 
+          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z', 
+          label: 'Digital Content', 
           delay: 400 
         }
       ],
       fr: [
         { 
           icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z', 
-          label: 'Vidéo Professionnelle', 
+          label: 'Production Médiatique', 
           delay: 0 
         },
         { 
-          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z', 
-          label: 'Marketing Digital', 
+          icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01', 
+          label: 'Identité Visuelle', 
           delay: 200 
         },
         { 
-          icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z', 
-          label: 'Idées Créatives', 
+          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z', 
+          label: 'Contenu Numérique', 
           delay: 400 
         }
       ]
@@ -229,7 +228,7 @@ export class HeroComponent implements OnInit, OnDestroy {
   scrollToSection(sectionId: string) {
     const element = document.getElementById(sectionId);
     if (element) {
-      const headerHeight = 80; // Account for fixed header
+      const headerHeight = 80;
       const elementPosition = element.offsetTop - headerHeight;
       
       window.scrollTo({
@@ -254,5 +253,4 @@ export class HeroComponent implements OnInit, OnDestroy {
   trackByFeature(index: number, feature: any): string {
     return feature.label;
   }
-
 }

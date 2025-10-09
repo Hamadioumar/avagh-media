@@ -79,7 +79,7 @@ import { Subscription } from 'rxjs';
             </a>
           </li>
           <li role="none">
-            <a href="#team" 
+            <a href="#teams" 
                class="nav-link" 
                role="menuitem"
                [attr.aria-label]="translate('nav.team')">
@@ -229,7 +229,7 @@ import { Subscription } from 'rxjs';
               </a>
             </li>
             <li role="none">
-              <a href="#team" 
+              <a href="#teams" 
                  class="drawer-link" 
                  (click)="closeMenu()" 
                  role="menuitem">
