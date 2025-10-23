@@ -4,7 +4,7 @@
   padding: 8rem 0;
   background: var(--color-background);
   overflow: hidden;
-  
+
   // Enhanced background with theme-aware gradients
   &::before {
     content: '';
@@ -13,17 +13,21 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: 
-      radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
       radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.06) 0%, transparent 50%),
       radial-gradient(circle at 40% 60%, rgba(79, 70, 229, 0.04) 0%, transparent 50%);
     pointer-events: none;
     animation: heroBackground 20s ease-in-out infinite;
   }
-  
+
   @keyframes heroBackground {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
   }
 }
 
@@ -44,15 +48,18 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: 
-    radial-gradient(ellipse at 30% 30%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+  background: radial-gradient(ellipse at 30% 30%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
     radial-gradient(ellipse at 70% 70%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
     radial-gradient(ellipse at 50% 80%, rgba(124, 58, 237, 0.06) 0%, transparent 50%);
   animation: meshRotate 30s linear infinite;
-  
+
   @keyframes meshRotate {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
   }
 }
 
@@ -60,33 +67,48 @@
   position: absolute;
   width: 100%;
   height: 100%;
-  
+
   .floating-element {
     position: absolute;
     width: clamp(6px, 1vw, 10px);
     height: clamp(6px, 1vw, 10px);
-    background: linear-gradient(135deg, 
-      rgba(99, 102, 241, 0.4), 
-      rgba(236, 72, 153, 0.3));
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(236, 72, 153, 0.3));
     border-radius: var(--radius-full);
     animation: floatUpDown 8s ease-in-out infinite;
     filter: blur(1px);
-    
+
     // Dynamic positioning
-    &:nth-child(1) { top: 20%; left: 8%; animation-delay: 0s; }
-    &:nth-child(2) { top: 70%; left: 15%; animation-delay: 2s; }
-    &:nth-child(3) { top: 30%; left: 85%; animation-delay: 4s; }
-    &:nth-child(4) { top: 80%; left: 75%; animation-delay: 6s; }
-  }
-  
-  @keyframes floatUpDown {
-    0%, 100% { 
-      transform: translateY(0px) scale(1); 
-      opacity: 0.4; 
+    &:nth-child(1) {
+      top: 20%;
+      left: 8%;
+      animation-delay: 0s;
     }
-    50% { 
-      transform: translateY(-30px) scale(1.2); 
-      opacity: 0.8; 
+    &:nth-child(2) {
+      top: 70%;
+      left: 15%;
+      animation-delay: 2s;
+    }
+    &:nth-child(3) {
+      top: 30%;
+      left: 85%;
+      animation-delay: 4s;
+    }
+    &:nth-child(4) {
+      top: 80%;
+      left: 75%;
+      animation-delay: 6s;
+    }
+  }
+
+  @keyframes floatUpDown {
+    0%,
+    100% {
+      transform: translateY(0px) scale(1);
+      opacity: 0.4;
+    }
+    50% {
+      transform: translateY(-30px) scale(1.2);
+      opacity: 0.8;
     }
   }
 }
@@ -98,7 +120,7 @@
   padding: 0 var(--space-xl);
   position: relative;
   z-index: 2;
-  
+
   @media (max-width: 768px) {
     margin-bottom: var(--space-2xl);
     padding: 0 var(--space-md);
@@ -112,11 +134,11 @@
   line-height: var(--line-height-tight);
   margin-bottom: 0;
   color: var(--color-text-primary);
-  
+
   background: linear-gradient(
-    135deg, 
-    var(--color-primary) 0%, 
-    var(--color-secondary) 40%, 
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-secondary) 40%,
     var(--color-accent) 80%
   );
   background-size: 300% 300%;
@@ -124,10 +146,15 @@
   -webkit-background-clip: text;
   color: transparent;
   animation: titleGradient 6s ease-in-out infinite;
-  
+
   @keyframes titleGradient {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
   }
 }
 
@@ -137,7 +164,7 @@
   margin-top: 4rem;
   position: relative;
   z-index: 2;
-  
+
   @media (max-width: 768px) {
     margin-top: 3rem;
   }
@@ -214,11 +241,70 @@
 
 // Member card styling
 .team-member {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.member-image-container {
   width: 100%;
+  height: 280px;
+  border-radius: var(--radius-2xl);
+  overflow: visible; // Changed from hidden to visible
+  background: var(--color-surface);
+  position: relative;
+  margin-bottom: 1.5rem;
 }
 
-// Enhanced Member Card with glass morphism
+.member-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-2xl);
+  transition: transform var(--timing-normal) var(--easing-smooth);
+}
+
+.team-member:hover .member-image {
+  transform: scale(1.05);
+}
+
+.member-info {
+  text-align: center;
+}
+
+.member-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.member-position {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.member-department {
+  font-size: 0.875rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.member-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+  animation: pulse 2s infinite;
+}
 .member-card {
   background: var(--glass-background);
   backdrop-filter: var(--glass-backdrop);
@@ -235,17 +321,17 @@
   align-items: center;
   text-align: center;
   padding: 2rem;
-  
+
   &:hover {
     transform: translateY(-8px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
     border-color: var(--color-primary);
-    
+
     .member-icon {
       transform: scale(1.1) rotate(5deg);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     }
-    
+
     .member-badge {
       transform: scale(1.1) rotate(10deg);
     }
@@ -275,16 +361,16 @@
     transition: all 0.3s ease;
   }
 
-  &[data-gender="male"] {
-    background: linear-gradient(135deg, #4F46E5, #7C3AED);
+  &[data-gender='male'] {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
 
     svg {
       color: white;
     }
   }
 
-  &[data-gender="female"] {
-    background: linear-gradient(135deg, #EC4899, #F472B6);
+  &[data-gender='female'] {
+    background: linear-gradient(135deg, #ec4899, #f472b6);
 
     svg {
       color: white;
@@ -299,7 +385,7 @@
   right: -8px;
   width: 32px;
   height: 32px;
-  background: linear-gradient(135deg, #F59E0B, #EF4444);
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -316,7 +402,8 @@
 }
 
 @keyframes pulse {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
   }
   50% {
@@ -341,6 +428,10 @@
     color: var(--color-text-secondary);
     margin-bottom: 0.25rem;
     line-height: 1.5;
+  }
+
+  .team-member.featured {
+    // Inherits all the same styles
   }
 
   .member-department {
@@ -382,7 +473,7 @@
   position: relative;
   overflow: hidden;
   z-index: 2;
-  
+
   &::before {
     content: '';
     position: absolute;
@@ -390,18 +481,16 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, 
-      rgba(99, 102, 241, 0.03), 
-      rgba(236, 72, 153, 0.02));
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.03), rgba(236, 72, 153, 0.02));
     border-radius: var(--radius-3xl);
   }
-  
+
   @media (max-width: 968px) {
     text-align: center;
     padding: var(--space-2xl) var(--space-xl);
     margin: 3rem var(--space-md) 0;
   }
-  
+
   @media (max-width: 640px) {
     padding: var(--space-xl) var(--space-lg);
     margin: 2rem var(--space-sm) 0;
@@ -411,19 +500,19 @@
 .cta-content {
   position: relative;
   z-index: 2;
-  
+
   .cta-title {
     font-size: clamp(2rem, 4vw, 2.5rem);
     font-weight: var(--font-weight-extrabold);
     color: var(--color-text-primary);
     margin-bottom: var(--space-md);
     line-height: var(--line-height-tight);
-    
+
     @media (max-width: 640px) {
       font-size: var(--font-size-2xl);
     }
   }
-  
+
   .cta-description {
     font-size: var(--font-size-lg);
     color: var(--color-text-secondary);
@@ -438,11 +527,11 @@
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-lg);
   margin-bottom: var(--space-xl);
-  
+
   @media (max-width: 640px) {
     gap: var(--space-md);
   }
-  
+
   @media (max-width: 480px) {
     grid-template-columns: 1fr;
     gap: var(--space-sm);
@@ -456,13 +545,13 @@
   border: 1px solid var(--color-border-secondary);
   border-radius: var(--radius-xl);
   transition: all var(--timing-fast) var(--easing-smooth);
-  
+
   &:hover {
     background: var(--color-surface-hover);
     border-color: var(--color-primary);
     transform: translateY(-2px);
   }
-  
+
   .stat-number {
     display: block;
     font-size: var(--font-size-2xl);
@@ -472,12 +561,12 @@
     -webkit-background-clip: text;
     color: transparent;
     margin-bottom: var(--space-xs);
-    
+
     @media (max-width: 640px) {
       font-size: var(--font-size-xl);
     }
   }
-  
+
   .stat-label {
     display: block;
     font-size: var(--font-size-sm);
@@ -487,7 +576,7 @@
     letter-spacing: 0.05em;
     line-height: var(--line-height-tight);
   }
-  
+
   @media (max-width: 640px) {
     padding: var(--space-md);
   }
@@ -500,7 +589,7 @@
   position: relative;
   z-index: 2;
   justify-content: center;
-  
+
   @media (max-width: 640px) {
     flex-direction: column;
     align-items: center;
@@ -523,17 +612,17 @@
   text-decoration: none;
   position: relative;
   overflow: hidden;
-  
+
   svg {
     width: 20px;
     height: 20px;
     transition: transform var(--timing-normal) var(--easing-smooth);
   }
-  
+
   &:focus-visible {
     box-shadow: 0 0 0 3px var(--color-primary-light);
   }
-  
+
   @media (max-width: 640px) {
     width: 100%;
     max-width: 300px;
@@ -545,17 +634,18 @@
   background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
   color: var(--color-text-inverse);
   box-shadow: var(--shadow-lg);
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: linear-gradient(135deg, var(--color-primary-hover), var(--color-secondary-hover));
     transform: translateY(-3px);
     box-shadow: var(--shadow-xl);
-    
+
     svg {
       transform: translateX(4px);
     }
   }
-  
+
   &:active {
     transform: translateY(-1px);
   }
@@ -567,13 +657,14 @@
   border: 1px solid var(--glass-border);
   backdrop-filter: var(--glass-backdrop);
   -webkit-backdrop-filter: var(--glass-backdrop);
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: var(--color-surface-hover);
     border-color: var(--color-primary);
     transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
-    
+
     svg {
       transform: scale(1.1);
     }
@@ -581,16 +672,16 @@
 }
 
 // RTL Support
-[dir="rtl"] {
+[dir='rtl'] {
   .join-btn:hover svg {
     transform: translateX(-4px);
   }
-  
+
   .member-badge {
     right: auto;
     left: var(--space-md);
   }
-  
+
   .department-title::after {
     left: auto;
     right: 0;
@@ -602,11 +693,11 @@
   .teams {
     padding: 6rem 0;
   }
-  
+
   .section-header {
     margin-bottom: var(--space-2xl);
   }
-  
+
   .member-card:hover {
     transform: translateY(-6px);
   }
@@ -621,13 +712,13 @@
   .member-badge {
     animation: none;
   }
-  
+
   .member-card,
   .join-btn,
   .learn-more-btn {
     transition-duration: var(--timing-fast);
   }
-  
+
   .member-card:hover,
   .join-btn:hover {
     transform: none;
@@ -638,25 +729,25 @@
 @media (prefers-contrast: high) {
   .teams {
     background: var(--color-background);
-    
+
     &::before {
       display: none;
     }
   }
-  
+
   .member-card,
   .join-team-cta {
     border: 2px solid var(--color-border-primary);
     background: var(--color-surface);
   }
-  
+
   .section-title {
     background: var(--color-text-primary);
     -webkit-background-clip: text;
     background-clip: text;
     animation: none;
   }
-  
+
   .join-btn.primary {
     background: var(--color-primary);
     color: var(--color-text-inverse);
@@ -668,22 +759,22 @@
   .teams {
     padding: 2rem 0;
     background: white;
-    
+
     &::before {
       display: none;
     }
   }
-  
+
   .member-card {
     break-inside: avoid;
     box-shadow: none;
     border: 1px solid var(--color-border-secondary);
   }
-  
+
   .join-team-cta {
     display: none;
   }
-  
+
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-lg);

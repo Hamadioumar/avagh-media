@@ -9,7 +9,7 @@
   z-index: 1000;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border-bottom: 1px solid var(--color-border-secondary, rgba(0, 0, 0, 0.1));
-  
+
   &.scrolled {
     background: var(--glass-background, rgba(255, 255, 255, 0.95));
     backdrop-filter: blur(25px);
@@ -17,7 +17,7 @@
     box-shadow: var(--shadow-md, 0 4px 24px rgba(0, 0, 0, 0.08));
     border-bottom-color: var(--color-primary, #4f46e5);
     border-bottom-width: 2px;
-    
+
     .brand-text {
       transform: scale(0.95);
     }
@@ -41,15 +41,15 @@
   max-width: 1400px;
   margin: 0 auto;
   position: relative;
-  
+
   @media (max-width: 1200px) {
     padding: 1rem 1.5rem;
   }
-  
+
   @media (max-width: 768px) {
     padding: 0.75rem 1rem;
   }
-  
+
   @media (max-width: 640px) {
     padding: 0.5rem 1rem;
   }
@@ -70,7 +70,7 @@
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  
+
   .brand-main {
     background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%);
     background-size: 200% 200%;
@@ -79,7 +79,7 @@
     color: transparent;
     animation: brandGradient 8s ease-in-out infinite;
   }
-  
+
   .brand-accent {
     background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%);
     background-size: 200% 200%;
@@ -88,21 +88,27 @@
     color: transparent;
     animation: brandGradient 8s ease-in-out infinite reverse;
   }
-  
+
   @keyframes brandGradient {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
   }
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     transform: scale(1.05);
     box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
   }
-  
+
   &:focus-visible {
     box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
   }
-  
+
   @media (max-width: 768px) {
     font-size: clamp(1.125rem, 4vw, 1.5rem);
     padding: 0.25rem;
@@ -118,7 +124,7 @@
   margin: 0;
   padding: 0;
   align-items: center;
-  
+
   @media (max-width: 968px) {
     display: none; // Hide on mobile
   }
@@ -137,7 +143,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  
+
   .link-indicator {
     position: absolute;
     bottom: -2px;
@@ -149,49 +155,51 @@
     transform: translateX(-50%);
     border-radius: 1px;
   }
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     color: var(--color-text-primary, #1e293b);
     background: rgba(99, 102, 241, 0.08);
-    
+
     .link-indicator {
       width: 80%;
     }
   }
-  
+
   &:focus-visible {
     box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
   }
-  
+
   &.cta {
     background: linear-gradient(135deg, #4f46e5, #7c3aed);
     color: white;
     font-weight: 600;
     margin-left: 0.5rem;
     box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
-    
+
     .link-indicator {
       display: none;
     }
-    
+
     .cta-icon {
       width: 16px;
       height: 16px;
       transition: transform 0.3s ease;
     }
-    
-    &:hover, &:focus {
+
+    &:hover,
+    &:focus {
       background: linear-gradient(135deg, #3730a3, #6b21a8);
       color: white;
       transform: translateY(-1px);
       box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
-      
+
       .cta-icon {
         transform: translateX(2px);
       }
     }
   }
-  
+
   @media (max-width: 1200px) {
     padding: 0.625rem 1rem;
     font-size: 0.9rem;
@@ -203,11 +211,11 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  
+
   @media (max-width: 968px) {
     gap: 0.75rem;
   }
-  
+
   @media (max-width: 640px) {
     gap: 0.5rem;
   }
@@ -224,11 +232,11 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  
+
   @media (max-width: 968px) {
     display: none; // Hide on mobile, show in drawer instead
   }
-  
+
   &:hover {
     background: var(--color-surface-hover, rgba(248, 250, 252, 1));
     border-color: rgba(99, 102, 241, 0.2);
@@ -250,7 +258,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  
+
   .lang-indicator {
     width: 6px;
     height: 6px;
@@ -258,29 +266,28 @@
     background: transparent;
     transition: all 0.3s ease;
   }
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: rgba(99, 102, 241, 0.08);
     color: var(--color-text-secondary, #475569);
   }
-  
+
   &:focus-visible {
     box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
   }
-  
+
   &.active {
     background: linear-gradient(135deg, #4f46e5, #7c3aed);
     color: white;
-    box-shadow: 
-      0 2px 8px rgba(79, 70, 229, 0.25),
-      0 1px 3px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25), 0 1px 3px rgba(79, 70, 229, 0.1);
     transform: scale(1.02);
-    
+
     .lang-indicator {
       background: rgba(255, 255, 255, 0.8);
     }
   }
-  
+
   @media (max-width: 1200px) {
     padding: 0.375rem 0.5rem;
     font-size: 0.8rem;
@@ -306,31 +313,32 @@
   position: relative;
   overflow: hidden;
   z-index: 1001;
-  
+
   @media (max-width: 968px) {
     display: flex; // Show on mobile
   }
-  
+
   @media (max-width: 640px) {
     width: 40px;
     height: 40px;
   }
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: var(--color-surface-hover, rgba(248, 250, 252, 1));
     border-color: rgba(99, 102, 241, 0.2);
     transform: translateY(-1px);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
   }
-  
+
   &:focus-visible {
     box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
   }
-  
+
   &:active {
     transform: translateY(0);
   }
-  
+
   .hamburger-box {
     width: 20px;
     height: 16px;
@@ -338,13 +346,13 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    
+
     @media (max-width: 640px) {
       width: 18px;
       height: 14px;
     }
   }
-  
+
   .hamburger-inner {
     display: block;
     width: 20px;
@@ -354,11 +362,11 @@
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     transform-origin: center;
     position: relative;
-    
+
     @media (max-width: 640px) {
       width: 18px;
     }
-    
+
     &::before,
     &::after {
       content: '';
@@ -368,44 +376,44 @@
       background: var(--color-text-secondary, #475569);
       border-radius: 2px;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      
+
       @media (max-width: 640px) {
         width: 18px;
       }
     }
-    
+
     &::before {
       top: -7px;
       transform-origin: center;
-      
+
       @media (max-width: 640px) {
         top: -6px;
       }
     }
-    
+
     &::after {
       top: 7px;
       transform-origin: center;
-      
+
       @media (max-width: 640px) {
         top: 6px;
       }
     }
   }
-  
+
   &.active {
     background: rgba(99, 102, 241, 0.1);
     border-color: rgba(99, 102, 241, 0.3);
-    
+
     .hamburger-inner {
       background: transparent;
-      
+
       &::before {
         top: 0;
         transform: rotate(45deg);
         background: var(--color-primary, #4f46e5);
       }
-      
+
       &::after {
         top: 0;
         transform: rotate(-45deg);
@@ -426,10 +434,15 @@
   transition: width 0.1s ease-out;
   border-radius: 0 2px 0 0;
   animation: progressGradient 3s ease-in-out infinite;
-  
+
   @keyframes progressGradient {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
   }
 }
 
@@ -452,33 +465,33 @@
   border-left: 1px solid var(--color-border-secondary, rgba(0, 0, 0, 0.1));
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  
+
   @media (max-width: 968px) {
     display: block;
   }
-  
+
   @media (min-width: 969px) {
     display: none; // Hide on desktop
   }
-  
+
   &.open {
     right: 0; // Slide in from right (RTL: left: 0)
   }
-  
+
   // RTL Support
-  [dir="rtl"] & {
+  [dir='rtl'] & {
     right: auto;
     left: -100%;
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
     border-left: none;
     border-right: 1px solid var(--color-border-secondary, rgba(0, 0, 0, 0.1));
     transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    
+
     &.open {
       left: 0;
     }
   }
-  
+
   @media (max-width: 640px) {
     width: 100%;
   }
@@ -498,7 +511,7 @@
   padding: 1.5rem 2rem;
   border-bottom: 1px solid var(--color-border-secondary, rgba(0, 0, 0, 0.1));
   background: rgba(255, 255, 255, 0.05);
-  
+
   @media (max-width: 640px) {
     padding: 1rem 1.5rem;
   }
@@ -510,7 +523,7 @@
   gap: 0.25rem;
   font-size: 1.25rem;
   font-weight: 800;
-  
+
   .brand-main {
     background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%);
     background-size: 200% 200%;
@@ -519,7 +532,7 @@
     color: transparent;
     animation: brandGradient 8s ease-in-out infinite;
   }
-  
+
   .brand-accent {
     background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%);
     background-size: 200% 200%;
@@ -542,18 +555,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  
+
   svg {
     width: 20px;
     height: 20px;
   }
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: rgba(99, 102, 241, 0.1);
     color: var(--color-primary);
     transform: scale(1.05);
   }
-  
+
   &:focus-visible {
     box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
   }
@@ -583,54 +597,55 @@
   transition: all 0.3s ease;
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   position: relative;
-  
+
   @media (max-width: 640px) {
     padding: 0.875rem 1.5rem;
     font-size: 1rem;
   }
-  
+
   .link-icon {
     width: 24px;
     height: 24px;
     color: var(--color-text-muted);
     transition: all 0.3s ease;
     flex-shrink: 0;
-    
+
     svg {
       width: 100%;
       height: 100%;
     }
-    
+
     @media (max-width: 640px) {
       width: 20px;
       height: 20px;
     }
   }
-  
+
   .link-text {
     flex: 1;
   }
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: rgba(99, 102, 241, 0.08);
     color: var(--color-text-primary);
     transform: translateX(8px);
-    
-    [dir="rtl"] & {
+
+    [dir='rtl'] & {
       transform: translateX(-8px);
     }
-    
+
     .link-icon {
       color: var(--color-primary);
       transform: scale(1.1);
     }
   }
-  
+
   &:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: -2px;
   }
-  
+
   &.cta {
     background: linear-gradient(135deg, #4f46e5, #7c3aed);
     color: white;
@@ -638,22 +653,23 @@
     margin: 1rem 2rem;
     border-radius: 12px;
     border: none;
-    
+
     @media (max-width: 640px) {
       margin: 0.75rem 1.5rem;
       padding: 1rem 1.5rem;
     }
-    
+
     .link-icon {
       color: rgba(255, 255, 255, 0.8);
     }
-    
-    &:hover, &:focus {
+
+    &:hover,
+    &:focus {
       background: linear-gradient(135deg, #3730a3, #6b21a8);
       color: white;
       transform: translateX(0) scale(1.02);
       box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3);
-      
+
       .link-icon {
         color: white;
         transform: scale(1.2);
@@ -670,9 +686,10 @@
 
 .drawer-footer {
   padding: 5.5rem 2rem;
+  margin-bottom: 200px;
   border-top: 1px solid var(--color-border-secondary, rgba(0, 0, 0, 0.1));
   background: rgba(255, 255, 255, 0.05);
-  
+
   @media (max-width: 640px) {
     padding: 1rem 1.5rem;
   }
@@ -688,7 +705,7 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
-  
+
   .lang-buttons {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -707,17 +724,18 @@
   cursor: pointer;
   transition: all 0.2s ease;
   text-align: center;
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: var(--color-surface-hover);
     border-color: var(--color-primary);
     color: var(--color-text-primary);
   }
-  
+
   &:focus-visible {
     box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
   }
-  
+
   &.active {
     background: var(--color-primary);
     border-color: var(--color-primary);
@@ -740,7 +758,7 @@
   visibility: hidden;
   transition: all 0.3s ease;
   z-index: 1001;
-  
+
   &.active {
     opacity: 1;
     visibility: visible;
@@ -751,7 +769,7 @@
 .mobile-drawer.open {
   .drawer-link {
     animation: slideInFromRight 0.4s ease-out both;
-    
+
     @for $i from 1 through 8 {
       &:nth-child(#{$i}) {
         animation-delay: #{($i - 1) * 0.05}s;
@@ -772,7 +790,7 @@
 }
 
 // RTL animation
-[dir="rtl"] .mobile-drawer.open {
+[dir='rtl'] .mobile-drawer.open {
   .drawer-link {
     animation-name: slideInFromLeft;
   }
@@ -819,7 +837,7 @@
 :global(.theme-dark) .header {
   background: rgba(15, 23, 42, 0.9);
   border-bottom-color: rgba(255, 255, 255, 0.1);
-  
+
   &.scrolled {
     background: rgba(15, 23, 42, 0.95);
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
@@ -831,8 +849,8 @@
   background: rgba(15, 23, 42, 0.98);
   box-shadow: -4px 0 24px rgba(0, 0, 0, 0.4);
   border-left-color: rgba(255, 255, 255, 0.1);
-  
-  [dir="rtl"] & {
+
+  [dir='rtl'] & {
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.4);
     border-right-color: rgba(255, 255, 255, 0.1);
   }
@@ -840,8 +858,9 @@
 
 :global(.theme-dark) .nav-link {
   color: #cbd5e1;
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     color: #f8fafc;
     background: rgba(99, 102, 241, 0.15);
   }
@@ -850,8 +869,9 @@
 :global(.theme-dark) .drawer-link {
   color: #cbd5e1;
   border-bottom-color: rgba(255, 255, 255, 0.08);
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: rgba(99, 102, 241, 0.15);
     color: #f8fafc;
   }
@@ -865,7 +885,7 @@
     -webkit-background-clip: text;
     color: transparent;
   }
-  
+
   .brand-accent {
     background: linear-gradient(135deg, #f472b6 0%, #fb7185 50%);
     background-size: 200% 200%;
@@ -883,7 +903,7 @@
     -webkit-background-clip: text;
     color: transparent;
   }
-  
+
   .brand-accent {
     background: linear-gradient(135deg, #f472b6 0%, #fb7185 50%);
     background-size: 200% 200%;
@@ -896,7 +916,7 @@
 :global(.theme-dark) .language-switcher {
   background: rgba(51, 65, 85, 0.8);
   border-color: rgba(71, 85, 105, 0.4);
-  
+
   &:hover {
     background: rgba(51, 65, 85, 1);
     border-color: rgba(99, 102, 241, 0.3);
@@ -905,8 +925,9 @@
 
 :global(.theme-dark) .lang-btn {
   color: #94a3b8;
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: rgba(99, 102, 241, 0.12);
     color: #cbd5e1;
   }
@@ -915,25 +936,26 @@
 :global(.theme-dark) .nav-toggle {
   background: rgba(51, 65, 85, 0.8);
   border-color: rgba(71, 85, 105, 0.4);
-  
+
   .hamburger-inner {
     background: #cbd5e1;
-    
+
     &::before,
     &::after {
       background: #cbd5e1;
     }
   }
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: rgba(51, 65, 85, 1);
     border-color: rgba(99, 102, 241, 0.3);
   }
-  
+
   &.active {
     background: rgba(99, 102, 241, 0.15);
     border-color: rgba(99, 102, 241, 0.4);
-    
+
     .hamburger-inner::before,
     .hamburger-inner::after {
       background: #6366f1;
@@ -948,8 +970,9 @@
 :global(.theme-dark) .drawer-close {
   background: rgba(255, 255, 255, 0.05);
   color: #cbd5e1;
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: rgba(99, 102, 241, 0.15);
     color: #6366f1;
   }
@@ -959,8 +982,9 @@
   background: rgba(51, 65, 85, 0.8);
   border-color: rgba(71, 85, 105, 0.4);
   color: #94a3b8;
-  
-  &:hover, &:focus {
+
+  &:hover,
+  &:focus {
     background: rgba(51, 65, 85, 1);
     border-color: rgba(99, 102, 241, 0.3);
     color: #cbd5e1;
@@ -975,7 +999,7 @@
   .nav {
     padding: 1rem 1.5rem;
   }
-  
+
   .nav-link {
     padding: 0.625rem 1rem;
     font-size: 0.9rem;
@@ -986,7 +1010,7 @@
   .nav {
     padding: 0.75rem 1rem;
   }
-  
+
   .brand-text {
     font-size: clamp(1.125rem, 4vw, 1.5rem);
   }
@@ -996,11 +1020,11 @@
   .nav {
     padding: 0.5rem 1rem;
   }
-  
+
   .brand-text {
     font-size: clamp(1rem, 4vw, 1.375rem);
   }
-  
+
   .nav-actions {
     gap: 0.5rem;
   }
@@ -1016,18 +1040,18 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
-  
+
   .brand-text {
     animation: none;
   }
-  
+
   .drawer-brand {
     .brand-main,
     .brand-accent {
       animation: none;
     }
   }
-  
+
   .nav-toggle .hamburger-inner,
   .nav-toggle .hamburger-inner::before,
   .nav-toggle .hamburger-inner::after,
@@ -1038,11 +1062,11 @@
   .mobile-drawer {
     transition-duration: 0.1s !important;
   }
-  
+
   .mobile-drawer.open .drawer-link {
     animation: none;
   }
-  
+
   .progress-bar {
     animation: none;
     background: #4f46e5;
@@ -1055,28 +1079,30 @@
     background: rgba(255, 255, 255, 0.98);
     border-bottom: 2px solid #1e293b;
   }
-  
+
   :global(.theme-dark) .header {
     background: rgba(15, 23, 42, 0.98);
     border-bottom-color: #f8fafc;
   }
-  
+
   .nav-link {
     color: #1e293b;
-    
-    &:hover, &:focus {
+
+    &:hover,
+    &:focus {
       background: #f1f5f9;
     }
   }
-  
+
   :global(.theme-dark) .nav-link {
     color: #f8fafc;
-    
-    &:hover, &:focus {
+
+    &:hover,
+    &:focus {
       background: #334155;
     }
   }
-  
+
   .brand-text {
     .brand-main,
     .brand-accent {
@@ -1085,7 +1111,7 @@
       background-clip: text;
     }
   }
-  
+
   :global(.theme-dark) .brand-text {
     .brand-main,
     .brand-accent {
@@ -1094,12 +1120,12 @@
       background-clip: text;
     }
   }
-  
+
   .mobile-drawer {
     border: 2px solid #1e293b;
     background: rgba(255, 255, 255, 0.98);
   }
-  
+
   :global(.theme-dark) .mobile-drawer {
     border-color: #f8fafc;
     background: rgba(15, 23, 42, 0.98);
@@ -1114,7 +1140,7 @@
     box-shadow: none;
     border-bottom: 1px solid #e2e8f0;
   }
-  
+
   .nav-toggle,
   .language-switcher,
   .progress-bar,
@@ -1122,7 +1148,7 @@
   .mobile-backdrop {
     display: none;
   }
-  
+
   .desktop-menu {
     display: flex;
     position: static;
@@ -1131,9 +1157,432 @@
     padding: 0;
     flex-direction: row;
   }
-  
+
   .nav-link.cta {
     background: #1e293b;
     color: white;
+  }
+}
+
+// ===============================
+// HEADER LOGO STYLES
+// ===============================
+
+// Desktop Header Logo
+.brand-logo {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin: -0.5rem;
+  display: flex;
+  align-items: center;
+  position: relative;
+
+  // Hover effect
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+  }
+
+  // Focus effect for keyboard navigation
+  &:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+  }
+
+  // Enhanced focus for accessibility
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.6);
+    outline: none;
+  }
+
+  // Active/click state
+  &:active {
+    transform: scale(0.98);
+    transition-duration: 0.1s;
+  }
+
+  // Tablet adjustments
+  @media (max-width: 968px) {
+    padding: 0.375rem;
+    margin: -0.375rem;
+  }
+
+  // Mobile adjustments
+  @media (max-width: 768px) {
+    padding: 0.25rem;
+    margin: -0.25rem;
+  }
+
+  @media (max-width: 640px) {
+    padding: 0.125rem;
+    margin: -0.125rem;
+  }
+}
+
+// Main Logo Image
+.logo-image {
+  height: clamp(2rem, 5vw, 3rem);
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+  background: white;
+  background-color: white;
+
+  // Prevent image drag
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+
+  // Prevent image selection
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  // Smooth rendering with transparency support
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+
+  // Ensure transparency is preserved
+  mix-blend-mode: normal;
+
+  // Large desktop
+  @media (min-width: 1400px) {
+    height: 3rem;
+  }
+
+  // Desktop
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    height: 2.75rem;
+  }
+
+  // Laptop
+  @media (min-width: 969px) and (max-width: 1199px) {
+    height: 2.5rem;
+  }
+
+  // Tablet
+  @media (min-width: 769px) and (max-width: 968px) {
+    height: clamp(2rem, 4vw, 2.5rem);
+    max-width: 180px;
+  }
+
+  // Mobile landscape
+  @media (min-width: 641px) and (max-width: 768px) {
+    height: clamp(1.75rem, 4vw, 2.25rem);
+    max-width: 160px;
+  }
+
+  // Mobile portrait
+  @media (max-width: 640px) {
+    height: clamp(1.5rem, 5vw, 2rem);
+    max-width: 140px;
+  }
+
+  // Small mobile
+  @media (max-width: 375px) {
+    height: clamp(1.25rem, 5vw, 1.75rem);
+    max-width: 120px;
+  }
+}
+
+// Logo with scrolled header (slightly smaller)
+.header.scrolled .logo-image {
+  height: clamp(1.75rem, 4.5vw, 2.75rem);
+
+  @media (max-width: 768px) {
+    height: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  @media (max-width: 640px) {
+    height: clamp(1.25rem, 4.5vw, 1.75rem);
+  }
+}
+
+// ===============================
+// MOBILE DRAWER LOGO STYLES
+// ===============================
+
+.drawer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+
+  img {
+    height: 2.5rem;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    display: block;
+
+    // Prevent image drag and selection
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+
+    // Smooth rendering
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+
+    @media (max-width: 640px) {
+      height: 2rem;
+      max-width: 150px;
+    }
+
+    @media (max-width: 375px) {
+      height: 1.75rem;
+      max-width: 130px;
+    }
+  }
+}
+
+.drawer-logo-image {
+  height: 2.5rem;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
+
+  @media (max-width: 640px) {
+    height: 2rem;
+    max-width: 150px;
+  }
+
+  @media (max-width: 375px) {
+    height: 1.75rem;
+    max-width: 130px;
+  }
+}
+
+// ===============================
+// DARK THEME LOGO ADJUSTMENTS
+// ===============================
+
+:global(.theme-dark) {
+  .logo-image,
+  .drawer-logo-image,
+  .drawer-brand img {
+    // Optional: Add filter for logos that need adjustment in dark mode
+    // Uncomment and adjust values if needed
+    // filter: brightness(1.1) contrast(1.05);
+
+    // If you have a separate dark mode logo version
+    // content: url('assets/logo-dark.PNG');
+  }
+
+  .brand-logo {
+    &:hover,
+    &:focus {
+      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.6);
+    }
+  }
+}
+
+// ===============================
+// LOADING STATE (OPTIONAL)
+// ===============================
+
+.logo-image,
+.drawer-logo-image,
+.drawer-brand img {
+  // Fade in when loaded
+  opacity: 0;
+  animation: fadeInLogo 0.5s ease-in forwards;
+
+  // Fallback for when image fails to load
+  &:not([src]),
+  &[src=''] {
+    display: none;
+  }
+}
+
+@keyframes fadeInLogo {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ===============================
+// HIGH CONTRAST MODE
+// ===============================
+
+@media (prefers-contrast: high) {
+  .brand-logo {
+    &:hover,
+    &:focus {
+      box-shadow: 0 0 0 3px currentColor;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 4px currentColor;
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  .logo-image,
+  .drawer-logo-image,
+  .drawer-brand img {
+    // Increase contrast in high contrast mode
+    filter: contrast(1.2);
+  }
+}
+
+// ===============================
+// REDUCED MOTION
+// ===============================
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo,
+  .logo-image,
+  .drawer-logo-image,
+  .drawer-brand img {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .brand-logo:hover {
+    transform: none;
+  }
+}
+
+// ===============================
+// PRINT STYLES
+// ===============================
+
+@media print {
+  .logo-image,
+  .drawer-logo-image {
+    height: 2rem;
+    filter: grayscale(1);
+  }
+
+  .brand-logo {
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+// ===============================
+// RTL (Right-to-Left) SUPPORT
+// ===============================
+
+[dir='rtl'] {
+  .brand-logo {
+    // Mirror any asymmetric effects if needed
+  }
+
+  .drawer-brand {
+    justify-content: flex-end;
+
+    img {
+      // Mirror logo if it has directional elements
+      // transform: scaleX(-1);
+    }
+  }
+}
+
+// ===============================
+// LOGO PLACEHOLDER/SKELETON
+// ===============================
+
+// If you want a loading skeleton while logo loads
+.logo-skeleton {
+  height: 2.5rem;
+  width: 150px;
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0.1) 0%,
+    rgba(99, 102, 241, 0.2) 50%,
+    rgba(99, 102, 241, 0.1) 100%
+  );
+  background-size: 200% 100%;
+  border-radius: 4px;
+  animation: shimmer 1.5s infinite;
+
+  @media (max-width: 640px) {
+    height: 2rem;
+    width: 120px;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+// ===============================
+// LOGO WITH TEXT FALLBACK
+// ===============================
+
+// If you want to show text if logo fails to load
+.brand-logo-wrapper {
+  position: relative;
+
+  .logo-fallback-text {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .logo-image:not([src]),
+  .logo-image[src=''] {
+    & ~ .logo-fallback-text {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+// ===============================
+// RETINA DISPLAY OPTIMIZATION
+// ===============================
+
+@media only screen and (-webkit-min-device-pixel-ratio: 2),
+  only screen and (min-resolution: 192dpi),
+  only screen and (min-resolution: 2dppx) {
+  .logo-image,
+  .drawer-logo-image,
+  .drawer-brand img {
+    // Use higher resolution logo if available
+    // content: url('assets/logo@2x.PNG');
+
+    // Or adjust rendering
+    image-rendering: -webkit-optimize-contrast;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
