@@ -1,10 +1,12 @@
-
 // Include theming for Angular Material with `mat.theme()`.
 // This Sass mixin will define CSS variables that are used for styling Angular Material
 // components according to the Material 3 design spec.
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+
+// Google Fonts Import
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 html {
   @include mat.theme((
@@ -55,18 +57,21 @@ body {
   --color-border-secondary: rgba(203, 213, 225, 0.2);
   --color-border-focus: rgba(99, 102, 241, 0.6);
   
-  // Interactive colors
-  --color-primary: #4f46e5;
-  --color-primary-hover: #3730a3;
-  --color-primary-light: rgba(79, 70, 229, 0.1);
-  
-  --color-secondary: #7c3aed;
-  --color-secondary-hover: #6b21a8;
-  --color-secondary-light: rgba(124, 58, 237, 0.1);
-  
-  --color-accent: #ec4899;
-  --color-accent-hover: #be185d;
-  --color-accent-light: rgba(236, 72, 153, 0.1);
+  // Interactive colors - Mauritanian-inspired palette
+  --color-primary: #005BFF; // Technical blue
+  --color-primary-hover: #0047CC;
+  --color-primary-light: rgba(0, 91, 255, 0.1);
+
+  --color-secondary: #00D4C7; // Digital turquoise
+  --color-secondary-hover: #00AFA4;
+  --color-secondary-light: rgba(0, 212, 199, 0.1);
+
+  --color-accent: #C38C57; // Light copper for luxury touches
+  --color-accent-hover: #A67745;
+  --color-accent-light: rgba(195, 140, 87, 0.1);
+
+  --color-charcoal: #0B0B0C; // Charcoal black for text
+  --color-desert-sand: #D4A76A; // Desert motif complement
   
   // Status colors
   --color-success: #10b981;
@@ -155,19 +160,19 @@ body {
   
   --color-border-primary: rgba(71, 85, 105, 0.4);
   --color-border-secondary: rgba(71, 85, 105, 0.2);
-  --color-border-focus: rgba(99, 102, 241, 0.8);
-  
-  --color-primary: #6366f1;
-  --color-primary-hover: #4f46e5;
-  --color-primary-light: rgba(99, 102, 241, 0.15);
-  
-  --color-secondary: #a78bfa;
-  --color-secondary-hover: #7c3aed;
-  --color-secondary-light: rgba(167, 139, 250, 0.15);
-  
-  --color-accent: #f472b6;
-  --color-accent-hover: #ec4899;
-  --color-accent-light: rgba(244, 114, 182, 0.15);
+  --color-border-focus: rgba(0, 91, 255, 0.8);
+
+  --color-primary: #3D8BFF; // Lighter technical blue for dark mode
+  --color-primary-hover: #005BFF;
+  --color-primary-light: rgba(61, 139, 255, 0.15);
+
+  --color-secondary: #1FFFF2; // Brighter turquoise for dark mode
+  --color-secondary-hover: #00D4C7;
+  --color-secondary-light: rgba(31, 255, 242, 0.15);
+
+  --color-accent: #D4A76A; // Warmer copper for dark mode
+  --color-accent-hover: #C38C57;
+  --color-accent-light: rgba(212, 167, 106, 0.15);
   
   --glass-background: rgba(15, 23, 42, 0.8);
   --glass-border: rgba(255, 255, 255, 0.1);
@@ -213,25 +218,33 @@ html {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Inter', sans-serif;
+  font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   line-height: var(--line-height-normal);
   color: var(--color-text-primary);
   background-color: var(--color-background);
   overflow-x: hidden;
   min-height: 100vh;
   position: relative;
+
+  // Use Cairo font for Arabic
+  &:lang(ar),
+  [dir="rtl"] & {
+    font-family: 'Cairo', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
   
-  // Enhanced background with subtle texture
-  background-image: 
-    radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.03) 0%, transparent 50%),
-    radial-gradient(circle at 40% 60%, rgba(79, 70, 229, 0.02) 0%, transparent 50%);
-  
+  // Enhanced background with Mauritanian desert-inspired gradients
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0, 91, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0, 212, 199, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(195, 140, 87, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(212, 167, 106, 0.02) 0%, transparent 70%);
+
   .theme-dark & {
-    background-image: 
-      radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.05) 0%, transparent 50%),
-      radial-gradient(circle at 40% 60%, rgba(79, 70, 229, 0.04) 0%, transparent 50%);
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(61, 139, 255, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(31, 255, 242, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, rgba(212, 167, 106, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(195, 140, 87, 0.03) 0%, transparent 70%);
   }
 }
 

@@ -286,13 +286,25 @@ export class NewsComponent implements OnInit, OnDestroy {
     this.selectedNews = newsItem;
     document.body.classList.add('modal-open');
     document.body.style.overflow = 'hidden';
+
+    // Add keyboard event listener for Escape key
+    document.addEventListener('keydown', this.handleEscapeKey);
   }
 
   closeNewsDetail() {
     this.selectedNews = null;
     document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
+
+    // Remove keyboard event listener
+    document.removeEventListener('keydown', this.handleEscapeKey);
   }
+
+  private handleEscapeKey = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && this.selectedNews) {
+      this.closeNewsDetail();
+    }
+  };
 
   trackByElement(index: number, element: any): number {
     return element.id;

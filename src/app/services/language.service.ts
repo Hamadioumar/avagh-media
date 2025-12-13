@@ -28,6 +28,11 @@ export class LanguageService {
       en: 'Services',
       fr: 'Services',
     },
+    'nav.portfolio': {
+      ar: 'معرض الأعمال',
+      en: 'Portfolio',
+      fr: 'Portfolio',
+    },
     'nav.news': {
       ar: 'الأخبار والبيانات',
       en: 'News',
@@ -54,11 +59,18 @@ export class LanguageService {
       fr: "L'équipe",
     },
 
+    // Brand tagline
+    'brand.tagline': {
+      ar: 'مجموعة موريتانية للإنتاج الإعلامي والإعلاني',
+      en: 'Mauritanian Media & Advertising Production Group',
+      fr: 'Groupe Mauritanien de Production Médiatique & Publicitaire',
+    },
+
     // Hero Section
     'hero.title': {
-      ar: 'اكتشف كل ما يمكن أن تقدمه AVAGH MEDIA لك',
-      en: 'Discover everything AVAGH MEDIA can do for you',
-      fr: 'Découvrez tout ce que AVAGH MEDIA peut faire pour vous',
+      ar: 'من هنا... علامتك التجارية تحلق',
+      en: 'From here... your brand takes flight',
+      fr: "D'ici... votre marque prend son envol",
     },
     'hero.subtitle': {
       ar: 'AVAGH MEDIA هي عائلة كبيرة من المواهب. تنوع في المهارات في مجالات مختلفة، متحدة في السعي نحو التميز والجودة.',
@@ -74,6 +86,16 @@ export class LanguageService {
       ar: 'تواصل معنا',
       en: 'Contact us',
       fr: 'Nous contacter',
+    },
+    'scroll.explore': {
+      ar: 'استكشف',
+      en: 'Explore',
+      fr: 'Explorer',
+    },
+    'scroll.next': {
+      ar: 'التمرير للأسفل',
+      en: 'Scroll down',
+      fr: 'Défiler vers le bas',
     },
 
     // About Section
@@ -128,6 +150,28 @@ export class LanguageService {
       ar: 'إدارة الصورة العامة والتواصل مع الجمهور والإعلام',
       en: 'Public image management and communication with audiences and media',
       fr: "Gestion de l'image publique et communication avec les audiences et les médias",
+    },
+
+    // Portfolio Section
+    'portfolio.title': {
+      ar: 'معرض أعمالنا',
+      en: 'Our Portfolio',
+      fr: 'Notre Portfolio',
+    },
+    'portfolio.subtitle': {
+      ar: 'اكتشف مجموعة مختارة من مشاريعنا الناجحة وحملاتنا المميزة التي أنجزناها لعملائنا',
+      en: 'Discover a selection of our successful projects and distinguished campaigns delivered for our clients',
+      fr: 'Découvrez une sélection de nos projets réussis et campagnes distinguées réalisées pour nos clients',
+    },
+    'portfolio.viewProject': {
+      ar: 'عرض المشروع',
+      en: 'View Project',
+      fr: 'Voir le Projet',
+    },
+    'portfolio.loadMore': {
+      ar: 'تحميل المزيد',
+      en: 'Load More',
+      fr: 'Charger Plus',
     },
   };
 

@@ -24,9 +24,9 @@ import { LanguageService } from '../../services/language.service';
             {{ translate('hero.subtitle') }}
           </p>
           <div class="hero-buttons" [attr.data-aos]="'fade-up'" [attr.data-aos-delay]="'400'">
-            <button 
+            <button
               class="btn btn-primary"
-              (click)="scrollToSection('contact')"
+              (click)="scrollToSection('services')"
               [attr.aria-label]="translate('hero.cta.primary.aria')"
               type="button">
               <span>{{ translate('hero.cta.primary') }}</span>
@@ -34,9 +34,9 @@ import { LanguageService } from '../../services/language.service';
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
               </svg>
             </button>
-            <button 
+            <button
               class="btn btn-secondary"
-              (click)="scrollToSection('about')"
+              (click)="scrollToSection('contact')"
               [attr.aria-label]="translate('hero.cta.secondary.aria')"
               type="button">
               <span>{{ translate('hero.cta.secondary') }}</span>
@@ -53,51 +53,21 @@ import { LanguageService } from '../../services/language.service';
               <div class="trust-label">{{ indicator.label }}</div>
             </div>
           </div>
-        </div>
-        
-        <div class="hero-visual" [attr.data-aos]="'fade-left'" [attr.data-aos-delay]="'300'">
-          <div class="visual-card">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="card-content">
-              <div class="icon-wrapper">
-                <svg viewBox="0 0 24 24" fill="currentColor" class="icon" aria-hidden="true">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
-              </div>
-              <h3>{{ getCardTitle() }}</h3>
-              <p>{{ getCardDescription() }}</p>
-              
-              <!-- Interactive features showcase -->
-              <div class="features-preview">
-                <div 
-                  class="feature-item" 
-                  *ngFor="let feature of getFeatures(); trackBy: trackByFeature"
-                  [style.animation-delay.ms]="feature.delay">
-                  <div class="feature-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path [attr.d]="feature.icon"/>
-                    </svg>
-                  </div>
-                  <span>{{ feature.label }}</span>
-                </div>
-              </div>
-            </div>
+
+          <!-- Scroll indicator -->
+          <div class="scroll-indicator" [attr.data-aos]="'fade-up'" [attr.data-aos-delay]="'800'">
+            <button
+              class="scroll-btn"
+              (click)="scrollToSection('about')"
+              [attr.aria-label]="translate('scroll.next')"
+              type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+              </svg>
+            </button>
+            <span class="scroll-text">{{ translate('scroll.explore') }}</span>
           </div>
         </div>
-      </div>
-      
-      <!-- Scroll indicator -->
-      <div class="scroll-indicator" [attr.data-aos]="'fade-up'" [attr.data-aos-delay]="'800'">
-        <button 
-          class="scroll-btn"
-          (click)="scrollToSection('about')"
-          [attr.aria-label]="translate('scroll.next')"
-          type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-          </svg>
-        </button>
-        <span class="scroll-text">{{ translate('scroll.explore') }}</span>
       </div>
     </section>
   `,

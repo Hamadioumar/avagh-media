@@ -12,6 +12,7 @@ import { PartnersComponent } from './components/partners/partners';
 // import { VoicesComponent } from './components/voices/voices';
 import { ContactComponent } from './components/contact/contact';
 import { TeamsComponent } from './components/teams/teams';
+import { PortfolioComponent } from './components/portfolio/portfolio';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -24,6 +25,7 @@ import { Subscription } from 'rxjs';
     HeroComponent,
     AboutComponent,
     ServicesComponent,
+    PortfolioComponent,
     NewsComponent,
     PartnersComponent,
     // VoicesComponent,

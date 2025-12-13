@@ -29,6 +29,7 @@ import { Subscription } from 'rxjs';
             [attr.aria-label]="translate('brand.home')"
           >
             <img src="/logo.PNG" alt="AVAGH MEDIA" class="logo-image" />
+            <span class="brand-tagline">{{ translate('brand.tagline') }}</span>
           </div>
         </div>
 
@@ -58,6 +59,17 @@ import { Subscription } from 'rxjs';
           </li>
           <li role="none">
             <a
+              href="#portfolio"
+              class="nav-link"
+              role="menuitem"
+              [attr.aria-label]="translate('nav.portfolio')"
+            >
+              <span class="link-text">{{ translate('nav.portfolio') }}</span>
+              <span class="link-indicator" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li role="none">
+            <a
               href="#news"
               class="nav-link"
               role="menuitem"
@@ -78,7 +90,7 @@ import { Subscription } from 'rxjs';
               <span class="link-indicator" aria-hidden="true"></span>
             </a>
           </li>
-          <li role="none">
+          <!-- <li role="none">
             <a
               href="#voices"
               class="nav-link"
@@ -88,7 +100,7 @@ import { Subscription } from 'rxjs';
               <span class="link-text">{{ translate('nav.voices') }}</span>
               <span class="link-indicator" aria-hidden="true"></span>
             </a>
-          </li>
+          </li> -->
           <li role="none">
             <a
               href="#teams"
@@ -232,6 +244,21 @@ import { Subscription } from 'rxjs';
               </a>
             </li>
             <li role="none">
+              <a href="#portfolio" class="drawer-link" (click)="closeMenu()" role="menuitem">
+                <span class="link-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                    />
+                  </svg>
+                </span>
+                <span class="link-text">{{ translate('nav.portfolio') }}</span>
+              </a>
+            </li>
+            <li role="none">
               <a href="#news" class="drawer-link" (click)="closeMenu()" role="menuitem">
                 <span class="link-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -261,7 +288,7 @@ import { Subscription } from 'rxjs';
                 <span class="link-text">{{ translate('nav.partners') }}</span>
               </a>
             </li>
-            <li role="none">
+            <!-- <li role="none">
               <a href="#voices" class="drawer-link" (click)="closeMenu()" role="menuitem">
                 <span class="link-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -275,7 +302,7 @@ import { Subscription } from 'rxjs';
                 </span>
                 <span class="link-text">{{ translate('nav.voices') }}</span>
               </a>
-            </li>
+            </li> -->
             <li role="none">
               <a href="#teams" class="drawer-link" (click)="closeMenu()" role="menuitem">
                 <span class="link-icon">
