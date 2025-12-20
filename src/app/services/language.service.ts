@@ -13,7 +13,7 @@ export interface TranslationData {
   providedIn: 'root',
 })
 export class LanguageService {
-  private currentLanguageSubject = new BehaviorSubject<string>('fr');
+  private currentLanguageSubject = new BehaviorSubject<string>('ar');
   public currentLanguage$ = this.currentLanguageSubject.asObservable();
 
   private translations: TranslationData = {
@@ -68,7 +68,7 @@ export class LanguageService {
 
     // Hero Section
     'hero.title': {
-      ar: 'من هنا... علامتك التجارية تحلق',
+      ar: 'من هنا... تحلق علامتك التجارية ',
       en: 'From here... your brand takes flight',
       fr: "D'ici... votre marque prend son envol",
     },

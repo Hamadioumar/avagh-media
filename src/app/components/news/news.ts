@@ -91,16 +91,18 @@ interface NewsItem {
       [attr.aria-labelledby]="'modal-title-' + selectedNews.id"
     >
       <div class="news-modal-dialog" (click)="$event.stopPropagation()">
-        <button
-          class="modal-close-btn"
-          type="button"
-          (click)="closeNewsDetail()"
-          [attr.aria-label]="getCloseLabel()"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <div class="modal-header">
+          <button
+            class="modal-close-btn"
+            type="button"
+            (click)="closeNewsDetail()"
+            [attr.aria-label]="getCloseLabel()"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
 
         <div class="modal-image-wrapper">
           <img [src]="selectedNews.image" [alt]="selectedNews.title" class="modal-image" />
