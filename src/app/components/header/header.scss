@@ -175,7 +175,9 @@
     color: white;
     font-weight: 600;
     margin-left: 0.5rem;
+    margin-right: 1rem;
     box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    white-space: nowrap;
 
     .link-indicator {
       display: none;
