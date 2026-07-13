@@ -9,6 +9,15 @@ import { LanguageService } from '../../services/language.service';
   template: `
     <section id="home" class="hero" role="banner">
       <div class="hero-background" aria-hidden="true">
+        <div class="hero-slides">
+          <div
+            class="hero-slide"
+            *ngFor="let slide of heroSlides; index as i"
+            [class.active]="i === currentSlide"
+            [style.background-image]="'url(' + slide + ')'"
+          ></div>
+          <div class="hero-slides-overlay"></div>
+        </div>
         <div class="gradient-mesh"></div>
         <div class="floating-elements">
           <div class="floating-element" *ngFor="let element of floatingElements; trackBy: trackByElement"></div>
@@ -75,15 +84,27 @@ import { LanguageService } from '../../services/language.service';
 })
 export class HeroComponent implements OnInit, OnDestroy {
   floatingElements = Array(8).fill(0).map((_, i) => ({ id: i }));
-  
+
+  heroSlides = [
+    '/assets/images/hero/hero-slide-1.jpg',
+    '/assets/images/hero/hero-slide-2.jpg',
+  ];
+  currentSlide = 0;
+  private slideTimer?: ReturnType<typeof setInterval>;
+
   constructor(private languageService: LanguageService) {}
 
   ngOnInit() {
     this.initializeAnimations();
+    this.slideTimer = setInterval(() => {
+      this.currentSlide = (this.currentSlide + 1) % this.heroSlides.length;
+    }, 7000);
   }
 
   ngOnDestroy() {
-    // Cleanup any running animations
+    if (this.slideTimer) {
+      clearInterval(this.slideTimer);
+    }
   }
 
   private initializeAnimations() {

@@ -61,6 +61,56 @@
   overflow: hidden;
 }
 
+// Rotating photo slideshow behind the hero content
+.hero-slides {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  .hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+
+    &.active {
+      opacity: 1;
+    }
+  }
+
+  .hero-slides-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    // Fallback scrim for browsers without color-mix
+    background: rgba(0, 0, 0, 0.5);
+    // Theme-aware veil: keeps title/subtitle readable in light and dark
+    // and fades into the page background at the bottom of the section
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-background) 72%, transparent) 0%,
+      color-mix(in srgb, var(--color-background) 58%, transparent) 55%,
+      var(--color-background) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slides .hero-slide {
+    transition: none;
+  }
+}
+
 .gradient-mesh {
   position: absolute;
   top: -50%;
