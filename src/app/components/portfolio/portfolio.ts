@@ -116,126 +116,141 @@ export class PortfolioComponent {
       id: 1,
       type: 'campaign',
       title: {
-        ar: 'حملة موريتانيا 2030',
-        en: 'Mauritania 2030 Campaign',
-        fr: 'Campagne Mauritanie 2030'
+        ar: 'مشروع خيري مدرسي',
+        en: 'School Charity Project',
+        fr: 'Projet Caritatif Scolaire'
       },
       description: {
-        ar: 'حملة وطنية شاملة لترويج رؤية موريتانيا 2030',
-        en: 'Comprehensive national campaign promoting Mauritania\'s 2030 vision',
-        fr: 'Campagne nationale complète promouvant la vision Mauritanie 2030'
+        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
+        en: 'Charitable initiative aimed at supporting education and improving school environment',
+        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
       },
       category: {
-        ar: 'حملات وطنية',
-        en: 'National Campaigns',
-        fr: 'Campagnes Nationales'
+        ar: 'حملات خيرية',
+        en: 'Charity Campaigns',
+        fr: 'Campagnes Caritatives'
       },
-      image: '/assets/images/portfolio/campaign-1.jpg'
+      image: '/assets/images/school_charity/school-charity-1.jpeg'
     },
     {
       id: 2,
-      type: 'video',
+      type: 'campaign',
       title: {
-        ar: 'فيلم وثائقي: الصحراء الموريتانية',
-        en: 'Documentary: The Mauritanian Desert',
-        fr: 'Documentaire: Le Désert Mauritanien'
+        ar: 'مشروع خيري مدرسي',
+        en: 'School Charity Project',
+        fr: 'Projet Caritatif Scolaire'
       },
       description: {
-        ar: 'فيلم وثائقي يستكشف جمال وثقافة الصحراء الموريتانية',
-        en: 'Documentary exploring the beauty and culture of the Mauritanian desert',
-        fr: 'Documentaire explorant la beauté et la culture du désert mauritanien'
+        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
+        en: 'Charitable initiative aimed at supporting education and improving school environment',
+        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
       },
       category: {
-        ar: 'أفلام وثائقية',
-        en: 'Documentaries',
-        fr: 'Documentaires'
+        ar: 'حملات خيرية',
+        en: 'Charity Campaigns',
+        fr: 'Campagnes Caritatives'
       },
-      image: '/assets/images/portfolio/video-1.jpg',
-      videoUrl: 'https://example.com/video1'
+      image: '/assets/images/school_charity/school-charity-2.jpeg'
     },
     {
       id: 3,
-      type: 'brand',
+      type: 'campaign',
       title: {
-        ar: 'هوية بصرية لشركة الأمل',
-        en: 'Brand Identity for Al-Amal Corporation',
-        fr: 'Identité de Marque pour Al-Amal'
+        ar: 'مشروع خيري مدرسي',
+        en: 'School Charity Project',
+        fr: 'Projet Caritatif Scolaire'
       },
       description: {
-        ar: 'تصميم هوية بصرية شاملة تعكس قيم الابتكار والتميز',
-        en: 'Comprehensive brand identity design reflecting innovation and excellence',
-        fr: 'Conception d\'identité de marque complète reflétant l\'innovation et l\'excellence'
+        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
+        en: 'Charitable initiative aimed at supporting education and improving school environment',
+        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
       },
       category: {
-        ar: 'هوية بصرية',
-        en: 'Brand Identity',
-        fr: 'Identité de Marque'
+        ar: 'حملات خيرية',
+        en: 'Charity Campaigns',
+        fr: 'Campagnes Caritatives'
       },
-      image: '/assets/images/portfolio/brand-1.jpg',
-      clientLogo: '/assets/images/partners/partner-1.png'
+      image: '/assets/images/school_charity/school-charity-3.jpeg'
     },
     {
       id: 4,
-      type: 'video',
+      type: 'campaign',
       title: {
-        ar: 'إعلان تجاري: بنك موريتانيا',
-        en: 'Commercial: Bank of Mauritania',
-        fr: 'Publicité: Banque de Mauritanie'
+        ar: 'مشروع خيري مدرسي',
+        en: 'School Charity Project',
+        fr: 'Projet Caritatif Scolaire'
       },
       description: {
-        ar: 'إعلان تلفزيوني احترافي يعرض خدمات البنك المتطورة',
-        en: 'Professional TV commercial showcasing advanced banking services',
-        fr: 'Publicité TV professionnelle présentant des services bancaires avancés'
+        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
+        en: 'Charitable initiative aimed at supporting education and improving school environment',
+        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
       },
       category: {
-        ar: 'إعلانات تجارية',
-        en: 'TV Commercials',
-        fr: 'Publicités TV'
+        ar: 'حملات خيرية',
+        en: 'Charity Campaigns',
+        fr: 'Campagnes Caritatives'
       },
-      image: '/assets/images/portfolio/video-2.jpg',
-      videoUrl: 'https://example.com/video2',
-      clientLogo: '/assets/images/partners/partner-2.png'
+      image: '/assets/images/school_charity/school-charity-4.jpeg'
     },
     {
       id: 5,
       type: 'campaign',
       title: {
-        ar: 'حملة السياحة الموريتانية',
-        en: 'Mauritanian Tourism Campaign',
-        fr: 'Campagne Tourisme Mauritanien'
+        ar: 'مشروع خيري مدرسي',
+        en: 'School Charity Project',
+        fr: 'Projet Caritatif Scolaire'
       },
       description: {
-        ar: 'حملة رقمية شاملة لترويج السياحة في موريتانيا',
-        en: 'Comprehensive digital campaign promoting tourism in Mauritania',
-        fr: 'Campagne numérique complète promouvant le tourisme en Mauritanie'
+        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
+        en: 'Charitable initiative aimed at supporting education and improving school environment',
+        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
       },
       category: {
-        ar: 'حملات رقمية',
-        en: 'Digital Campaigns',
-        fr: 'Campagnes Numériques'
+        ar: 'حملات خيرية',
+        en: 'Charity Campaigns',
+        fr: 'Campagnes Caritatives'
       },
-      image: '/assets/images/portfolio/campaign-2.jpg'
+      image: '/assets/images/school_charity/school-charity-5.jpeg'
     },
     {
       id: 6,
-      type: 'brand',
+      type: 'campaign',
       title: {
-        ar: 'تصميم شعار لمجموعة الواحة',
-        en: 'Logo Design for Oasis Group',
-        fr: 'Conception de Logo pour Groupe Oasis'
+        ar: 'مشروع خيري مدرسي',
+        en: 'School Charity Project',
+        fr: 'Projet Caritatif Scolaire'
       },
       description: {
-        ar: 'شعار حديث يجمع بين الأصالة والمعاصرة',
-        en: 'Modern logo combining authenticity and contemporary design',
-        fr: 'Logo moderne combinant authenticité et design contemporain'
+        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
+        en: 'Charitable initiative aimed at supporting education and improving school environment',
+        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
       },
       category: {
-        ar: 'تصميم شعارات',
-        en: 'Logo Design',
-        fr: 'Conception de Logo'
+        ar: 'حملات خيرية',
+        en: 'Charity Campaigns',
+        fr: 'Campagnes Caritatives'
       },
-      image: '/assets/images/portfolio/brand-2.jpg',
-      clientLogo: '/assets/images/partners/partner-3.png'
+      image: '/assets/images/school_charity/school-charity-6.jpeg'
+    },
+    {
+      id: 7,
+      type: 'campaign',
+      title: {
+        ar: 'مشروع خيري مدرسي',
+        en: 'School Charity Project',
+        fr: 'Projet Caritatif Scolaire'
+      },
+      description: {
+        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
+        en: 'Charitable initiative aimed at supporting education and improving school environment',
+        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
+      },
+      category: {
+        ar: 'حملات خيرية',
+        en: 'Charity Campaigns',
+        fr: 'Campagnes Caritatives'
+      },
+      image: '/assets/images/school_charity/school-charity-7.jpeg'
     }
   ];
 

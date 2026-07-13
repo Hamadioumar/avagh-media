@@ -40,34 +40,6 @@ interface Partner {
           <p class="section-subtitle">{{ getSectionSubtitle() }}</p>
         </header>
 
-        <!-- Partners Grid -->
-        <div class="partners-grid" role="list">
-          <article
-            class="partner-card"
-            *ngFor="let partner of getLocalizedPartners(); trackBy: trackByPartner; index as i"
-            [attr.data-aos]="'fade-up'"
-            [attr.data-aos-delay]="i * 150"
-            role="listitem"
-          >
-            <div class="partner-logo">
-              <img
-                [src]="getPartnerImagePath(partner.nameEn)"
-                [alt]="getCurrentName(partner)"
-                loading="lazy"
-              />
-            </div>
-
-            <h3 class="partner-name">{{ getCurrentName(partner) }}</h3>
-            <p class="partner-description">{{ getCurrentDescription(partner) }}</p>
-
-            <div class="partner-tags">
-              <span class="tag" *ngFor="let tag of getCurrentTags(partner); trackBy: trackByTag">
-                {{ tag }}
-              </span>
-            </div>
-          </article>
-        </div>
-
         <!-- Partners Logos Marquee -->
         <div class="partners-marquee" [attr.data-aos]="'fade-up'" [attr.data-aos-delay]="'400'">
           <div class="marquee-container">
@@ -186,20 +158,6 @@ export class PartnersComponent implements OnInit {
     if (lang === 'ar') return partner.nameAr;
     if (lang === 'fr') return partner.nameFr;
     return partner.nameEn;
-  }
-
-  getCurrentDescription(partner: Partner): string {
-    const lang = this.getCurrentLang();
-    if (lang === 'ar') return partner.descriptionAr;
-    if (lang === 'fr') return partner.descriptionFr;
-    return partner.descriptionEn;
-  }
-
-  getCurrentTags(partner: Partner): string[] {
-    const lang = this.getCurrentLang();
-    if (lang === 'ar') return partner.tagsAr;
-    if (lang === 'fr') return partner.tagsFr;
-    return partner.tagsEn;
   }
 
   getSectionTitle(): string {
@@ -472,9 +430,5 @@ export class PartnersComponent implements OnInit {
 
   trackByPartner(index: number, partner: Partner): number {
     return partner.id;
-  }
-
-  trackByTag(index: number, tag: string): string {
-    return tag;
   }
 }

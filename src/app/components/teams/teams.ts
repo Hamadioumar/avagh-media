@@ -104,40 +104,6 @@ interface TeamMember {
           </div>
         </div>
 
-        <!-- Design & Production Section -->
-        <div class="department-section" [attr.data-aos]="'fade-up'">
-          <h3 class="department-title">{{ getDesignTitle() }}</h3>
-          <div class="team-grid">
-            <article
-              class="team-member"
-              *ngFor="let member of getDesignTeam(); trackBy: trackByMember; index as i"
-              [attr.data-aos]="'fade-up'"
-              [attr.data-aos-delay]="i * 150"
-            >
-              <div class="member-image-container">
-                <ng-container
-                  *ngIf="!getImagePath(member.name).includes('female'); else femaleIcon"
-                >
-                  <img
-                    [src]="getImagePath(member.name)"
-                    [alt]="member.name"
-                    class="member-image"
-                    (error)="fallbackImage($event)"
-                  />
-                </ng-container>
-                <ng-template #femaleIcon>
-                  <mat-icon class="member-icon female-icon">female</mat-icon>
-                </ng-template>
-              </div>
-
-              <div class="member-info">
-                <h3 class="member-name">{{ member.name }}</h3>
-                <p class="member-position">{{ member.position }}</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
         <!-- Marketing & PR Section -->
         <div class="department-section" [attr.data-aos]="'fade-up'">
           <h3 class="department-title">{{ getMarketingTitle() }}</h3>
@@ -259,11 +225,6 @@ export class TeamsComponent implements OnInit {
 
   getImagePath(name: string): string {
     const formattedName = name.trim().toLowerCase();
-
-    // ✅ Special case for Marieme Elmehdi
-    if (formattedName === 'marieme elmehdi') {
-      return 'female'; // Material icon name
-    }
 
     const filename = formattedName.replace(/\s+/g, '-').replace(/[^a-z0-9\-]/g, '');
 
@@ -551,55 +512,10 @@ export class TeamsComponent implements OnInit {
     return editorial[currentLang as keyof typeof editorial];
   }
 
-  getDesignTeam(): TeamMember[] {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const design = {
-      ar: [
-        {
-          id: 11,
-          name: 'Marieme Elmehdi',
-          position: 'مسؤول قسم التصميم والإنتاج الفني',
-          department: 'التصميم',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
-      ],
-      en: [
-        {
-          id: 11,
-          name: 'Marieme Elmehdi',
-          position: 'Head of Design & Artistic Production',
-          department: 'Design',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
-      ],
-      fr: [
-        {
-          id: 11,
-          name: 'Marieme Elmehdi',
-          position: 'Chef du Design & Production Artistique',
-          department: 'Design',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
-      ],
-    };
-    return design[currentLang as keyof typeof design];
-  }
-
   getMarketingTeam(): TeamMember[] {
     const currentLang = this.languageService.getCurrentLanguage();
     const marketing = {
       ar: [
-        {
-          id: 12,
-          name: 'Hanan Cheikhne',
-          position: 'مدير التسويق والاتصال',
-          department: 'التسويق',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
         {
           id: 13,
           name: 'Mariem Towmy',
@@ -619,14 +535,6 @@ export class TeamsComponent implements OnInit {
       ],
       en: [
         {
-          id: 12,
-          name: 'Hanan Cheikhne',
-          position: 'Marketing & Communications Manager',
-          department: 'Marketing',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
-        {
           id: 13,
           name: 'Mariem Towmy',
           position: 'Public Relations Officer',
@@ -644,14 +552,6 @@ export class TeamsComponent implements OnInit {
         },
       ],
       fr: [
-        {
-          id: 12,
-          name: 'Hanan Cheikhne',
-          position: 'Directrice Marketing & Communication',
-          department: 'Marketing',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
         {
           id: 13,
           name: 'Mariem Towmy',
@@ -772,16 +672,6 @@ export class TeamsComponent implements OnInit {
       ar: 'قسم التحرير والإنتاج الإعلامي',
       en: 'Editorial & Media Production Department',
       fr: 'Département Édition & Production Médiatique',
-    };
-    return titles[currentLang as keyof typeof titles];
-  }
-
-  getDesignTitle(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const titles = {
-      ar: 'قسم التصميم والإنتاج الفني',
-      en: 'Design & Artistic Production Department',
-      fr: 'Département Design & Production Artistique',
     };
     return titles[currentLang as keyof typeof titles];
   }
