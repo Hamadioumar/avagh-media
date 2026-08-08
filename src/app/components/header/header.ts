@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme';
 import { ThemeToggleComponent } from '../theme-toggle/theme-toggle';
+import { LanguageSelectComponent } from '../language-select/language-select';
 import { Subscription } from 'rxjs';
 import { scrollBehavior } from '../../services/motion';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, ThemeToggleComponent],
+  imports: [CommonModule, ThemeToggleComponent, LanguageSelectComponent],
   template: `
     <header
       [class.scrolled]="isScrolled"
@@ -29,7 +30,16 @@ import { scrollBehavior } from '../../services/motion';
             role="button"
             [attr.aria-label]="translate('brand.home')"
           >
-            <img src="/logo.PNG" alt="AVAGH MEDIA" class="logo-image" />
+            <!-- width/height are logo.PNG's true intrinsic size (513x389). They
+                 give the browser the aspect ratio up front so the header does
+                 not reflow on first paint; CSS still controls the rendered size. -->
+            <img
+              src="/logo.PNG"
+              alt="AVAGH MEDIA"
+              class="logo-image"
+              width="513"
+              height="389"
+            />
             <span class="brand-tagline">{{ translate('brand.tagline') }}</span>
           </div>
         </div>
@@ -140,26 +150,9 @@ import { scrollBehavior } from '../../services/motion';
         </ul>
 
         <div class="nav-actions">
-          <!-- Language Switcher -->
-          <div
-            class="language-switcher"
-            role="radiogroup"
-            [attr.aria-label]="translate('lang.switcher')"
-          >
-            <button
-              *ngFor="let lang of languages; trackBy: trackByLang"
-              class="lang-btn"
-              [class.active]="currentLanguage === lang.code"
-              (click)="switchLanguage(lang.code)"
-              role="radio"
-              [attr.aria-checked]="currentLanguage === lang.code"
-              [attr.aria-label]="lang.label"
-              type="button"
-            >
-              <span class="lang-text">{{ lang.label }}</span>
-              <span class="lang-indicator" aria-hidden="true"></span>
-            </button>
-          </div>
+          <!-- Language Switcher (remark 1): a dropdown showing only the current
+               flag, replacing the old always-visible three-button bar. -->
+          <app-language-select variant="header"></app-language-select>
 
           <!-- Theme Toggle -->
           <app-theme-toggle></app-theme-toggle>
@@ -338,27 +331,12 @@ import { scrollBehavior } from '../../services/motion';
         </nav>
 
         <div class="drawer-footer">
-          <!-- Mobile Language Switcher -->
-          <div
-            class="mobile-language-switcher"
-            role="radiogroup"
-            [attr.aria-label]="translate('lang.switcher')"
-          >
-            <div class="lang-buttons">
-              <button
-                *ngFor="let lang of languages; trackBy: trackByLang"
-                class="mobile-lang-btn"
-                [class.active]="currentLanguage === lang.code"
-                (click)="switchLanguage(lang.code)"
-                role="radio"
-                [attr.aria-checked]="currentLanguage === lang.code"
-                [attr.aria-label]="lang.label"
-                type="button"
-              >
-                {{ lang.label }}
-              </button>
-            </div>
-          </div>
+          <!-- Same component as the header, drawer-styled: full-width trigger,
+               panel opens upward so it cannot run off a phone screen. -->
+          <app-language-select
+            variant="drawer"
+            (languageChosen)="closeMenu()"
+          ></app-language-select>
         </div>
       </div>
     </div>
@@ -382,11 +360,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private scrollThreshold = 20;
   private subscriptions: Subscription[] = [];
 
-  languages = [
-    { code: 'ar', label: 'عربي' },
-    { code: 'en', label: 'EN' },
-    { code: 'fr', label: 'FR' },
-  ];
+  // NOTE: the `languages` array moved to LanguageSelectComponent, where it also
+  // gained proper endonyms ('العربية' / 'English' / 'Français') in place of the
+  // old mixed 'عربي' / 'EN' / 'FR' labels.
 
   constructor(private languageService: LanguageService, private themeService: ThemeService) {}
 
@@ -484,19 +460,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
-  switchLanguage(language: string) {
-    this.languageService.setLanguage(language);
-
-    // Close mobile menu if open
-    if (this.menuOpen && window.innerWidth <= 968) {
-      this.closeMenu();
-    }
-
-    // Smooth scroll to top after language change
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: scrollBehavior() });
-    }, 100);
-  }
+  // NOTE: switchLanguage() lived here. It now belongs to LanguageSelectComponent.
+  // It also used to scroll the page to the top as a side effect of changing
+  // language, which threw away the reader's position — that is gone.
 
   scrollToTop() {
     window.scrollTo({
@@ -509,25 +475,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Delegates to the shared announcer on LanguageService. */
   private announceToScreenReader(message: string): void {
-    const announcement = document.createElement('div');
-    announcement.setAttribute('aria-live', 'polite');
-    announcement.setAttribute('aria-atomic', 'true');
-    announcement.className = 'sr-only';
-    announcement.textContent = message;
-
-    document.body.appendChild(announcement);
-
-    setTimeout(() => {
-      document.body.removeChild(announcement);
-    }, 1000);
+    this.languageService.announce(message);
   }
 
   translate(key: string): string {
     return this.languageService.translate(key);
-  }
-
-  trackByLang(index: number, lang: any): string {
-    return lang.code;
   }
 }

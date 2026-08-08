@@ -1,20 +1,45 @@
 // Enhanced Responsive Header with Mobile Drawer
 .header {
+  // Logo size ladder — single source of truth, consumed by .logo-image.
+  --logo-h: 56px;
+  --logo-max-w: 220px;
+
   position: fixed;
   top: 0;
   width: 100%;
   background: var(--color-background);
   z-index: 1000;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background var(--timing-normal) var(--easing-smooth),
+    box-shadow var(--timing-normal) var(--easing-smooth);
   border-bottom: 1px solid var(--color-border-primary);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 
+  @media (min-width: 1400px) {
+    --logo-h: 60px;
+  }
+  @media (max-width: 968px) {
+    --logo-h: 46px;
+    --logo-max-w: 170px;
+  }
+  @media (max-width: 640px) {
+    --logo-h: 40px;
+    --logo-max-w: 150px;
+  }
+  @media (max-width: 375px) {
+    --logo-h: 34px;
+    --logo-max-w: 128px;
+  }
+
   &.scrolled {
+    --logo-h: 46px; // one step down, ~18% — not the old 40% snap
     background: var(--color-background);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    border-bottom-color: var(--color-primary, #D35B5C);
+    border-bottom-color: var(--color-primary);
     border-bottom-width: 2px;
 
+    @media (max-width: 640px) {
+      --logo-h: 36px;
+    }
   }
 
   &.menu-open {
@@ -157,77 +182,7 @@
 }
 
 // Desktop Language Switcher
-.language-switcher {
-  display: flex;
-  background: var(--glass-background, rgba(248, 250, 252, 0.8));
-  border: 1px solid var(--color-border-primary, rgba(203, 213, 225, 0.3));
-  border-radius: var(--radius-lg);
-  padding: 0.25rem;
-  gap: 0.125rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 
-  @media (max-width: 968px) {
-    display: none; // Hide on mobile, show in drawer instead
-  }
-
-  &:hover {
-    background: var(--color-surface-hover, rgba(248, 250, 252, 1));
-    border-color: rgba(211, 91, 92, 0.2);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  }
-}
-
-.lang-btn {
-  padding: 0.5rem 0.75rem;
-  background: transparent;
-  border: none;
-  border-radius: var(--radius-lg);
-  color: var(--color-text-muted, #64748b);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  outline: none;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-
-  .lang-indicator {
-    width: 6px;
-    height: 6px;
-    border-radius: var(--radius-full);
-    background: transparent;
-    transition: all 0.3s ease;
-  }
-
-  &:hover,
-  &:focus {
-    background: rgba(211, 91, 92, 0.08);
-    color: var(--color-text-secondary, #475569);
-  }
-
-  &:focus-visible {
-    box-shadow: 0 0 0 2px rgba(211, 91, 92, 0.6);
-  }
-
-  &.active {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-    color: white;
-    box-shadow: 0 2px 8px rgba(184, 69, 70, 0.25), 0 1px 3px rgba(184, 69, 70, 0.1);
-    transform: scale(1.02);
-
-    .lang-indicator {
-      background: rgba(255, 255, 255, 0.8);
-    }
-  }
-
-  @media (max-width: 1200px) {
-    padding: 0.375rem 0.5rem;
-    font-size: 0.8rem;
-  }
-}
 
 // Enhanced Mobile Menu Toggle
 .nav-toggle {
@@ -337,7 +292,7 @@
   }
 
   &.active {
-    background: rgba(211, 91, 92, 0.1);
+    background: rgba(211, 91, 92, 0.045);
     border-color: rgba(211, 91, 92, 0.3);
 
     .hamburger-inner {
@@ -562,7 +517,7 @@
 
   &:hover,
   &:focus {
-    background: rgba(211, 91, 92, 0.08);
+    background: rgba(211, 91, 92, 0.036);
     color: var(--color-text-primary);
     transform: translateX(8px);
 
@@ -620,55 +575,18 @@
 }
 
 .drawer-footer {
-  padding: 5.5rem 2rem;
-  margin-bottom: 200px;
+  // Was `padding: 5.5rem 2rem; margin-bottom: 200px`, which put ~200px of dead
+  // space below the language control and forced the drawer to scroll.
+  padding: var(--space-lg) var(--space-xl);
   border-top: 1px solid var(--color-border-secondary, rgba(0, 0, 0, 0.1));
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--color-surface-hover);
 
   @media (max-width: 640px) {
-    padding: 1rem 1.5rem;
+    padding: var(--space-md) var(--space-lg);
   }
 }
 
-.mobile-language-switcher {
 
-  .lang-buttons {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
-  }
-}
-
-.mobile-lang-btn {
-  padding: 0.75rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-primary);
-  border-radius: var(--radius-lg);
-  color: var(--color-text-secondary);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-align: center;
-
-  &:hover,
-  &:focus {
-    background: var(--color-surface-hover);
-    border-color: var(--color-primary);
-    color: var(--color-text-primary);
-  }
-
-  &:focus-visible {
-    box-shadow: 0 0 0 2px rgba(211, 91, 92, 0.6);
-  }
-
-  &.active {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-    color: white;
-    transform: scale(1.05);
-  }
-}
 
 // Mobile Backdrop
 .mobile-backdrop {
@@ -788,7 +706,7 @@
   &:hover,
   &:focus {
     color: #f8fafc;
-    background: rgba(211, 91, 92, 0.15);
+    background: rgba(211, 91, 92, 0.068);
   }
 }
 
@@ -798,7 +716,7 @@
 
   &:hover,
   &:focus {
-    background: rgba(211, 91, 92, 0.15);
+    background: rgba(211, 91, 92, 0.068);
     color: #f8fafc;
   }
 }
@@ -822,25 +740,7 @@
   }
 }
 
-:host-context(.theme-dark) .language-switcher {
-  background: rgba(51, 65, 85, 0.8);
-  border-color: rgba(71, 85, 105, 0.4);
 
-  &:hover {
-    background: rgba(51, 65, 85, 1);
-    border-color: rgba(211, 91, 92, 0.3);
-  }
-}
-
-:host-context(.theme-dark) .lang-btn {
-  color: #94a3b8;
-
-  &:hover,
-  &:focus {
-    background: rgba(211, 91, 92, 0.12);
-    color: #cbd5e1;
-  }
-}
 
 :host-context(.theme-dark) .nav-toggle {
   background: rgba(51, 65, 85, 0.8);
@@ -862,7 +762,7 @@
   }
 
   &.active {
-    background: rgba(211, 91, 92, 0.15);
+    background: rgba(211, 91, 92, 0.068);
     border-color: rgba(211, 91, 92, 0.4);
 
     .hamburger-inner::before,
@@ -882,23 +782,11 @@
 
   &:hover,
   &:focus {
-    background: rgba(211, 91, 92, 0.15);
+    background: rgba(211, 91, 92, 0.068);
     color: var(--color-primary);
   }
 }
 
-:host-context(.theme-dark) .mobile-lang-btn {
-  background: rgba(51, 65, 85, 0.8);
-  border-color: rgba(71, 85, 105, 0.4);
-  color: #94a3b8;
-
-  &:hover,
-  &:focus {
-    background: rgba(51, 65, 85, 1);
-    border-color: rgba(211, 91, 92, 0.3);
-    color: #cbd5e1;
-  }
-}
 
 // ===============================
 // RESPONSIVE BREAKPOINTS
@@ -1026,7 +914,7 @@
   }
 
   .nav-toggle,
-  .language-switcher,
+  app-language-select,
   .progress-bar,
   .mobile-drawer,
   .mobile-backdrop {
@@ -1108,71 +996,25 @@
 }
 
 // Main Logo Image
+// Logo sizing (remark 1: "resized to an optimal dimension within the header for
+// better balance"). Previously a clamp() plus six overlapping media queries plus
+// a .scrolled override, which resolved to an unpredictable 28-72px and made the
+// logo snap by up to 40% on scroll. Now one variable with discrete steps, set on
+// .header (see the `--logo-h` block there) and simply consumed here.
 .logo-image {
-  height: clamp(3rem, 6vw, 4.5rem);
+  height: var(--logo-h);
   width: auto;
-  max-width: 280px;
+  max-width: var(--logo-max-w);
   object-fit: contain;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: height var(--timing-normal) var(--easing-smooth);
   display: block;
 
   // Prevent image drag
   -webkit-user-drag: none;
-  -khtml-user-drag: none;
-  -moz-user-drag: none;
-  -o-user-drag: none;
-
-  // Prevent image selection
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
 
   // Smooth rendering with transparency support
   image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
-
-  // Ensure transparency is preserved
-  mix-blend-mode: normal;
-
-  // Large desktop
-  @media (min-width: 1400px) {
-    height: 3rem;
-  }
-
-  // Desktop
-  @media (min-width: 1200px) and (max-width: 1399px) {
-    height: 2.75rem;
-  }
-
-  // Laptop
-  @media (min-width: 969px) and (max-width: 1199px) {
-    height: 2.5rem;
-  }
-
-  // Tablet
-  @media (min-width: 769px) and (max-width: 968px) {
-    height: clamp(2rem, 4vw, 2.5rem);
-    max-width: 180px;
-  }
-
-  // Mobile landscape
-  @media (min-width: 641px) and (max-width: 768px) {
-    height: clamp(1.75rem, 4vw, 2.25rem);
-    max-width: 160px;
-  }
-
-  // Mobile portrait
-  @media (max-width: 640px) {
-    height: clamp(1.5rem, 5vw, 2rem);
-    max-width: 140px;
-  }
-
-  // Small mobile
-  @media (max-width: 375px) {
-    height: clamp(1.25rem, 5vw, 1.75rem);
-    max-width: 120px;
-  }
 }
 
 // Brand Tagline
@@ -1206,17 +1048,9 @@
 }
 
 // Logo with scrolled header (slightly smaller)
-.header.scrolled .logo-image {
-  height: clamp(1.75rem, 4.5vw, 2.75rem);
-
-  @media (max-width: 768px) {
-    height: clamp(1.5rem, 4vw, 2rem);
-  }
-
-  @media (max-width: 640px) {
-    height: clamp(1.25rem, 4.5vw, 1.75rem);
-  }
-}
+// NOTE: `.header.scrolled .logo-image` lived here and shrank the logo by up to
+// 40%, which read as a snap. The scrolled state now steps --logo-h down one
+// notch (44px -> 36px) on .header instead.
 
 // ===============================
 // MOBILE DRAWER LOGO STYLES

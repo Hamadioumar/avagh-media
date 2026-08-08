@@ -48,8 +48,12 @@
     </svg>
   </button>
 
-  <!-- Theme Debug Info (Development Only) -->
-  <div class="theme-debug" *ngIf="showDebug">
+  <!-- Theme Debug Info (development only).
+       NOTE: this was `*ngIf="showDebug"` — testing the signal FUNCTION, which is
+       always truthy — so the strip rendered on the live site regardless of the
+       flag's value. It now calls the signal, and the signal itself is seeded
+       from isDevMode() so it cannot ship again. -->
+  <div class="theme-debug" *ngIf="showDebug()">
     <div class="debug-info">
       <small>
         Theme: {{ currentTheme() }} | Dark: {{ isDark() }} | Language: {{ currentLanguage() }} |

@@ -255,16 +255,16 @@ import { Subscription } from 'rxjs';
       text-align: left;
       
       &:hover {
-        background: rgba(211, 91, 92, 0.08);
+        background: rgba(211, 91, 92, 0.036);
       }
       
       &:focus-visible {
-        background: rgba(211, 91, 92, 0.08);
+        background: rgba(211, 91, 92, 0.036);
         box-shadow: 0 0 0 2px rgba(211, 91, 92, 0.3);
       }
       
       &.active {
-        background: rgba(211, 91, 92, 0.1);
+        background: rgba(211, 91, 92, 0.045);
         
         .option-icon {
           filter: drop-shadow(0 0 4px currentColor);
@@ -278,7 +278,7 @@ import { Subscription } from 'rxjs';
       
       :host-context(.theme-dark) & {
         &:hover {
-          background: rgba(211, 91, 92, 0.12);
+          background: rgba(211, 91, 92, 0.054);
         }
         
         &.active .option-label {

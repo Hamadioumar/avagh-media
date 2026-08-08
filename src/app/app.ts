@@ -1,4 +1,4 @@
-import { Component, signal, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, signal, OnInit, OnDestroy, HostListener, isDevMode } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LanguageService } from './services/language.service';
 import { ThemeService } from './services/theme';
@@ -15,6 +15,9 @@ import { ContactComponent } from './components/contact/contact';
 import { TeamsComponent } from './components/teams/teams';
 import { PortfolioComponent } from './components/portfolio/portfolio';
 import { Subscription } from 'rxjs';
+
+/** Local switch for the on-screen theme/language readout. See showDebug below. */
+const DEBUG_READOUT = false;
 
 @Component({
   selector: 'app-root',
@@ -46,8 +49,10 @@ export class App implements OnInit, OnDestroy {
   protected readonly isLoading = signal(true);
   protected readonly showScrollTop = signal(false);
 
-  // Development debug mode
-  protected readonly showDebug = signal(false); // Set to true for development
+  // Theme/language readout in the corner of the screen. Flip DEBUG_READOUT to
+  // true while developing; the isDevMode() guard means it can never ship even
+  // if someone leaves it on.
+  protected readonly showDebug = signal(isDevMode() && DEBUG_READOUT);
 
   private subscriptions: Subscription[] = [];
   private scrollThreshold = 300;

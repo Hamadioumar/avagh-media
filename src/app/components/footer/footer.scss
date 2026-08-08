@@ -444,7 +444,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(211, 91, 92, 0.02), rgba(212, 167, 106, 0.01));
+    background: linear-gradient(135deg, rgba(211, 91, 92, 0.009), rgba(212, 167, 106, 0.005));
     border-radius: var(--radius-2xl, 24px);
   }
   
@@ -509,7 +509,7 @@
   &:focus {
     background: var(--color-surface, rgba(255, 255, 255, 1));
     border-color: var(--color-primary, #D35B5C);
-    box-shadow: 0 0 0 3px var(--color-primary-light, rgba(211, 91, 92, 0.1));
+    box-shadow: 0 0 0 3px var(--color-primary-light, rgba(211, 91, 92, 0.045));
   }
 }
 

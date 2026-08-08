@@ -56,6 +56,9 @@ html {
   // ---------------------------------------------------------------------------
   --color-primary: #D35B5C; // brand brick red — fills, borders, graphics
   --color-primary-hover: #B84546;
+  // Hover/selected wash. Note this is a UI state, not an ambient decoration:
+  // the large background gradients use much lower alphas, because brick red at
+  // 0.05 over white reads distinctly pink where the old blue was near-invisible.
   --color-primary-light: rgba(211, 91, 92, 0.1);
   --color-primary-alpha: rgba(211, 91, 92, 0.35);
   // #D35B5C is only 3.8:1 on white, which fails WCAG AA for body text.
@@ -289,16 +292,16 @@ body {
 
   // Ambient warm gradients, retinted from the brand brick red + copper.
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(211, 91, 92, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(195, 140, 87, 0.04) 0%, transparent 50%),
-    radial-gradient(circle at 40% 60%, rgba(212, 167, 106, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 20% 20%, rgba(211, 91, 92, 0.023) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(195, 140, 87, 0.018) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(212, 167, 106, 0.013) 0%, transparent 50%),
     radial-gradient(ellipse at 50% 100%, rgba(42, 36, 34, 0.02) 0%, transparent 70%);
 
   .theme-dark & {
     background-image:
-      radial-gradient(circle at 20% 20%, rgba(232, 120, 122, 0.08) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(212, 167, 106, 0.05) 0%, transparent 50%),
-      radial-gradient(circle at 40% 60%, rgba(195, 140, 87, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 20% 20%, rgba(232, 120, 122, 0.036) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(212, 167, 106, 0.023) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, rgba(195, 140, 87, 0.018) 0%, transparent 50%),
       radial-gradient(ellipse at 50% 100%, rgba(232, 227, 224, 0.02) 0%, transparent 70%);
   }
 }

@@ -14,9 +14,9 @@
 //     width: 100%;
 //     height: 100%;
 //     background: 
-//       radial-gradient(circle at 25% 25%, rgba(211, 91, 92, 0.08) 0%, transparent 50%),
-//       radial-gradient(circle at 75% 75%, rgba(212, 167, 106, 0.06) 0%, transparent 50%),
-//       radial-gradient(circle at 50% 50%, rgba(195, 140, 87, 0.04) 0%, transparent 50%);
+//       radial-gradient(circle at 25% 25%, rgba(211, 91, 92, 0.036) 0%, transparent 50%),
+//       radial-gradient(circle at 75% 75%, rgba(212, 167, 106, 0.027) 0%, transparent 50%),
+//       radial-gradient(circle at 50% 50%, rgba(195, 140, 87, 0.018) 0%, transparent 50%);
 //     animation: backgroundMove 20s ease-in-out infinite;
 //     pointer-events: none;
 //   }
@@ -99,7 +99,7 @@
 //     left: 0;
 //     right: 0;
 //     bottom: 0;
-//     background: linear-gradient(135deg, rgba(211, 91, 92, 0.03), rgba(212, 167, 106, 0.02));
+//     background: linear-gradient(135deg, rgba(211, 91, 92, 0.013), rgba(212, 167, 106, 0.009));
 //     opacity: 0;
 //     transition: opacity var(--timing-normal, 0.4s) ease;
 //     border-radius: var(--radius-2xl, 24px);
@@ -497,7 +497,7 @@
 //     left: 0;
 //     right: 0;
 //     bottom: 0;
-//     background: linear-gradient(135deg, rgba(211, 91, 92, 0.03), rgba(212, 167, 106, 0.02));
+//     background: linear-gradient(135deg, rgba(211, 91, 92, 0.013), rgba(212, 167, 106, 0.009));
 //     border-radius: var(--radius-2xl, 24px);
 //   }
   
@@ -583,9 +583,9 @@
     
 //     &::before {
 //       background: 
-//         radial-gradient(circle at 25% 25%, rgba(211, 91, 92, 0.12) 0%, transparent 50%),
-//         radial-gradient(circle at 75% 75%, rgba(212, 167, 106, 0.08) 0%, transparent 50%),
-//         radial-gradient(circle at 50% 50%, rgba(195, 140, 87, 0.06) 0%, transparent 50%);
+//         radial-gradient(circle at 25% 25%, rgba(211, 91, 92, 0.054) 0%, transparent 50%),
+//         radial-gradient(circle at 75% 75%, rgba(212, 167, 106, 0.036) 0%, transparent 50%),
+//         radial-gradient(circle at 50% 50%, rgba(195, 140, 87, 0.027) 0%, transparent 50%);
 //     }
 //   }
   
@@ -640,7 +640,7 @@
 //     border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.3));
     
 //     &::before {
-//       background: linear-gradient(135deg, rgba(211, 91, 92, 0.05), rgba(212, 167, 106, 0.03));
+//       background: linear-gradient(135deg, rgba(211, 91, 92, 0.023), rgba(212, 167, 106, 0.013));
 //     }
 //   }
 // }
