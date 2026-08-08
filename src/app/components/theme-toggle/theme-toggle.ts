@@ -119,12 +119,12 @@ import { Subscription } from 'rxjs';
     }
 
     :host-context(.theme-dark) .theme-toggle {
-      background: rgba(51, 65, 85, 0.8);
-      border-color: rgba(71, 85, 105, 0.4);
+      background: rgba(46, 40, 39, 0.8);
+      border-color: rgba(59, 52, 50, 0.4);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       
       &:hover {
-        background: rgba(51, 65, 85, 1);
+        background: rgba(46, 40, 39, 1);
         border-color: rgba(211, 91, 92, 0.3);
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
       }
@@ -155,7 +155,7 @@ import { Subscription } from 'rxjs';
       }
       
       :host-context(.theme-dark) & {
-        color: #94a3b8;
+        color: #a19a94;
         
         &.active {
           color: var(--color-primary);
@@ -186,7 +186,7 @@ import { Subscription } from 'rxjs';
       transition: color 0.3s ease;
       
       :host-context(.theme-dark) & {
-        color: #94a3b8;
+        color: #a19a94;
       }
     }
 
@@ -228,8 +228,8 @@ import { Subscription } from 'rxjs';
       }
       
       :host-context(.theme-dark) & {
-        background: rgba(30, 41, 59, 0.95);
-        border-color: rgba(71, 85, 105, 0.3);
+        background: rgba(32, 27, 26, 0.95);
+        border-color: rgba(59, 52, 50, 0.3);
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
       }
     }
@@ -299,7 +299,7 @@ import { Subscription } from 'rxjs';
       transition: all 0.3s ease;
       
       :host-context(.theme-dark) & {
-        color: #cbd5e1;
+        color: #d6d1cd;
       }
     }
 
@@ -344,8 +344,8 @@ import { Subscription } from 'rxjs';
         background: white;
         
         :host-context(.theme-dark) & {
-          border-color: #f8fafc;
-          background: #1e293b;
+          border-color: #faf9f8;
+          background: #201b1a;
         }
       }
       
@@ -353,7 +353,7 @@ import { Subscription } from 'rxjs';
         color: #1e293b !important;
         
         :host-context(.theme-dark) & {
-          color: #f8fafc !important;
+          color: #faf9f8 !important;
         }
       }
     }

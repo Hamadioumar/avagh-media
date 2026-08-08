@@ -386,7 +386,7 @@
 
   // Theme support
   :host-context(.theme-dark) & {
-    background: rgba(15, 23, 42, 0.98);
+    background: rgba(20, 17, 16, 0.98);
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
@@ -414,8 +414,8 @@
   :host-context(.theme-dark) & {
     background: linear-gradient(
       to bottom,
-      rgba(15, 23, 42, 0.98) 0%,
-      rgba(15, 23, 42, 0.98) 80%,
+      rgba(20, 17, 16, 0.98) 0%,
+      rgba(20, 17, 16, 0.98) 80%,
       transparent 100%
     );
   }
@@ -441,8 +441,8 @@
   outline: none;
 
   :host-context(.theme-dark) & {
-    background: #1e293b;
-    color: #f1f5f9;
+    background: #201b1a;
+    color: #f4f2f0;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   }
 
@@ -588,7 +588,7 @@
   }
 
   :host-context(.theme-dark) & {
-    color: #94a3b8;
+    color: #a19a94;
   }
 }
 
@@ -600,7 +600,7 @@
   margin-bottom: 1.5rem;
 
   :host-context(.theme-dark) & {
-    color: #f1f5f9;
+    color: #f4f2f0;
   }
 
   @media (max-width: 768px) {
@@ -615,7 +615,7 @@
   line-height: 1.75;
 
   :host-context(.theme-dark) & {
-    color: #cbd5e1;
+    color: #d6d1cd;
   }
 
   p {
@@ -631,7 +631,7 @@
     font-weight: 700;
 
     :host-context(.theme-dark) & {
-      color: #f1f5f9;
+      color: #f4f2f0;
     }
   }
 

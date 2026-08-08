@@ -679,18 +679,18 @@
 
 // Dark theme overrides
 :host-context(.theme-dark) .header {
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(20, 17, 16, 0.9);
   border-bottom-color: rgba(255, 255, 255, 0.1);
 
   &.scrolled {
-    background: rgba(15, 23, 42, 0.95);
+    background: rgba(20, 17, 16, 0.95);
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
     border-bottom-color: var(--color-primary);
   }
 }
 
 :host-context(.theme-dark) .mobile-drawer {
-  background: rgba(15, 23, 42, 0.98);
+  background: rgba(20, 17, 16, 0.98);
   box-shadow: -4px 0 24px rgba(0, 0, 0, 0.4);
   border-left-color: rgba(255, 255, 255, 0.1);
 
@@ -701,23 +701,23 @@
 }
 
 :host-context(.theme-dark) .nav-link {
-  color: #cbd5e1;
+  color: #d6d1cd;
 
   &:hover,
   &:focus {
-    color: #f8fafc;
+    color: #faf9f8;
     background: rgba(211, 91, 92, 0.068);
   }
 }
 
 :host-context(.theme-dark) .drawer-link {
-  color: #cbd5e1;
+  color: #d6d1cd;
   border-bottom-color: rgba(255, 255, 255, 0.08);
 
   &:hover,
   &:focus {
     background: rgba(211, 91, 92, 0.068);
-    color: #f8fafc;
+    color: #faf9f8;
   }
 }
 
@@ -743,21 +743,21 @@
 
 
 :host-context(.theme-dark) .nav-toggle {
-  background: rgba(51, 65, 85, 0.8);
-  border-color: rgba(71, 85, 105, 0.4);
+  background: rgba(46, 40, 39, 0.8);
+  border-color: rgba(59, 52, 50, 0.4);
 
   .hamburger-inner {
-    background: #cbd5e1;
+    background: #d6d1cd;
 
     &::before,
     &::after {
-      background: #cbd5e1;
+      background: #d6d1cd;
     }
   }
 
   &:hover,
   &:focus {
-    background: rgba(51, 65, 85, 1);
+    background: rgba(46, 40, 39, 1);
     border-color: rgba(211, 91, 92, 0.3);
   }
 
@@ -778,7 +778,7 @@
 
 :host-context(.theme-dark) .drawer-close {
   background: rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
+  color: #d6d1cd;
 
   &:hover,
   &:focus {
@@ -869,8 +869,8 @@
   }
 
   :host-context(.theme-dark) .header {
-    background: rgba(15, 23, 42, 0.98);
-    border-bottom-color: #f8fafc;
+    background: rgba(20, 17, 16, 0.98);
+    border-bottom-color: #faf9f8;
   }
 
   .nav-link {
@@ -883,11 +883,11 @@
   }
 
   :host-context(.theme-dark) .nav-link {
-    color: #f8fafc;
+    color: #faf9f8;
 
     &:hover,
     &:focus {
-      background: #334155;
+      background: #2e2827;
     }
   }
 
@@ -899,8 +899,8 @@
   }
 
   :host-context(.theme-dark) .mobile-drawer {
-    border-color: #f8fafc;
-    background: rgba(15, 23, 42, 0.98);
+    border-color: #faf9f8;
+    background: rgba(20, 17, 16, 0.98);
   }
 }
 
@@ -1009,6 +1009,17 @@
   transition: height var(--timing-normal) var(--easing-smooth);
   display: block;
 
+  // logo.PNG is near-black type plus a red mark on a transparent background, so
+  // on the dark header it all but disappears. Until a light-on-dark logo variant
+  // is supplied, sit the mark on a light plate: that keeps the brand colours
+  // exact, where a CSS filter would either wash out the red (brightness/invert)
+  // or shift its hue.
+  :host-context(.theme-dark) & {
+    background: #ffffff;
+    padding: 4px 8px;
+    border-radius: var(--radius-md);
+  }
+
   // Prevent image drag
   -webkit-user-drag: none;
   user-select: none;
@@ -1036,7 +1047,7 @@
 
   // Dark theme
   :host-context(.theme-dark) & {
-    color: var(--color-text-muted, #94a3b8);
+    color: var(--color-text-muted, #a19a94);
   }
 }
 

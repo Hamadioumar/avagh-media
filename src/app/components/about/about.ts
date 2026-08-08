@@ -81,39 +81,40 @@ interface CompanyValue {
           <div class="about-visual" [attr.data-aos]="'fade-left'" [attr.data-aos-delay]="'300'">
             <div class="visual-container">
               
-              <!-- Interactive Video Card -->
-              <div class="video-card" (click)="playVideo()" (keydown.enter)="playVideo()" (keydown.space)="playVideo()" 
-                   tabindex="0" role="button" [attr.aria-label]="getVideoLabel()">
+              <!--
+                Feature image card.
+
+                This used to present itself as a video player: a play button, a
+                "2:30" duration and an "exclusive" badge, over a remote Unsplash
+                stock photo — while playVideo() only wrote to the console, so
+                clicking it did nothing. That is exactly the kind of detail the
+                client's remark 3 is about, so it is now an honest still image
+                using our own photography.
+
+                Remark 2 also asks for the word حصري to be removed from
+                picture/video placeholders; the badge that carried it is gone.
+
+                When hero-loop.mp4 ships, this can become a real "watch the reel"
+                control that scrolls to #home.
+              -->
+              <figure class="video-card">
                 <div class="video-background">
-                  <img 
-                    src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=400&fit=crop" 
-                    alt="AVAGH MEDIA Studio"
+                  <img
+                    src="/assets/images/school_charity/school-charity-3.jpeg"
+                    [alt]="getVideoTitle()"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div class="video-overlay"></div>
                 </div>
-                
-                <div class="video-content">
-                  <div class="play-button" [attr.aria-label]="getPlayButtonLabel()">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M8 5v14l11-7z"/>
-                    </svg>
-                  </div>
-                  
+
+                <figcaption class="video-content">
                   <div class="video-info">
                     <h4>{{ getVideoTitle() }}</h4>
                     <p>{{ getVideoSubtitle() }}</p>
-                    <div class="video-duration">{{ getVideoDuration() }}</div>
                   </div>
-                </div>
-                
-                <div class="video-badge">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                  </svg>
-                  <span>{{ getBadgeText() }}</span>
-                </div>
-              </div>
+                </figcaption>
+              </figure>
               
               <!-- Floating Elements -->
               <div class="floating-elements" aria-hidden="true">
@@ -354,29 +355,23 @@ export class AboutComponent implements OnInit {
     return titles[currentLang as keyof typeof titles];
   }
 
+  // The previous copy was "Tour inside our production facilities", which
+  // described a video tour that does not exist. This describes what the image
+  // actually shows.
+  // TODO: confirm this wording with the client.
   getVideoSubtitle(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const subtitles = {
-      ar: 'جولة داخل منشآتنا الإنتاجية',
-      en: 'Tour inside our production facilities',
-      fr: 'Visite de nos installations de production'
+      ar: 'من مشاريعنا الميدانية',
+      en: 'From our field projects',
+      fr: 'Nos projets sur le terrain'
     };
     return subtitles[currentLang as keyof typeof subtitles];
   }
 
-  getVideoDuration(): string {
-    return '2:30';
-  }
-
-  getBadgeText(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const texts = {
-      ar: 'حصري',
-      en: 'Exclusive',
-      fr: 'Exclusif'
-    };
-    return texts[currentLang as keyof typeof texts];
-  }
+  // NOTE: getVideoDuration() ('2:30') and getBadgeText() ('حصري' / 'Exclusive' /
+  // 'Exclusif') were removed with the fake video player. The Arabic badge text is
+  // the one remark 2 asks to be taken off picture/video placeholders.
 
   // Mission & Vision
   getMissionTitle(): string {
@@ -470,27 +465,10 @@ export class AboutComponent implements OnInit {
     return titles[currentLang as keyof typeof titles];
   }
 
+  // NOTE: getVideoLabel() and getPlayButtonLabel() were removed with the fake
+  // video player. The card is now a <figure> and needs no interactive label.
+
   // Accessibility labels
-  getVideoLabel(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const labels = {
-      ar: 'تشغيل فيديو جولة في الاستوديو',
-      en: 'Play studio tour video',
-      fr: 'Lire la vidéo de visite du studio'
-    };
-    return labels[currentLang as keyof typeof labels];
-  }
-
-  getPlayButtonLabel(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const labels = {
-      ar: 'تشغيل الفيديو',
-      en: 'Play video',
-      fr: 'Lire la vidéo'
-    };
-    return labels[currentLang as keyof typeof labels];
-  }
-
   getPrimaryCtaLabel(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const labels = {
@@ -511,12 +489,8 @@ export class AboutComponent implements OnInit {
     return labels[currentLang as keyof typeof labels];
   }
 
-  // Action methods
-  playVideo(): void {
-    // In a real implementation, this would open a video modal or player
-    console.log('Playing studio tour video');
-    // You could implement modal logic here or redirect to video page
-  }
+  // NOTE: playVideo() was removed. It only console.log'd, so the card advertised
+  // a video and then did nothing when clicked.
 
   scrollToContact(): void {
     const element = document.getElementById('contact');
