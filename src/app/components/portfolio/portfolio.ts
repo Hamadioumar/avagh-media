@@ -1,34 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
+import { CampaignModalComponent } from './campaign-modal/campaign-modal';
+import { CAMPAIGNS } from '../../data/campaigns.data';
+import {
+  CAMPAIGN_CATEGORY_LABEL_KEY,
+  CAMPAIGN_CATEGORY_ORDER,
+  Campaign,
+  CampaignCategory,
+} from '../../models/campaign';
 
-interface PortfolioItem {
-  id: number;
-  type: 'campaign' | 'video' | 'brand';
-  title: {
-    ar: string;
-    en: string;
-    fr: string;
-  };
-  description: {
-    ar: string;
-    en: string;
-    fr: string;
-  };
-  category: {
-    ar: string;
-    en: string;
-    fr: string;
-  };
-  image: string;
-  videoUrl?: string;
-  clientLogo?: string;
-}
+/** How many cards to show before "Load More". */
+const PAGE_SIZE = 6;
 
+/**
+ * Portfolio section (client remark 4).
+ *
+ * The data model change is the substance here — see campaigns.data.ts. This
+ * component's job is to present campaigns so that different kinds of work read
+ * differently, rather than as a uniform grid of identical tiles.
+ */
 @Component({
   selector: 'app-portfolio',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, CampaignModalComponent],
   template: `
     <section id="portfolio" class="portfolio-section">
       <div class="container">
@@ -37,277 +32,226 @@ interface PortfolioItem {
           <p class="section-subtitle">{{ translate('portfolio.subtitle') }}</p>
         </div>
 
-        <!-- Filter Tabs -->
-        <div class="portfolio-filters" data-aos="fade-up" data-aos-delay="100">
+        <!--
+          Filter row. Offers 'all' plus ONLY the categories that actually have
+          campaigns, and hides itself entirely unless there are at least two kinds
+          of work to filter between. That is why the old empty video/brand tabs
+          cannot come back: an empty tab is unrepresentable.
+        -->
+        <div
+          class="portfolio-filters"
+          *ngIf="showFilters"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
           <button
-            *ngFor="let filter of filters"
+            *ngFor="let cat of categories"
             class="filter-btn"
-            [class.active]="activeFilter === filter.value"
-            (click)="setFilter(filter.value)"
+            [class.active]="activeCategory === cat"
+            [attr.aria-pressed]="activeCategory === cat"
+            (click)="setCategory(cat)"
             type="button"
           >
-            {{ getFilterLabel(filter.value) }}
+            {{ categoryLabel(cat) }}
           </button>
         </div>
 
-        <!-- Portfolio Grid -->
-        <div class="portfolio-grid" data-aos="fade-up" data-aos-delay="200">
-          <div
-            *ngFor="let item of filteredItems(); trackBy: trackByItem"
+        <p class="sr-only" aria-live="polite">
+          {{ filtered.length }} {{ translate('portfolio.resultCount') }}
+        </p>
+
+        <!--
+          "single" collapses the multi-column grid to one centred column. A lone
+          featured card spanning 2 of 3 columns leaves a third of the row empty,
+          which reads as a card that failed to load. The class stops applying by
+          itself once a second campaign is added.
+        -->
+        <div
+          class="portfolio-grid"
+          [class.single]="filtered.length === 1"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          <article
+            *ngFor="let campaign of paged; trackBy: trackByCampaign"
             class="portfolio-item"
-            [attr.data-type]="item.type"
+            [attr.data-category]="campaign.category"
+            [class.featured]="campaign.isFeatured"
           >
             <div class="item-card">
               <div class="item-image">
-                <img [src]="item.image" [alt]="getItemTitle(item)" loading="lazy" />
+                <img
+                  *ngIf="cover(campaign) as coverSrc"
+                  [src]="coverSrc"
+                  [alt]="lang.t(campaign.title)"
+                  loading="lazy"
+                  decoding="async"
+                />
+
                 <div class="item-overlay">
                   <div class="overlay-content">
-                    <span class="item-category">{{ getItemCategory(item) }}</span>
-                    <h3 class="item-title">{{ getItemTitle(item) }}</h3>
-                    <p class="item-description">{{ getItemDescription(item) }}</p>
-                    <button class="view-btn" type="button">
+                    <span class="item-category">{{ categoryLabel(campaign.category) }}</span>
+                    <h3 class="item-title">{{ lang.t(campaign.title) }}</h3>
+                    <p class="item-description">{{ lang.t(campaign.summary) }}</p>
+                    <!--
+                      Presentational only. This used to be a real <button> inside
+                      an opacity:0 overlay, so keyboard users tabbed to an
+                      invisible control. The whole card is now one button
+                      (.item-trigger) and this is inert.
+                    -->
+                    <span class="view-btn" aria-hidden="true">
                       <span>{{ translate('portfolio.viewProject') }}</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                       </svg>
-                    </button>
+                    </span>
                   </div>
                 </div>
-                <div *ngIf="item.type === 'video'" class="play-icon" aria-hidden="true">
+
+                <div *ngIf="videoCount(campaign) > 0" class="play-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M8 5v14l11-7z"/>
+                    <path d="M8 5v14l11-7z" />
                   </svg>
                 </div>
               </div>
+
               <div class="item-footer">
-                <img *ngIf="item.clientLogo" [src]="item.clientLogo" [alt]="getItemTitle(item)" class="client-logo" />
-                <span class="item-type-badge">{{ getTypeLabel(item.type) }}</span>
+                <span class="item-type-badge">{{ categoryLabel(campaign.category) }}</span>
+                <span class="item-media-count">{{ mediaSummary(campaign) }}</span>
               </div>
+
+              <!-- One tab stop per card, covering the whole tile. -->
+              <button
+                type="button"
+                class="item-trigger"
+                [attr.aria-label]="translate('portfolio.viewProject') + ': ' + lang.t(campaign.title)"
+                (click)="openCampaign(campaign)"
+              ></button>
             </div>
-          </div>
+          </article>
         </div>
 
-        <!-- Load More Button -->
-        <div class="portfolio-footer" data-aos="fade-up" data-aos-delay="300">
-          <button class="load-more-btn" type="button">
+        <div
+          class="portfolio-footer"
+          *ngIf="filtered.length > visibleCount"
+          data-aos="fade-up"
+          data-aos-delay="300"
+        >
+          <button class="load-more-btn" type="button" (click)="loadMore()">
             <span>{{ translate('portfolio.loadMore') }}</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
         </div>
       </div>
     </section>
+
+    <!--
+      Placed AFTER </section> deliberately: several sections use backdrop-filter,
+      which creates a containing block, and a position: fixed backdrop nested
+      inside one would be clipped to the section instead of covering the viewport.
+    -->
+    <app-campaign-modal
+      *ngIf="selectedCampaign"
+      [campaign]="selectedCampaign"
+      (closed)="closeCampaign()"
+    ></app-campaign-modal>
   `,
-  styleUrls: ['./portfolio.scss']
+  styleUrls: ['./portfolio.scss'],
 })
 export class PortfolioComponent {
-  activeFilter: string = 'all';
+  readonly lang = inject(LanguageService);
 
-  filters = [
-    { value: 'all' },
-    { value: 'campaign' },
-    { value: 'video' },
-    { value: 'brand' }
-  ];
+  readonly campaigns = CAMPAIGNS;
 
-  portfolioItems: PortfolioItem[] = [
-    {
-      id: 1,
-      type: 'campaign',
-      title: {
-        ar: 'مشروع خيري مدرسي',
-        en: 'School Charity Project',
-        fr: 'Projet Caritatif Scolaire'
-      },
-      description: {
-        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
-        en: 'Charitable initiative aimed at supporting education and improving school environment',
-        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
-      },
-      category: {
-        ar: 'حملات خيرية',
-        en: 'Charity Campaigns',
-        fr: 'Campagnes Caritatives'
-      },
-      image: '/assets/images/school_charity/school-charity-1.jpeg'
-    },
-    {
-      id: 2,
-      type: 'campaign',
-      title: {
-        ar: 'مشروع خيري مدرسي',
-        en: 'School Charity Project',
-        fr: 'Projet Caritatif Scolaire'
-      },
-      description: {
-        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
-        en: 'Charitable initiative aimed at supporting education and improving school environment',
-        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
-      },
-      category: {
-        ar: 'حملات خيرية',
-        en: 'Charity Campaigns',
-        fr: 'Campagnes Caritatives'
-      },
-      image: '/assets/images/school_charity/school-charity-2.jpeg'
-    },
-    {
-      id: 3,
-      type: 'campaign',
-      title: {
-        ar: 'مشروع خيري مدرسي',
-        en: 'School Charity Project',
-        fr: 'Projet Caritatif Scolaire'
-      },
-      description: {
-        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
-        en: 'Charitable initiative aimed at supporting education and improving school environment',
-        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
-      },
-      category: {
-        ar: 'حملات خيرية',
-        en: 'Charity Campaigns',
-        fr: 'Campagnes Caritatives'
-      },
-      image: '/assets/images/school_charity/school-charity-3.jpeg'
-    },
-    {
-      id: 4,
-      type: 'campaign',
-      title: {
-        ar: 'مشروع خيري مدرسي',
-        en: 'School Charity Project',
-        fr: 'Projet Caritatif Scolaire'
-      },
-      description: {
-        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
-        en: 'Charitable initiative aimed at supporting education and improving school environment',
-        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
-      },
-      category: {
-        ar: 'حملات خيرية',
-        en: 'Charity Campaigns',
-        fr: 'Campagnes Caritatives'
-      },
-      image: '/assets/images/school_charity/school-charity-4.jpeg'
-    },
-    {
-      id: 5,
-      type: 'campaign',
-      title: {
-        ar: 'مشروع خيري مدرسي',
-        en: 'School Charity Project',
-        fr: 'Projet Caritatif Scolaire'
-      },
-      description: {
-        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
-        en: 'Charitable initiative aimed at supporting education and improving school environment',
-        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
-      },
-      category: {
-        ar: 'حملات خيرية',
-        en: 'Charity Campaigns',
-        fr: 'Campagnes Caritatives'
-      },
-      image: '/assets/images/school_charity/school-charity-5.jpeg'
-    },
-    {
-      id: 6,
-      type: 'campaign',
-      title: {
-        ar: 'مشروع خيري مدرسي',
-        en: 'School Charity Project',
-        fr: 'Projet Caritatif Scolaire'
-      },
-      description: {
-        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
-        en: 'Charitable initiative aimed at supporting education and improving school environment',
-        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
-      },
-      category: {
-        ar: 'حملات خيرية',
-        en: 'Charity Campaigns',
-        fr: 'Campagnes Caritatives'
-      },
-      image: '/assets/images/school_charity/school-charity-6.jpeg'
-    },
-    {
-      id: 7,
-      type: 'campaign',
-      title: {
-        ar: 'مشروع خيري مدرسي',
-        en: 'School Charity Project',
-        fr: 'Projet Caritatif Scolaire'
-      },
-      description: {
-        ar: 'مبادرة خيرية تهدف إلى دعم التعليم وتحسين البيئة المدرسية',
-        en: 'Charitable initiative aimed at supporting education and improving school environment',
-        fr: 'Initiative caritative visant à soutenir l\'éducation et améliorer l\'environnement scolaire'
-      },
-      category: {
-        ar: 'حملات خيرية',
-        en: 'Charity Campaigns',
-        fr: 'Campagnes Caritatives'
-      },
-      image: '/assets/images/school_charity/school-charity-7.jpeg'
-    }
-  ];
+  /**
+   * The categories that actually have campaigns. Computed once at construction,
+   * not in a template getter — the old code rebuilt its label maps on every
+   * change-detection tick.
+   */
+  private readonly realCategories: readonly CampaignCategory[] = CAMPAIGN_CATEGORY_ORDER.filter(
+    (c) => CAMPAIGNS.some((x) => x.category === c)
+  );
 
-  constructor(private languageService: LanguageService) {}
+  /** 'all' plus the real categories, for the filter row. */
+  readonly categories: readonly (CampaignCategory | 'all')[] = ['all', ...this.realCategories];
 
-  setFilter(filter: string) {
-    this.activeFilter = filter;
+  /**
+   * The filter row only earns its space when there is more than one KIND of work
+   * to filter between. With a single campaign, offering "All" and its one
+   * category would be two buttons that produce identical results — so the row
+   * hides itself, and the empty video/brand tabs of the old design cannot return.
+   */
+  get showFilters(): boolean {
+    return this.realCategories.length > 1;
   }
 
-  filteredItems() {
-    if (this.activeFilter === 'all') {
-      return this.portfolioItems;
-    }
-    return this.portfolioItems.filter(item => item.type === this.activeFilter);
+  activeCategory: CampaignCategory | 'all' = 'all';
+  visibleCount = PAGE_SIZE;
+  selectedCampaign: Campaign | null = null;
+
+  get filtered(): readonly Campaign[] {
+    return this.activeCategory === 'all'
+      ? this.campaigns
+      : this.campaigns.filter((c) => c.category === this.activeCategory);
   }
 
-  getFilterLabel(filter: string): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const labels: any = {
-      all: { ar: 'الكل', en: 'All', fr: 'Tout' },
-      campaign: { ar: 'حملات', en: 'Campaigns', fr: 'Campagnes' },
-      video: { ar: 'فيديوهات', en: 'Videos', fr: 'Vidéos' },
-      brand: { ar: 'علامات تجارية', en: 'Brands', fr: 'Marques' }
-    };
-    return labels[filter][currentLang];
+  get paged(): readonly Campaign[] {
+    return this.filtered.slice(0, this.visibleCount);
   }
 
-  getTypeLabel(type: string): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const labels: any = {
-      campaign: { ar: 'حملة', en: 'Campaign', fr: 'Campagne' },
-      video: { ar: 'فيديو', en: 'Video', fr: 'Vidéo' },
-      brand: { ar: 'علامة تجارية', en: 'Brand', fr: 'Marque' }
-    };
-    return labels[type][currentLang];
+  setCategory(category: CampaignCategory | 'all'): void {
+    this.activeCategory = category;
+    this.visibleCount = PAGE_SIZE;
   }
 
-  getItemTitle(item: PortfolioItem): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    return item.title[currentLang as keyof typeof item.title];
+  loadMore(): void {
+    this.visibleCount += PAGE_SIZE;
   }
 
-  getItemDescription(item: PortfolioItem): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    return item.description[currentLang as keyof typeof item.description];
+  openCampaign(campaign: Campaign): void {
+    this.selectedCampaign = campaign;
   }
 
-  getItemCategory(item: PortfolioItem): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    return item.category[currentLang as keyof typeof item.category];
+  closeCampaign(): void {
+    this.selectedCampaign = null;
+  }
+
+  /** media[0] doubles as the card cover. */
+  cover(campaign: Campaign): string | null {
+    return campaign.media.find((m) => m.src)?.src ?? null;
+  }
+
+  photoCount(campaign: Campaign): number {
+    return campaign.media.filter((m) => m.kind === 'photo').length;
+  }
+
+  videoCount(campaign: Campaign): number {
+    return campaign.media.filter((m) => m.kind !== 'photo').length;
+  }
+
+  /** e.g. "7 photos · 2 videos", omitting either half when it is zero. */
+  mediaSummary(campaign: Campaign): string {
+    const parts: string[] = [];
+    const photos = this.photoCount(campaign);
+    const videos = this.videoCount(campaign);
+    if (photos) parts.push(`${photos} ${this.translate('portfolio.count.photos')}`);
+    if (videos) parts.push(`${videos} ${this.translate('portfolio.count.videos')}`);
+    return parts.join(' · ');
+  }
+
+  categoryLabel(category: CampaignCategory | 'all'): string {
+    return this.translate(
+      category === 'all' ? 'portfolio.filter.all' : CAMPAIGN_CATEGORY_LABEL_KEY[category]
+    );
   }
 
   translate(key: string): string {
-    return this.languageService.translate(key);
+    return this.lang.translate(key);
   }
 
-  trackByItem(index: number, item: PortfolioItem): number {
-    return item.id;
+  trackByCampaign(_: number, campaign: Campaign): string {
+    return campaign.id;
   }
 }

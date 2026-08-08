@@ -176,21 +176,23 @@
 
 // Department titles
 .department-title {
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-size: var(--font-h3);
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-xl);
   position: relative;
-  padding-bottom: 1rem;
+  padding-bottom: var(--space-md);
 
   &::after {
     content: '';
     position: absolute;
     bottom: 0;
-    left: 0;
+    // Logical, not `left: 0` — the bar has to sit under the START of the heading,
+    // which is the right-hand side in Arabic.
+    inset-inline-start: 0;
     width: 60px;
     height: 4px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
     border-radius: 2px; // icon-intrinsic: section-heading accent bar cap
   }
 
@@ -203,31 +205,36 @@
 // Team Grid - FIXED LAYOUT
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 2rem;
-  margin-top: 2.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  @media (min-width: 769px) and (max-width: 1024px) {
+  @media (max-width: 520px) {
     grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
   }
 
-  @media (min-width: 1025px) {
+  @media (min-width: 521px) and (max-width: 1024px) {
     grid-template-columns: repeat(3, 1fr);
   }
-}
 
-.leadership-grid {
   @media (min-width: 1025px) {
     grid-template-columns: repeat(4, 1fr);
   }
+}
 
-  @media (min-width: 769px) and (max-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr);
+// Leadership is a short row, so centre it rather than stretching a few cards
+// across the full grid width.
+.leadership-grid {
+  @media (min-width: 769px) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xl);
+
+    .team-member {
+      flex: 0 1 240px;
+    }
   }
 }
 
@@ -244,14 +251,56 @@
   display: flex;
   flex-direction: column;
 }
+// Remark 5 asks for a SMALL ROUNDED profile picture. This was a 280px-tall
+// full-width block, which made the section enormous and read as a photo gallery
+// rather than an org chart.
+//
+// The split into container + avatar is required, not cosmetic: the circle needs
+// overflow: hidden to clip the photo, but .member-badge is positioned at
+// top/inline-end -8px, OUTSIDE the circle. One element cannot do both — clipping
+// would eat the badge.
 .member-image-container {
-  width: 100%;
-  height: 280px;
-  border-radius: var(--radius-2xl);
-  overflow: visible; // Changed from hidden to visible
-  background: var(--color-surface);
   position: relative;
-  margin-bottom: 1.5rem;
+  width: fit-content;
+  margin: 0 auto var(--space-md);
+  overflow: visible;
+}
+
+.member-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--color-surface);
+  display: grid;
+  place-items: center;
+
+  .team-member.featured & {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+// CSS initials avatar. Replaces a fallbackImage() that pointed at a
+// placeholder.jpg which does not exist, so a broken image was swapped for another
+// broken image.
+.member-initials {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: #fff;
+  font-weight: var(--font-weight-extrabold);
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  // Latin initials even when the UI is Arabic.
+  direction: ltr;
+  unicode-bidi: isolate;
+
+  .team-member.featured & {
+    font-size: 2.5rem;
+  }
 }
 
 .member-image {
@@ -259,7 +308,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-full);
   transition: transform var(--timing-normal) var(--easing-smooth);
 }
 
@@ -783,4 +832,43 @@
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-lg);
   }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Org structure (remark 5: "represent the organizational structure").
+// Each department is a band; leadership is visually elevated and followed by a
+// connector, so the four bands read as levels of one structure rather than four
+// unrelated grids.
+// ─────────────────────────────────────────────────────────────────────────────
+.department-section {
+  position: relative;
+  margin-bottom: var(--space-3xl);
+
+  // Decorative connector between bands. Purely visual, so it is not announced.
+  &:not(:last-of-type)::after {
+    content: '';
+    display: block;
+    width: 2px;
+    height: var(--space-2xl);
+    margin: var(--space-lg) auto 0;
+    background: linear-gradient(var(--color-border-primary), transparent);
+  }
+}
+
+.leadership-section {
+  padding: var(--space-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--radius-2xl);
+
+  @media (max-width: 640px) {
+    padding: var(--space-lg) var(--space-md);
+  }
+}
+
+// Adopts the .member-card block that already existed in this file but which the
+// old template never used — it wraps each member now, so the glass card, hover
+// lift and border treatment finally apply.
+.team-member.featured .member-card {
+  border-color: var(--color-accent);
 }

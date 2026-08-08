@@ -42,7 +42,20 @@
     .main-content {
       min-height: 100vh;
       position: relative;
+      // NOTE: `position: relative` + `z-index` makes this a stacking context,
+      // which CONFINES the z-index of everything inside it. Section modals live
+      // in here and ask for z-index 2000, but that only competes with siblings
+      // inside this element — so the sticky header (z-index 1000, painted in the
+      // root context) stayed on top of an open dialog, leaving the nav clickable
+      // behind a supposedly modal surface.
+      //
+      // While a modal is open, lift the whole stacking context above the header.
+      // The body class is set by ModalShellComponent.
       z-index: 1;
+    }
+
+    :host-context(body.modal-open) .main-content {
+      z-index: 1100; // above .header (1000)
     }
 
     .scroll-to-top {

@@ -1,0 +1,79 @@
+// Campaign detail modal. --cat-color is set by the [data-category] block below
+// and is the single hook that makes each category read differently.
+
+.cm-header {
+  margin-bottom: var(--space-lg);
+  // Leave room for the shell's close button, which is absolutely positioned in
+  // the top inline-end corner.
+  padding-inline-end: 56px;
+}
+
+.cm-category {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--cat-color, var(--color-primary));
+  color: #fff;
+  border-radius: var(--radius-full); // radius policy: pills are full
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  // Per-category accent. Mirrors the mapping in portfolio.scss so a category
+  // looks the same on the card and in the modal.
+  &[data-category='documentary'] { --cat-color: var(--color-primary); }
+  &[data-category='photography'] { --cat-color: var(--color-accent); }
+  &[data-category='drone']       { --cat-color: var(--color-desert-sand); }
+  &[data-category='social']      { --cat-color: var(--color-primary-hover); }
+  &[data-category='branding']    { --cat-color: var(--color-secondary); }
+  &[data-category='events']      { --cat-color: var(--color-accent-hover); }
+}
+
+.cm-title {
+  font-size: var(--font-h3);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-xs);
+}
+
+.cm-date {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.cm-description {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-2xl);
+}
+
+.cm-subhead {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-md);
+}
+
+.cm-gallery {
+  margin-bottom: var(--space-2xl);
+}
+
+.cm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-tag {
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}

@@ -1,173 +1,111 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
-import { MatIconModule, MatIcon } from '@angular/material/icon';
-import { scrollBehavior } from '../../services/motion';
-interface TeamMember {
-  id: number;
-  name: string;
-  position: string;
-  department: string;
-  gender: 'male' | 'female';
-  isFeatured: boolean;
-  image?: string;
-  socials?: Array<{ icon: string; url: string }>;
-  bio?: string;
-  skills?: string[];
+import { scrollToSection } from '../../services/motion';
+import { DEPARTMENTS, TEAM } from '../../data/team.data';
+import { Department, TeamMember } from '../../models/team';
+
+interface DepartmentGroup {
+  dept: Department;
+  members: TeamMember[];
 }
 
+/**
+ * Team section (client remark 5): the company structure, each member with a name,
+ * a role and a small rounded photo.
+ *
+ * The four near-identical template blocks are now one loop over DEPARTMENTS, and
+ * the four getters that each returned {ar,en,fr} arrays are one TEAM constant --
+ * see team.data.ts for why that mattered (a member had gone missing from the
+ * French list entirely).
+ */
 @Component({
   selector: 'app-teams',
   standalone: true,
-  imports: [CommonModule, MatIcon],
+  imports: [CommonModule],
   template: `
     <section id="teams" class="teams" role="region" [attr.aria-labelledby]="'teams-title'">
       <div class="container">
         <header class="section-header" [attr.data-aos]="'fade-up'">
           <h2 id="teams-title" class="section-title">{{ getOurTeamsText() }}</h2>
+          <p class="section-subtitle">{{ translate('team.orgStructure') }}</p>
         </header>
 
-        <!-- Leadership Section -->
-        <div class="leadership-section" [attr.data-aos]="'fade-up'">
-          <h3 class="department-title">{{ getLeadershipTitle() }}</h3>
-          <div class="team-grid leadership-grid">
+        <!--
+          One block per department, in DEPARTMENTS order, so the section reads as
+          levels of a single organisation rather than four unrelated grids.
+        -->
+        <div
+          class="department-section"
+          *ngFor="let group of groups; trackBy: trackByGroup"
+          [class.leadership-section]="group.dept.id === 'leadership'"
+          [attr.data-aos]="'fade-up'"
+        >
+          <h3 class="department-title">{{ lang.t(group.dept.title) }}</h3>
+
+          <div
+            class="team-grid"
+            [class.leadership-grid]="group.dept.id === 'leadership'"
+            role="list"
+          >
             <article
-              class="team-member featured"
-              *ngFor="let member of getLeadershipTeam(); trackBy: trackByMember; index as i"
+              class="team-member"
+              [class.featured]="group.dept.id === 'leadership'"
+              *ngFor="let member of group.members; trackBy: trackByMember; index as i"
               [attr.data-aos]="'fade-up'"
-              [attr.data-aos-delay]="i * 200"
+              [attr.data-aos-delay]="i * 120"
               role="listitem"
             >
-              <div class="member-image-container">
-                <ng-container
-                  *ngIf="!getImagePath(member.name).includes('female'); else femaleIcon"
-                >
-                  <img
-                    [src]="getImagePath(member.name)"
-                    [alt]="member.name"
-                    class="member-image"
-                    (error)="fallbackImage($event)"
-                  />
-                </ng-container>
-                <ng-template #femaleIcon>
-                  <mat-icon class="member-icon female-icon">female</mat-icon>
-                </ng-template>
-
-                <div class="member-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+              <div class="member-card">
+                <!--
+                  The container must NOT clip: .member-badge is positioned outside
+                  its bounds. The circle that clips is .member-avatar inside it.
+                -->
+                <div class="member-image-container">
+                  <div class="member-avatar">
+                    <img
+                      *ngIf="hasPhoto(member)"
+                      [src]="photoPath(member)"
+                      [alt]="member.name"
+                      class="member-image"
+                      width="96"
+                      height="96"
+                      loading="lazy"
+                      decoding="async"
+                      (error)="onPhotoError(member)"
                     />
-                  </svg>
+                    <!--
+                      Initials fallback. The old code swapped in
+                      /assets/images/team/placeholder.jpg, which does not exist, so
+                      a broken image was replaced by another broken image. Drawn in
+                      CSS, so there is no placeholder file to ship. aria-hidden
+                      because .member-name already carries the accessible name.
+                    -->
+                    <span
+                      *ngIf="!hasPhoto(member)"
+                      class="member-initials"
+                      aria-hidden="true"
+                      >{{ initials(member.name) }}</span
+                    >
+                  </div>
+
+                  <div
+                    class="member-badge"
+                    *ngIf="group.dept.id === 'leadership'"
+                    aria-hidden="true"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                      />
+                    </svg>
+                  </div>
                 </div>
-              </div>
 
-              <div class="member-info">
-                <h3 class="member-name">{{ member.name }}</h3>
-                <p class="member-position">{{ member.position }}</p>
-                <p class="member-department">{{ member.department }}</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Editorial & Production Section -->
-        <div class="department-section" [attr.data-aos]="'fade-up'">
-          <h3 class="department-title">{{ getEditorialTitle() }}</h3>
-          <div class="team-grid">
-            <article
-              class="team-member"
-              *ngFor="let member of getEditorialTeam(); trackBy: trackByMember; index as i"
-              [attr.data-aos]="'fade-up'"
-              [attr.data-aos-delay]="i * 150"
-            >
-              <div class="member-image-container">
-                <ng-container
-                  *ngIf="!getImagePath(member.name).includes('female'); else femaleIcon"
-                >
-                  <img
-                    [src]="getImagePath(member.name)"
-                    [alt]="member.name"
-                    class="member-image"
-                    (error)="fallbackImage($event)"
-                  />
-                </ng-container>
-                <ng-template #femaleIcon>
-                  <mat-icon class="member-icon female-icon">female</mat-icon>
-                </ng-template>
-              </div>
-
-              <div class="member-info">
-                <h3 class="member-name">{{ member.name }}</h3>
-                <p class="member-position">{{ member.position }}</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Marketing & PR Section -->
-        <div class="department-section" [attr.data-aos]="'fade-up'">
-          <h3 class="department-title">{{ getMarketingTitle() }}</h3>
-          <div class="team-grid">
-            <article
-              class="team-member"
-              *ngFor="let member of getMarketingTeam(); trackBy: trackByMember; index as i"
-              [attr.data-aos]="'fade-up'"
-              [attr.data-aos-delay]="i * 150"
-            >
-              <div class="member-image-container">
-                <ng-container
-                  *ngIf="!getImagePath(member.name).includes('female'); else femaleIcon"
-                >
-                  <img
-                    [src]="getImagePath(member.name)"
-                    [alt]="member.name"
-                    class="member-image"
-                    (error)="fallbackImage($event)"
-                  />
-                </ng-container>
-                <ng-template #femaleIcon>
-                  <mat-icon class="member-icon female-icon">female</mat-icon>
-                </ng-template>
-              </div>
-
-              <div class="member-info">
-                <h3 class="member-name">{{ member.name }}</h3>
-                <p class="member-position">{{ member.position }}</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Technical & Support Section -->
-        <div class="department-section" [attr.data-aos]="'fade-up'">
-          <h3 class="department-title">{{ getTechnicalTitle() }}</h3>
-          <div class="team-grid">
-            <article
-              class="team-member"
-              *ngFor="let member of getTechnicalTeam(); trackBy: trackByMember; index as i"
-              [attr.data-aos]="'fade-up'"
-              [attr.data-aos-delay]="i * 150"
-            >
-              <div class="member-image-container">
-                <ng-container
-                  *ngIf="!getImagePath(member.name).includes('female'); else femaleIcon"
-                >
-                  <img
-                    [src]="getImagePath(member.name)"
-                    [alt]="member.name"
-                    class="member-image"
-                    (error)="fallbackImage($event)"
-                  />
-                </ng-container>
-                <ng-template #femaleIcon>
-                  <mat-icon class="member-icon female-icon">female</mat-icon>
-                </ng-template>
-              </div>
-
-              <div class="member-info">
-                <h3 class="member-name">{{ member.name }}</h3>
-                <p class="member-position">{{ member.position }}</p>
+                <div class="member-info">
+                  <h4 class="member-name">{{ member.name }}</h4>
+                  <p class="member-position">{{ lang.t(member.position) }}</p>
+                </div>
               </div>
             </article>
           </div>
@@ -190,7 +128,7 @@ interface TeamMember {
               <button
                 class="join-btn primary"
                 type="button"
-                (click)="scrollToContact()"
+                (click)="goTo('contact')"
                 [attr.aria-label]="getJoinButtonLabel()"
               >
                 <span>{{ getJoinButtonText() }}</span>
@@ -199,7 +137,7 @@ interface TeamMember {
               <button
                 class="learn-more-btn"
                 type="button"
-                (click)="scrollToAbout()"
+                (click)="goTo('about')"
                 [attr.aria-label]="getLearnMoreLabel()"
               >
                 <span>{{ getLearnMoreText() }}</span>
@@ -212,33 +150,56 @@ interface TeamMember {
   `,
   styleUrls: ['./teams.scss'],
 })
-export class TeamsComponent implements OnInit {
-  constructor(private languageService: LanguageService) {}
-
-  ngOnInit() {
-    // Initialize component
-  }
+export class TeamsComponent {
+  readonly lang = inject(LanguageService);
 
   /**
-   * Generates image path based on team member name
-   * Converts name to filename format (e.g., "Hanevy Dahah" -> "hanevy-dahah.jpg")
+   * Grouped once at construction. The previous code rebuilt per-language arrays
+   * on every change-detection tick. Departments with no members are dropped, so
+   * an empty heading can never render.
    */
+  readonly groups: readonly DepartmentGroup[] = DEPARTMENTS.map((dept) => ({
+    dept,
+    members: TEAM.filter((m) => m.department === dept.id),
+  })).filter((g) => g.members.length > 0);
 
-  getImagePath(name: string): string {
-    const formattedName = name.trim().toLowerCase();
+  /**
+   * Ids whose photo failed to load. A plain Set is fine under default change
+   * detection; if this component is ever switched to OnPush, make it a signal.
+   */
+  private readonly brokenPhotos = new Set<number>();
 
-    const filename = formattedName.replace(/\s+/g, '-').replace(/[^a-z0-9\-]/g, '');
-
-    return `/assets/images/team/${filename}.jpg`;
+  photoPath(member: TeamMember): string {
+    if (member.photo) return member.photo;
+    const slug = member.name
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9\-]/g, '');
+    return `/assets/images/team/${slug}.jpg`;
   }
 
-  fallbackImage(event: any) {
-    event.target.src = '/assets/images/team/placeholder.jpg';
-    event.target.classList.add('image-error');
+  hasPhoto(member: TeamMember): boolean {
+    return !this.brokenPhotos.has(member.id);
+  }
+
+  onPhotoError(member: TeamMember): void {
+    this.brokenPhotos.add(member.id);
+  }
+
+  /** First letters of the first two words, e.g. "Hanevy Dahah" -> "HD". */
+  initials(name: string): string {
+    return name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0] ?? '')
+      .join('')
+      .toUpperCase();
   }
 
   getOurTeamsText(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
+    const currentLang = this.lang.getCurrentLanguage();
     const texts = {
       ar: 'فرقنا',
       en: 'Our Teams',
@@ -247,396 +208,12 @@ export class TeamsComponent implements OnInit {
     return texts[currentLang as keyof typeof texts];
   }
 
-  getLeadershipTeam(): TeamMember[] {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const leadership = {
-      ar: [
-        {
-          id: 1,
-          name: 'Hanevy Dahah',
-          position: 'المدير التنفيذي',
-          department: 'القيادة التنفيذية',
-          gender: 'male' as const,
-          isFeatured: true,
-        },
-        {
-          id: 2,
-          name: 'Aziza Hassana',
-          position: 'مدير العمليات',
-          department: 'القيادة التنفيذية',
-          gender: 'female' as const,
-          isFeatured: true,
-        },
-        // {
-        //   id: 3,
-        //   name: 'Tijani Mohamed Vall',
-        //   position: 'المدير المالي',
-        //   department: 'القيادة التنفيذية',
-        //   gender: 'male' as const,
-        //   isFeatured: true,
-        // },
-        {
-          id: 4,
-          name: 'Ibtissam Mohamed',
-          position: 'مساعد تنفيذي / مدير المكتب',
-          department: 'القيادة التنفيذية',
-          gender: 'female' as const,
-          isFeatured: true,
-        },
-      ],
-      en: [
-        {
-          id: 1,
-          name: 'Hanevy Dahah',
-          position: 'Chief Executive Officer',
-          department: 'Executive Leadership',
-          gender: 'male' as const,
-          isFeatured: true,
-        },
-        {
-          id: 2,
-          name: 'Aziza Hassana',
-          position: 'Chief Operations Officer',
-          department: 'Executive Leadership',
-          gender: 'female' as const,
-          isFeatured: true,
-        },
-        // {
-        //   id: 3,
-        //   name: 'Tijani Mohamed Vall',
-        //   position: 'Chief Financial Officer',
-        //   department: 'Executive Leadership',
-        //   gender: 'male' as const,
-        //   isFeatured: true,
-        // },
-        {
-          id: 4,
-          name: 'Ibtissam Mohamed',
-          position: 'Executive Assistant / Office Manager',
-          department: 'Executive Leadership',
-          gender: 'female' as const,
-          isFeatured: true,
-        },
-      ],
-      fr: [
-        {
-          id: 1,
-          name: 'Hanevy Dahah',
-          position: 'Directeur Général',
-          department: 'Direction Exécutive',
-          gender: 'male' as const,
-          isFeatured: true,
-        },
-        {
-          id: 2,
-          name: 'Aziza Hassana',
-          position: 'Directrice des Opérations',
-          department: 'Direction Exécutive',
-          gender: 'female' as const,
-          isFeatured: true,
-        },
-        // {
-        //   id: 3,
-        //   name: 'Tijani Mohamed Vall',
-        //   position: 'Directeur Financier',
-        //   department: 'Direction Exécutive',
-        //   gender: 'male' as const,
-        //   isFeatured: true,
-        // },
-        {
-          id: 4,
-          name: 'Ibtissam Mohamed',
-          position: 'Assistant Exécutif / Gestionnaire de Bureau',
-          department: 'Direction Exécutive',
-          gender: 'female' as const,
-          isFeatured: true,
-        },
-      ],
-    };
-    return leadership[currentLang as keyof typeof leadership];
-  }
-
-  getEditorialTeam(): TeamMember[] {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const editorial = {
-      ar: [
-        {
-          id: 5,
-          name: 'Mouhamdi Moussa',
-          position: 'مدير المحتوى / مدير التحرير',
-          department: 'التحرير والإنتاج',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 6,
-          name: 'Houcein Tourad',
-          position: 'منتج تلفزيوني / منتج أول',
-          department: 'التحرير والإنتاج',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 7,
-          name: 'Mohamed Mohamed Cheibani',
-          position: 'محرر أخبار',
-          department: 'التحرير والإنتاج',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        // {
-        //   id: 8,
-        //   name: 'Maya Ag Ghali',
-        //   position: 'قسم اللغة الفرنسية',
-        //   department: 'التحرير والإنتاج',
-        //   gender: 'female' as const,
-        //   isFeatured: false,
-        // },
-        {
-          id: 9,
-          name: 'Jibril',
-          position: 'قسم اللغة الفرنسية',
-          department: 'التحرير والإنتاج',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 10,
-          name: 'Najah Dahah',
-          position: 'قسم اللغة الإنجليزية',
-          department: 'التحرير والإنتاج',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
-      ],
-      en: [
-        {
-          id: 5,
-          name: 'Mouhamdi Moussa',
-          position: 'Head of Content / Editorial Director',
-          department: 'Editorial & Production',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 6,
-          name: 'Houcein Tourad',
-          position: 'TV Producer / Senior Producer',
-          department: 'Editorial & Production',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 7,
-          name: 'Mohamed Mohamed Cheibani',
-          position: 'News Editor',
-          department: 'Editorial & Production',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        // {
-        //   id: 8,
-        //   name: 'Maya Ag Ghali',
-        //   position: 'French Language Department',
-        //   department: 'Editorial & Production',
-        //   gender: 'female' as const,
-        //   isFeatured: false,
-        // },
-        {
-          id: 9,
-          name: 'Jibril',
-          position: 'French Language Department',
-          department: 'Editorial & Production',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 10,
-          name: 'Najah Dahah',
-          position: 'English Language Department',
-          department: 'Editorial & Production',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
-      ],
-      fr: [
-        {
-          id: 5,
-          name: 'Mouhamdi Moussa',
-          position: 'Chef du Contenu / Directeur Éditorial',
-          department: 'Édition & Production',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 6,
-          name: 'Houcein Tourad',
-          position: 'Producteur TV / Producteur Senior',
-          department: 'Édition & Production',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 7,
-          name: 'Mohamed Mohamed Cheibani',
-          position: "Rédacteur d'Actualités",
-          department: 'Édition & Production',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        // {
-        //   id: 8,
-        //   name: 'Maya Ag Ghali',
-        //   position: 'Département Langue Française',
-        //   department: 'Édition & Production',
-        //   gender: 'female' as const,
-        //   isFeatured: false,
-        // },
-        {
-          id: 9,
-          name: 'Jibril',
-          position: 'Département Langue Française',
-          department: 'Édition & Production',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 10,
-          name: 'Najah Dahah',
-          position: 'Département Langue Anglaise',
-          department: 'Édition & Production',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
-      ],
-    };
-    return editorial[currentLang as keyof typeof editorial];
-  }
-
-  getMarketingTeam(): TeamMember[] {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const marketing = {
-      ar: [
-        {
-          id: 13,
-          name: 'Mariem Towmy',
-          position: 'مسؤول العلاقات العامة',
-          department: 'التسويق',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
-        {
-          id: 14,
-          name: 'Ahmed',
-          position: 'استراتيجي رقمي / متخصص SEO',
-          department: 'التسويق',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-      ],
-      en: [
-        {
-          id: 13,
-          name: 'Mariem Towmy',
-          position: 'Public Relations Officer',
-          department: 'Marketing',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
-        {
-          id: 14,
-          name: 'Ahmed',
-          position: 'Digital Strategist / SEO Specialist',
-          department: 'Marketing',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-      ],
-      fr: [
-        {
-          id: 13,
-          name: 'Mariem Towmy',
-          position: 'Chargée de Relations Publiques',
-          department: 'Marketing',
-          gender: 'female' as const,
-          isFeatured: false,
-        },
-        {
-          id: 14,
-          name: 'Ahmed',
-          position: 'Stratège Digital / Spécialiste SEO',
-          department: 'Marketing',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-      ],
-    };
-    return marketing[currentLang as keyof typeof marketing];
-  }
-
-  getTechnicalTeam(): TeamMember[] {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const technical = {
-      ar: [
-        {
-          id: 15,
-          name: 'Mohamed Ould Ahmedou',
-          position: 'مسؤول الدعم اللوجستي والإداري',
-          department: 'الدعم',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 16,
-          name: 'Satugue Mohamed',
-          position: 'مسؤول القسم الفني والتقني',
-          department: 'التقني',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-      ],
-      en: [
-        {
-          id: 15,
-          name: 'Mohamed Ould Ahmedou',
-          position: 'Logistics & Administrative Support Manager',
-          department: 'Support',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 16,
-          name: 'Satugue Mohamed',
-          position: 'Head of Technical Department',
-          department: 'Technical',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-      ],
-      fr: [
-        {
-          id: 15,
-          name: 'Mohamed Ould Ahmedou',
-          position: 'Responsable Support Logistique & Administratif',
-          department: 'Support',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-        {
-          id: 16,
-          name: 'Satugue Mohamed',
-          position: 'Chef du Département Technique',
-          department: 'Technique',
-          gender: 'male' as const,
-          isFeatured: false,
-        },
-      ],
-    };
-    return technical[currentLang as keyof typeof technical];
+  translate(key: string): string {
+    return this.lang.translate(key);
   }
 
   getTeamStats() {
-    const currentLang = this.languageService.getCurrentLanguage();
+    const currentLang = this.lang.getCurrentLanguage();
     const stats = {
       ar: [
         { number: '14+', label: 'خبير محترف' },
@@ -657,48 +234,8 @@ export class TeamsComponent implements OnInit {
     return stats[currentLang as keyof typeof stats];
   }
 
-  getLeadershipTitle(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const titles = {
-      ar: 'القيادة التنفيذية',
-      en: 'Executive Leadership',
-      fr: 'Direction Exécutive',
-    };
-    return titles[currentLang as keyof typeof titles];
-  }
-
-  getEditorialTitle(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const titles = {
-      ar: 'قسم التحرير والإنتاج الإعلامي',
-      en: 'Editorial & Media Production Department',
-      fr: 'Département Édition & Production Médiatique',
-    };
-    return titles[currentLang as keyof typeof titles];
-  }
-
-  getMarketingTitle(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const titles = {
-      ar: 'قسم التسويق والعلاقات العامة',
-      en: 'Marketing & Public Relations Department',
-      fr: 'Département Marketing & Relations Publiques',
-    };
-    return titles[currentLang as keyof typeof titles];
-  }
-
-  getTechnicalTitle(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const titles = {
-      ar: 'الدعم الفني واللوجستي',
-      en: 'Technical & Logistics Support',
-      fr: 'Support Technique & Logistique',
-    };
-    return titles[currentLang as keyof typeof titles];
-  }
-
   getCtaTitle(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
+    const currentLang = this.lang.getCurrentLanguage();
     const titles = {
       ar: 'انضم إلى فريقنا',
       en: 'Join Our Team',
@@ -708,7 +245,7 @@ export class TeamsComponent implements OnInit {
   }
 
   getCtaDescription(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
+    const currentLang = this.lang.getCurrentLanguage();
     const descriptions = {
       ar: 'كن جزءًا من فريقنا المبدع وساهم في صنع محتوى إعلامي مؤثر يلامس قلوب الجمهور.',
       en: 'Be part of our creative team and contribute to making impactful media content that touches audiences.',
@@ -718,7 +255,7 @@ export class TeamsComponent implements OnInit {
   }
 
   getJoinButtonText(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
+    const currentLang = this.lang.getCurrentLanguage();
     const texts = {
       ar: 'انضم إلينا',
       en: 'Join Us',
@@ -728,7 +265,7 @@ export class TeamsComponent implements OnInit {
   }
 
   getLearnMoreText(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
+    const currentLang = this.lang.getCurrentLanguage();
     const texts = {
       ar: 'اعرف المزيد',
       en: 'Learn More',
@@ -738,7 +275,7 @@ export class TeamsComponent implements OnInit {
   }
 
   getJoinButtonLabel(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
+    const currentLang = this.lang.getCurrentLanguage();
     const labels = {
       ar: 'الانتقال إلى صفحة التوظيف',
       en: 'Go to careers page',
@@ -748,7 +285,7 @@ export class TeamsComponent implements OnInit {
   }
 
   getLearnMoreLabel(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
+    const currentLang = this.lang.getCurrentLanguage();
     const labels = {
       ar: 'معرفة المزيد عن الفريق',
       en: 'Learn more about our team',
@@ -757,29 +294,23 @@ export class TeamsComponent implements OnInit {
     return labels[currentLang as keyof typeof labels];
   }
 
-  scrollToContact() {
-    const element = document.getElementById('contact');
-    if (element) {
-      const headerHeight = 80;
-      const elementPosition = element.offsetTop - headerHeight;
-      window.scrollTo({ top: elementPosition, behavior: scrollBehavior() });
-    }
+  // NOTE: scrollToContact() and scrollToAbout() lived here. Both hardcoded an
+  // 80px header offset and duplicated the same six lines; goTo() delegates to the
+  // shared helper, which measures the real header height and honours
+  // prefers-reduced-motion.
+  goTo(sectionId: string): void {
+    scrollToSection(sectionId);
   }
 
-  scrollToAbout() {
-    const element = document.getElementById('about');
-    if (element) {
-      const headerHeight = 80;
-      const elementPosition = element.offsetTop - headerHeight;
-      window.scrollTo({ top: elementPosition, behavior: scrollBehavior() });
-    }
+  trackByGroup(_: number, group: DepartmentGroup): string {
+    return group.dept.id;
   }
 
-  trackByMember(index: number, member: TeamMember): number {
+  trackByMember(_: number, member: TeamMember): number {
     return member.id;
   }
 
-  trackByStat(index: number, stat: any): string {
+  trackByStat(_: number, stat: any): string {
     return stat.label;
   }
 }

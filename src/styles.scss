@@ -404,8 +404,16 @@ p {
   color: var(--color-text-secondary);
   line-height: var(--line-height-relaxed);
   margin-bottom: var(--space-md);
-  text-align: justify;
-  text-justify: inter-word;
+  // NOTE: this rule used to set `text-align: justify`. Justification without a
+  // hyphenation dictionary opens visible rivers of whitespace mid-paragraph —
+  // clearly visible in the hero subtitle and the campaign modal, in Arabic as
+  // well as Latin.
+  //
+  // Deliberately setting NO text-align here, rather than `start`: an explicit
+  // value on `p` would override the `text-align: center` that section headers
+  // set on their container, knocking every centred subtitle out of alignment.
+  // With the declaration absent, each paragraph inherits whatever its container
+  // intends, which is right in both cases.
   hyphens: auto;
   -webkit-hyphens: auto;
   -moz-hyphens: auto;
