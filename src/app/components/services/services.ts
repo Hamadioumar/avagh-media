@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
+import { scrollBehavior } from '../../services/motion';
 
 @Component({
   selector: 'app-services',
@@ -503,7 +504,7 @@ export class ServicesComponent implements OnInit {
       
       window.scrollTo({
         top: elementPosition,
-        behavior: 'smooth'
+        behavior: scrollBehavior()
       });
     }
   }

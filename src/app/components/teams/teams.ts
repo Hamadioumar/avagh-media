@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
 import { MatIconModule, MatIcon } from '@angular/material/icon';
+import { scrollBehavior } from '../../services/motion';
 interface TeamMember {
   id: number;
   name: string;
@@ -761,7 +762,7 @@ export class TeamsComponent implements OnInit {
     if (element) {
       const headerHeight = 80;
       const elementPosition = element.offsetTop - headerHeight;
-      window.scrollTo({ top: elementPosition, behavior: 'smooth' });
+      window.scrollTo({ top: elementPosition, behavior: scrollBehavior() });
     }
   }
 
@@ -770,7 +771,7 @@ export class TeamsComponent implements OnInit {
     if (element) {
       const headerHeight = 80;
       const elementPosition = element.offsetTop - headerHeight;
-      window.scrollTo({ top: elementPosition, behavior: 'smooth' });
+      window.scrollTo({ top: elementPosition, behavior: scrollBehavior() });
     }
   }
 

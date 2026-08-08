@@ -29,7 +29,7 @@
       height: 40px;
       border: 3px solid var(--color-border-secondary);
       border-top: 3px solid var(--color-primary);
-      border-radius: 50%;
+      border-radius: var(--radius-full);
       animation: spin 1s linear infinite;
     }
 
@@ -130,24 +130,21 @@
       100% { transform: rotate(360deg); }
     }
 
-    // Enhanced smooth scrolling
-    :global(html) {
-      scroll-behavior: smooth;
-      scroll-padding-top: 80px; // Account for fixed header
-    }
+    // NOTE: `html { scroll-behavior }` / `scroll-padding-top` used to live here in
+    // a `:global(html)` block. Angular's ShadowCss does not understand :global —
+    // it emits the selector verbatim with the scope attribute appended, and the
+    // browser then discards the whole rule as invalid. Both declarations now live
+    // on `html` in src/styles.scss, where they actually apply, and
+    // scroll-padding-top reads the --header-h token instead of a hardcoded 80px.
 
     // Reduced motion support
     @media (prefers-reduced-motion: reduce) {
       .loading-spinner {
         animation: none;
       }
-      
+
       .scroll-to-top,
       .loading-overlay {
         transition-duration: 0.1s;
-      }
-      
-      :global(html) {
-        scroll-behavior: auto;
       }
     }

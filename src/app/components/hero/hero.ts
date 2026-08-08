@@ -1,6 +1,7 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
+import { scrollToSection } from '../../services/motion';
 
 @Component({
   selector: 'app-hero',
@@ -95,7 +96,6 @@ export class HeroComponent implements OnInit, OnDestroy {
   constructor(private languageService: LanguageService) {}
 
   ngOnInit() {
-    this.initializeAnimations();
     this.slideTimer = setInterval(() => {
       this.currentSlide = (this.currentSlide + 1) % this.heroSlides.length;
     }, 7000);
@@ -107,33 +107,9 @@ export class HeroComponent implements OnInit, OnDestroy {
     }
   }
 
-  private initializeAnimations() {
-    // Initialize any complex animations here
-  }
-
   getAnimatedTitle(): string {
     const title = this.translate('hero.title');
     return title;
-  }
-
-  getCardTitle(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const titles = {
-      ar: 'آفاق ميديا للإعلام والإعلان',
-      en: 'AVAGH MEDIA for Media and Advertising',
-      fr: 'AVAGH MEDIA pour les Médias et la Publicité'
-    };
-    return titles[currentLang as keyof typeof titles];
-  }
-
-  getCardDescription(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const descriptions = {
-      ar: 'شركة موريتانية رائدة في صناعة المحتوى والخدمات الاتصالية، حلقة وصل فاعلة بين العلامات التجارية وجمهورها.',
-      en: 'A leading Mauritanian company in content creation and communication services, an effective link between brands and their audience.',
-      fr: 'Une entreprise mauritanienne leader dans la création de contenu et les services de communication, un lien efficace entre les marques et leur public.'
-    };
-    return descriptions[currentLang as keyof typeof descriptions];
   }
 
   getTrustIndicators() {
@@ -158,75 +134,10 @@ export class HeroComponent implements OnInit, OnDestroy {
     return indicators[currentLang as keyof typeof indicators];
   }
 
-  getFeatures() {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const features = {
-      ar: [
-        { 
-          icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z', 
-          label: 'إنتاج إعلامي', 
-          delay: 0 
-        },
-        { 
-          icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01', 
-          label: 'هوية بصرية', 
-          delay: 200 
-        },
-        { 
-          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z', 
-          label: 'محتوى رقمي', 
-          delay: 400 
-        }
-      ],
-      en: [
-        { 
-          icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z', 
-          label: 'Media Production', 
-          delay: 0 
-        },
-        { 
-          icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01', 
-          label: 'Visual Identity', 
-          delay: 200 
-        },
-        { 
-          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z', 
-          label: 'Digital Content', 
-          delay: 400 
-        }
-      ],
-      fr: [
-        { 
-          icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z', 
-          label: 'Production Médiatique', 
-          delay: 0 
-        },
-        { 
-          icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01', 
-          label: 'Identité Visuelle', 
-          delay: 200 
-        },
-        { 
-          icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z', 
-          label: 'Contenu Numérique', 
-          delay: 400 
-        }
-      ]
-    };
-    return features[currentLang as keyof typeof features];
-  }
-
   scrollToSection(sectionId: string) {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const headerHeight = 80;
-      const elementPosition = element.offsetTop - headerHeight;
-      
-      window.scrollTo({
-        top: elementPosition,
-        behavior: 'smooth'
-      });
-    }
+    // Shared helper: measures the real header height instead of assuming 80px,
+    // and honours prefers-reduced-motion.
+    scrollToSection(sectionId);
   }
 
   translate(key: string): string {
@@ -239,9 +150,5 @@ export class HeroComponent implements OnInit, OnDestroy {
 
   trackByTrust(index: number, trust: any): string {
     return trust.number;
-  }
-
-  trackByFeature(index: number, feature: any): string {
-    return feature.label;
   }
 }

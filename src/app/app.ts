@@ -2,6 +2,7 @@ import { Component, signal, OnInit, OnDestroy, HostListener } from '@angular/cor
 import { CommonModule } from '@angular/common';
 import { LanguageService } from './services/language.service';
 import { ThemeService } from './services/theme';
+import { scrollBehavior } from './services/motion';
 import { HeaderComponent } from './components/header/header';
 import { FooterComponent } from './components/footer/footer';
 import { HeroComponent } from './components/hero/hero';
@@ -115,8 +116,15 @@ export class App implements OnInit, OnDestroy {
     html.setAttribute('data-theme', this.isDark() ? 'dark' : 'light');
     html.setAttribute('data-language', this.currentLanguage());
 
-    // Update body classes for styling hooks
-    body.className = this.appClasses();
+    // Update body classes for styling hooks.
+    // NOTE: this used to be `body.className = this.appClasses()`, which wiped
+    // every class this component does not own — including
+    // `theme-transitions-enabled` (added by ThemeService) and `menu-open`
+    // (added by the header to lock body scroll). Changing language or theme
+    // while the mobile drawer was open therefore silently unlocked scrolling.
+    // Remove only the classes we manage, then add the current set.
+    body.classList.remove(...App.MANAGED_BODY_CLASSES);
+    body.classList.add(...this.appClasses().split(' ').filter(Boolean));
   }
 
   private setupKeyboardNavigation() {
@@ -190,7 +198,7 @@ export class App implements OnInit, OnDestroy {
   scrollToTop() {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: scrollBehavior(),
     });
 
     // Announce to screen readers
@@ -206,6 +214,19 @@ export class App implements OnInit, OnDestroy {
       }, 1000);
     }
   }
+
+  /**
+   * Every body class this component is allowed to remove. Anything not listed
+   * here belongs to another owner (ThemeService, the header's scroll lock) and
+   * must survive a language or theme change.
+   */
+  private static readonly MANAGED_BODY_CLASSES = [
+    'ar', 'en', 'fr',                      // currentLanguage()
+    'light', 'dark', 'auto',               // currentTheme()
+    'theme-dark', 'theme-light',
+    'rtl', 'ltr',
+    'loading', 'loaded',
+  ];
 
   // Computed app classes
   appClasses() {

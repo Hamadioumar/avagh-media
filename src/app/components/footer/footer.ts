@@ -1,7 +1,9 @@
-import { Component, OnInit, Inject, DOCUMENT } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LanguageService } from '../../services/language.service';
+import { ThemeToggleComponent } from '../theme-toggle/theme-toggle';
+import { scrollBehavior } from '../../services/motion';
 
 interface SocialLink {
   name: string;
@@ -22,7 +24,7 @@ interface FooterColumn {
 
 @Component({
   selector: 'app-footer',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ThemeToggleComponent],
   template: `
     <footer class="footer" role="contentinfo">
       <div class="container">
@@ -136,37 +138,15 @@ interface FooterColumn {
               <p>&copy; {{ currentYear }} AVAGH MEDIA. {{ getCopyright() }}</p>
             </div>
 
-            <!-- Theme Toggle -->
+            <!-- Theme Toggle.
+                 This was a second, hand-rolled theme button that toggled the
+                 class "dark" on the html element, while every stylesheet keys
+                 off "theme-dark" — so it only ever flipped its own icon. It
+                 also wrote a competing localStorage key ("theme") that shadowed
+                 ThemeService's "avagh-theme-v2". Now delegated to the one real
+                 control, which supports light/dark/auto. -->
             <div class="theme-controls">
-              <button
-                class="theme-toggle"
-                type="button"
-                (click)="toggleTheme()"
-                [attr.aria-label]="getThemeToggleLabel()"
-                [attr.aria-pressed]="isDarkMode"
-              >
-                <svg
-                  class="sun-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="5" />
-                  <path
-                    d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
-                  />
-                </svg>
-                <svg
-                  class="moon-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-                </svg>
-              </button>
+              <app-theme-toggle></app-theme-toggle>
             </div>
 
             <div class="footer-legal">
@@ -203,12 +183,11 @@ interface FooterColumn {
   `,
   styleUrls: ['./footer.scss'],
 })
-export class FooterComponent implements OnInit {
+export class FooterComponent implements OnInit, OnDestroy {
   currentYear = new Date().getFullYear();
   newsletterEmail = '';
   newsletterLoading = false;
   showBackToTop = false;
-  isDarkMode = false;
 
   socialLinks: SocialLink[] = [
     {
@@ -237,71 +216,32 @@ export class FooterComponent implements OnInit {
     },
   ];
 
-  constructor(
-    private languageService: LanguageService,
-    @Inject(DOCUMENT) private document: Document
-  ) {}
+  constructor(private languageService: LanguageService) {}
+
+  // Bound once so removeEventListener actually matches on destroy. The previous
+  // code added `this.onScroll.bind(this)` but removed the unbound `this.onScroll`,
+  // so the listener leaked.
+  private readonly onScrollBound = () => {
+    this.showBackToTop = window.scrollY > 300;
+  };
 
   ngOnInit() {
-    // Initialize theme from localStorage
-    this.initializeTheme();
-
-    // Listen for scroll events
+    // Theme is owned entirely by ThemeService via <app-theme-toggle>.
     if (typeof window !== 'undefined') {
-      window.addEventListener('scroll', this.onScroll.bind(this), { passive: true });
+      window.addEventListener('scroll', this.onScrollBound, { passive: true });
     }
   }
 
   ngOnDestroy() {
     if (typeof window !== 'undefined') {
-      window.removeEventListener('scroll', this.onScroll);
-    }
-  }
-
-  private initializeTheme(): void {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'dark') {
-        this.isDarkMode = true;
-        this.document.documentElement.classList.add('dark');
-      } else if (savedTheme === 'light') {
-        this.isDarkMode = false;
-        this.document.documentElement.classList.remove('dark');
-      } else {
-        // Auto-detect system preference
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        this.isDarkMode = prefersDark;
-        if (prefersDark) {
-          this.document.documentElement.classList.add('dark');
-        }
-      }
-    }
-  }
-
-  private onScroll(): void {
-    this.showBackToTop = window.scrollY > 300;
-  }
-
-  toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
-
-    if (this.isDarkMode) {
-      this.document.documentElement.classList.add('dark');
-      if (typeof window !== 'undefined' && window.localStorage) {
-        localStorage.setItem('theme', 'dark');
-      }
-    } else {
-      this.document.documentElement.classList.remove('dark');
-      if (typeof window !== 'undefined' && window.localStorage) {
-        localStorage.setItem('theme', 'light');
-      }
+      window.removeEventListener('scroll', this.onScrollBound);
     }
   }
 
   scrollToTop(): void {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: scrollBehavior(),
     });
   }
 
@@ -418,15 +358,8 @@ export class FooterComponent implements OnInit {
     return copyrights[currentLang as keyof typeof copyrights];
   }
 
-  getThemeToggleLabel(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const labels = {
-      ar: this.isDarkMode ? 'التبديل للوضع المضيء' : 'التبديل للوضع المظلم',
-      en: this.isDarkMode ? 'Switch to light mode' : 'Switch to dark mode',
-      fr: this.isDarkMode ? 'Passer en mode clair' : 'Passer en mode sombre',
-    };
-    return labels[currentLang as keyof typeof labels];
-  }
+  // NOTE: getThemeToggleLabel() lived here. It was removed with the duplicate
+  // theme button — <app-theme-toggle> supplies its own accessible labels.
 
   getBackToTopLabel(): string {
     const currentLang = this.languageService.getCurrentLanguage();

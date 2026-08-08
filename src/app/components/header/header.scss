@@ -3,26 +3,23 @@
   position: fixed;
   top: 0;
   width: 100%;
-  background: #ffffff;
+  background: var(--color-background);
   z-index: 1000;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid var(--color-border-primary);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 
   &.scrolled {
-    background: #ffffff;
+    background: var(--color-background);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    border-bottom-color: var(--color-primary, #4f46e5);
+    border-bottom-color: var(--color-primary, #D35B5C);
     border-bottom-width: 2px;
 
-    .brand-text {
-      transform: scale(0.95);
-    }
   }
 
   &.menu-open {
     @media (max-width: 968px) {
-      background: #ffffff;
+      background: var(--color-background);
     }
   }
 }
@@ -51,65 +48,6 @@
 }
 
 // Enhanced Brand Design
-.brand-text {
-  font-size: clamp(1.25rem, 4vw, 1.75rem);
-  font-weight: 800;
-  margin: 0;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  outline: none;
-  border-radius: 8px;
-  padding: 0.5rem;
-  margin: -0.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-
-  .brand-main {
-    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%);
-    background-size: 200% 200%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    animation: brandGradient 8s ease-in-out infinite;
-  }
-
-  .brand-accent {
-    background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%);
-    background-size: 200% 200%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    animation: brandGradient 8s ease-in-out infinite reverse;
-  }
-
-  @keyframes brandGradient {
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-
-  &:hover,
-  &:focus {
-    transform: scale(1.05);
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
-  }
-
-  &:focus-visible {
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
-  }
-
-  @media (max-width: 768px) {
-    font-size: clamp(1.125rem, 4vw, 1.5rem);
-    padding: 0.25rem;
-    margin: -0.25rem;
-  }
-}
 
 // Desktop Navigation Menu
 .desktop-menu {
@@ -126,14 +64,14 @@
 }
 
 .nav-link {
-  color: #1e293b;
+  color: var(--color-text-primary);
   text-decoration: none;
   font-weight: 500;
   font-size: 0.95rem;
   position: relative;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 0.75rem 1.25rem;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   outline: none;
   display: flex;
   align-items: center;
@@ -145,16 +83,16 @@
     left: 50%;
     width: 0;
     height: 2px;
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     transform: translateX(-50%);
-    border-radius: 1px;
+    border-radius: 1px; // icon-intrinsic: nav-link underline indicator cap
   }
 
   &:hover,
   &:focus {
-    color: #000000;
-    background: rgba(99, 102, 241, 0.08);
+    color: var(--color-primary-text);
+    background: var(--color-primary-light);
 
     .link-indicator {
       width: 80%;
@@ -162,16 +100,16 @@
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
+    box-shadow: 0 0 0 2px rgba(211, 91, 92, 0.6);
   }
 
   &.cta {
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     color: white;
     font-weight: 600;
     margin-left: 0.5rem;
     margin-right: 1rem;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 4px 12px rgba(184, 69, 70, 0.3);
     white-space: nowrap;
 
     .link-indicator {
@@ -186,10 +124,10 @@
 
     &:hover,
     &:focus {
-      background: linear-gradient(135deg, #3730a3, #6b21a8);
+      background: linear-gradient(135deg, var(--color-primary-hover), var(--color-accent-hover));
       color: white;
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+      box-shadow: 0 6px 16px rgba(184, 69, 70, 0.4);
 
       .cta-icon {
         transform: translateX(2px);
@@ -223,7 +161,7 @@
   display: flex;
   background: var(--glass-background, rgba(248, 250, 252, 0.8));
   border: 1px solid var(--color-border-primary, rgba(203, 213, 225, 0.3));
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 0.25rem;
   gap: 0.125rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -236,7 +174,7 @@
 
   &:hover {
     background: var(--color-surface-hover, rgba(248, 250, 252, 1));
-    border-color: rgba(99, 102, 241, 0.2);
+    border-color: rgba(211, 91, 92, 0.2);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   }
 }
@@ -245,7 +183,7 @@
   padding: 0.5rem 0.75rem;
   background: transparent;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   color: var(--color-text-muted, #64748b);
   font-size: 0.875rem;
   font-weight: 600;
@@ -259,25 +197,25 @@
   .lang-indicator {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     background: transparent;
     transition: all 0.3s ease;
   }
 
   &:hover,
   &:focus {
-    background: rgba(99, 102, 241, 0.08);
+    background: rgba(211, 91, 92, 0.08);
     color: var(--color-text-secondary, #475569);
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
+    box-shadow: 0 0 0 2px rgba(211, 91, 92, 0.6);
   }
 
   &.active {
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     color: white;
-    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25), 0 1px 3px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 2px 8px rgba(184, 69, 70, 0.25), 0 1px 3px rgba(184, 69, 70, 0.1);
     transform: scale(1.02);
 
     .lang-indicator {
@@ -301,7 +239,7 @@
   height: 44px;
   background: var(--glass-background, rgba(248, 250, 252, 0.8));
   border: 1px solid var(--color-border-primary, rgba(203, 213, 225, 0.3));
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all 0.3s ease;
   outline: none;
@@ -323,13 +261,13 @@
   &:hover,
   &:focus {
     background: var(--color-surface-hover, rgba(248, 250, 252, 1));
-    border-color: rgba(99, 102, 241, 0.2);
+    border-color: rgba(211, 91, 92, 0.2);
     transform: translateY(-1px);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
+    box-shadow: 0 0 0 2px rgba(211, 91, 92, 0.6);
   }
 
   &:active {
@@ -355,7 +293,7 @@
     width: 20px;
     height: 2px;
     background: var(--color-text-secondary, #475569);
-    border-radius: 2px;
+    border-radius: 2px; // icon-intrinsic: hamburger bar cap
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     transform-origin: center;
     position: relative;
@@ -371,7 +309,7 @@
       width: 20px;
       height: 2px;
       background: var(--color-text-secondary, #475569);
-      border-radius: 2px;
+      border-radius: 2px; // icon-intrinsic: hamburger bar cap
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
       @media (max-width: 640px) {
@@ -399,8 +337,8 @@
   }
 
   &.active {
-    background: rgba(99, 102, 241, 0.1);
-    border-color: rgba(99, 102, 241, 0.3);
+    background: rgba(211, 91, 92, 0.1);
+    border-color: rgba(211, 91, 92, 0.3);
 
     .hamburger-inner {
       background: transparent;
@@ -408,13 +346,13 @@
       &::before {
         top: 0;
         transform: rotate(45deg);
-        background: var(--color-primary, #4f46e5);
+        background: var(--color-primary, #D35B5C);
       }
 
       &::after {
         top: 0;
         transform: rotate(-45deg);
-        background: var(--color-primary, #4f46e5);
+        background: var(--color-primary, #D35B5C);
       }
     }
   }
@@ -426,11 +364,11 @@
   bottom: 0;
   left: 0;
   height: 3px;
-  background: linear-gradient(90deg, #4f46e5, #7c3aed, #ec4899);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-desert-sand));
   background-size: 200% 200%;
   transition: width 0.1s ease-out;
-  border-radius: 0 2px 0 0;
-  animation: progressGradient 3s ease-in-out infinite;
+  border-radius: 0 2px 0 0; // icon-intrinsic: scroll-progress bar leading cap
+  // motion policy: removed `progressGradient` — the bar already moves; it does not also need to shimmer
 
   @keyframes progressGradient {
     0%,
@@ -522,7 +460,7 @@
   font-weight: 800;
 
   .brand-main {
-    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 50%);
     background-size: 200% 200%;
     background-clip: text;
     -webkit-background-clip: text;
@@ -531,7 +469,7 @@
   }
 
   .brand-accent {
-    background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%);
+    background: linear-gradient(135deg, var(--color-desert-sand) 0%, var(--color-desert-sand) 50%);
     background-size: 200% 200%;
     background-clip: text;
     -webkit-background-clip: text;
@@ -545,7 +483,7 @@
   height: 40px;
   border: none;
   background: rgba(0, 0, 0, 0.05);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   color: var(--color-text-secondary);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -560,13 +498,13 @@
 
   &:hover,
   &:focus {
-    background: rgba(99, 102, 241, 0.1);
+    background: var(--color-primary-light);
     color: var(--color-primary);
-    transform: scale(1.05);
+    // No scale() — this control contains an icon glyph, not a shape to grow.
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
+    box-shadow: 0 0 0 2px var(--color-border-focus);
   }
 }
 
@@ -624,7 +562,7 @@
 
   &:hover,
   &:focus {
-    background: rgba(99, 102, 241, 0.08);
+    background: rgba(211, 91, 92, 0.08);
     color: var(--color-text-primary);
     transform: translateX(8px);
 
@@ -644,11 +582,11 @@
   }
 
   &.cta {
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     color: white;
     font-weight: 600;
     margin: 1rem 2rem;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     border: none;
 
     @media (max-width: 640px) {
@@ -662,10 +600,10 @@
 
     &:hover,
     &:focus {
-      background: linear-gradient(135deg, #3730a3, #6b21a8);
+      background: linear-gradient(135deg, var(--color-primary-hover), var(--color-accent-hover));
       color: white;
       transform: translateX(0) scale(1.02);
-      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3);
+      box-shadow: 0 6px 20px rgba(184, 69, 70, 0.3);
 
       .link-icon {
         color: white;
@@ -693,15 +631,6 @@
 }
 
 .mobile-language-switcher {
-  .switcher-label {
-    display: block;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--color-text-muted);
-    margin-bottom: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
 
   .lang-buttons {
     display: grid;
@@ -714,7 +643,7 @@
   padding: 0.75rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border-primary);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   color: var(--color-text-secondary);
   font-size: 0.875rem;
   font-weight: 600;
@@ -730,7 +659,7 @@
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
+    box-shadow: 0 0 0 2px rgba(211, 91, 92, 0.6);
   }
 
   &.active {
@@ -818,7 +747,7 @@
 }
 
 // Global body lock when menu is open
-:global(body.menu-open) {
+:host-context(body.menu-open) {
   @media (max-width: 968px) {
     overflow: hidden;
     position: fixed;
@@ -831,18 +760,18 @@
 // ===============================
 
 // Dark theme overrides
-:global(.theme-dark) .header {
+:host-context(.theme-dark) .header {
   background: rgba(15, 23, 42, 0.9);
   border-bottom-color: rgba(255, 255, 255, 0.1);
 
   &.scrolled {
     background: rgba(15, 23, 42, 0.95);
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-    border-bottom-color: #6366f1;
+    border-bottom-color: var(--color-primary);
   }
 }
 
-:global(.theme-dark) .mobile-drawer {
+:host-context(.theme-dark) .mobile-drawer {
   background: rgba(15, 23, 42, 0.98);
   box-shadow: -4px 0 24px rgba(0, 0, 0, 0.4);
   border-left-color: rgba(255, 255, 255, 0.1);
@@ -853,30 +782,31 @@
   }
 }
 
-:global(.theme-dark) .nav-link {
+:host-context(.theme-dark) .nav-link {
   color: #cbd5e1;
 
   &:hover,
   &:focus {
     color: #f8fafc;
-    background: rgba(99, 102, 241, 0.15);
+    background: rgba(211, 91, 92, 0.15);
   }
 }
 
-:global(.theme-dark) .drawer-link {
+:host-context(.theme-dark) .drawer-link {
   color: #cbd5e1;
   border-bottom-color: rgba(255, 255, 255, 0.08);
 
   &:hover,
   &:focus {
-    background: rgba(99, 102, 241, 0.15);
+    background: rgba(211, 91, 92, 0.15);
     color: #f8fafc;
   }
 }
 
-:global(.theme-dark) .brand-text {
+
+:host-context(.theme-dark) .drawer-brand {
   .brand-main {
-    background: linear-gradient(135deg, #6366f1 0%, #a78bfa 50%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 50%);
     background-size: 200% 200%;
     background-clip: text;
     -webkit-background-clip: text;
@@ -884,7 +814,7 @@
   }
 
   .brand-accent {
-    background: linear-gradient(135deg, #f472b6 0%, #fb7185 50%);
+    background: linear-gradient(135deg, var(--color-desert-sand) 0%, var(--color-desert-sand) 50%);
     background-size: 200% 200%;
     background-clip: text;
     -webkit-background-clip: text;
@@ -892,45 +822,27 @@
   }
 }
 
-:global(.theme-dark) .drawer-brand {
-  .brand-main {
-    background: linear-gradient(135deg, #6366f1 0%, #a78bfa 50%);
-    background-size: 200% 200%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-  }
-
-  .brand-accent {
-    background: linear-gradient(135deg, #f472b6 0%, #fb7185 50%);
-    background-size: 200% 200%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-  }
-}
-
-:global(.theme-dark) .language-switcher {
+:host-context(.theme-dark) .language-switcher {
   background: rgba(51, 65, 85, 0.8);
   border-color: rgba(71, 85, 105, 0.4);
 
   &:hover {
     background: rgba(51, 65, 85, 1);
-    border-color: rgba(99, 102, 241, 0.3);
+    border-color: rgba(211, 91, 92, 0.3);
   }
 }
 
-:global(.theme-dark) .lang-btn {
+:host-context(.theme-dark) .lang-btn {
   color: #94a3b8;
 
   &:hover,
   &:focus {
-    background: rgba(99, 102, 241, 0.12);
+    background: rgba(211, 91, 92, 0.12);
     color: #cbd5e1;
   }
 }
 
-:global(.theme-dark) .nav-toggle {
+:host-context(.theme-dark) .nav-toggle {
   background: rgba(51, 65, 85, 0.8);
   border-color: rgba(71, 85, 105, 0.4);
 
@@ -946,36 +858,36 @@
   &:hover,
   &:focus {
     background: rgba(51, 65, 85, 1);
-    border-color: rgba(99, 102, 241, 0.3);
+    border-color: rgba(211, 91, 92, 0.3);
   }
 
   &.active {
-    background: rgba(99, 102, 241, 0.15);
-    border-color: rgba(99, 102, 241, 0.4);
+    background: rgba(211, 91, 92, 0.15);
+    border-color: rgba(211, 91, 92, 0.4);
 
     .hamburger-inner::before,
     .hamburger-inner::after {
-      background: #6366f1;
+      background: var(--color-primary);
     }
   }
 }
 
-:global(.theme-dark) .mobile-backdrop {
+:host-context(.theme-dark) .mobile-backdrop {
   background: rgba(0, 0, 0, 0.7);
 }
 
-:global(.theme-dark) .drawer-close {
+:host-context(.theme-dark) .drawer-close {
   background: rgba(255, 255, 255, 0.05);
   color: #cbd5e1;
 
   &:hover,
   &:focus {
-    background: rgba(99, 102, 241, 0.15);
-    color: #6366f1;
+    background: rgba(211, 91, 92, 0.15);
+    color: var(--color-primary);
   }
 }
 
-:global(.theme-dark) .mobile-lang-btn {
+:host-context(.theme-dark) .mobile-lang-btn {
   background: rgba(51, 65, 85, 0.8);
   border-color: rgba(71, 85, 105, 0.4);
   color: #94a3b8;
@@ -983,7 +895,7 @@
   &:hover,
   &:focus {
     background: rgba(51, 65, 85, 1);
-    border-color: rgba(99, 102, 241, 0.3);
+    border-color: rgba(211, 91, 92, 0.3);
     color: #cbd5e1;
   }
 }
@@ -1008,9 +920,6 @@
     padding: 0.75rem 1rem;
   }
 
-  .brand-text {
-    font-size: clamp(1.125rem, 4vw, 1.5rem);
-  }
 }
 
 @media (max-width: 640px) {
@@ -1018,9 +927,6 @@
     padding: 0.5rem 1rem;
   }
 
-  .brand-text {
-    font-size: clamp(1rem, 4vw, 1.375rem);
-  }
 
   .nav-actions {
     gap: 0.5rem;
@@ -1038,9 +944,6 @@
     -webkit-backdrop-filter: none;
   }
 
-  .brand-text {
-    animation: none;
-  }
 
   .drawer-brand {
     .brand-main,
@@ -1066,7 +969,7 @@
 
   .progress-bar {
     animation: none;
-    background: #4f46e5;
+    background: var(--color-primary);
   }
 }
 
@@ -1077,7 +980,7 @@
     border-bottom: 2px solid #1e293b;
   }
 
-  :global(.theme-dark) .header {
+  :host-context(.theme-dark) .header {
     background: rgba(15, 23, 42, 0.98);
     border-bottom-color: #f8fafc;
   }
@@ -1091,7 +994,7 @@
     }
   }
 
-  :global(.theme-dark) .nav-link {
+  :host-context(.theme-dark) .nav-link {
     color: #f8fafc;
 
     &:hover,
@@ -1100,30 +1003,14 @@
     }
   }
 
-  .brand-text {
-    .brand-main,
-    .brand-accent {
-      background: #1e293b;
-      -webkit-background-clip: text;
-      background-clip: text;
-    }
-  }
 
-  :global(.theme-dark) .brand-text {
-    .brand-main,
-    .brand-accent {
-      background: #f8fafc;
-      -webkit-background-clip: text;
-      background-clip: text;
-    }
-  }
 
   .mobile-drawer {
     border: 2px solid #1e293b;
     background: rgba(255, 255, 255, 0.98);
   }
 
-  :global(.theme-dark) .mobile-drawer {
+  :host-context(.theme-dark) .mobile-drawer {
     border-color: #f8fafc;
     background: rgba(15, 23, 42, 0.98);
   }
@@ -1170,7 +1057,7 @@
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 0.5rem;
   margin: -0.5rem;
   display: flex;
@@ -1179,21 +1066,20 @@
   gap: 0.25rem;
   position: relative;
 
-  // Hover effect
+  // Hover effect. Deliberately NOT scale() — logo.PNG is a raster image, so
+  // upscaling it on hover visibly softens the mark. Opacity + ring instead.
   &:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    opacity: 0.85;
+    box-shadow: 0 0 0 2px var(--color-primary-light);
   }
 
-  // Focus effect for keyboard navigation
   &:focus {
-    transform: scale(1.05);
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 0 2px var(--color-primary-light);
   }
 
   // Enhanced focus for accessibility
   &:focus-visible {
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.6);
+    box-shadow: 0 0 0 3px var(--color-border-focus);
     outline: none;
   }
 
@@ -1291,7 +1177,7 @@
 
 // Brand Tagline
 .brand-tagline {
-  font-size: clamp(0.625rem, 1.5vw, 0.75rem);
+  font-size: var(--font-size-xs);
   font-weight: 500;
   color: var(--color-text-muted, #64748b);
   line-height: 1.2;
@@ -1307,7 +1193,7 @@
   }
 
   // Dark theme
-  :global(.theme-dark) & {
+  :host-context(.theme-dark) & {
     color: var(--color-text-muted, #94a3b8);
   }
 }
@@ -1376,31 +1262,13 @@
   }
 }
 
-.drawer-logo-image {
-  height: 2.5rem;
-  width: auto;
-  max-width: 180px;
-  object-fit: contain;
-  display: block;
-
-  @media (max-width: 640px) {
-    height: 2rem;
-    max-width: 150px;
-  }
-
-  @media (max-width: 375px) {
-    height: 1.75rem;
-    max-width: 130px;
-  }
-}
 
 // ===============================
 // DARK THEME LOGO ADJUSTMENTS
 // ===============================
 
-:global(.theme-dark) {
+:host-context(.theme-dark) {
   .logo-image,
-  .drawer-logo-image,
   .drawer-brand img {
     // Optional: Add filter for logos that need adjustment in dark mode
     // Uncomment and adjust values if needed
@@ -1413,11 +1281,11 @@
   .brand-logo {
     &:hover,
     &:focus {
-      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
+      box-shadow: 0 0 0 2px rgba(195, 140, 87, 0.3);
     }
 
     &:focus-visible {
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.6);
+      box-shadow: 0 0 0 3px rgba(195, 140, 87, 0.6);
     }
   }
 }
@@ -1427,7 +1295,6 @@
 // ===============================
 
 .logo-image,
-.drawer-logo-image,
 .drawer-brand img {
   // Fade in when loaded
   opacity: 0;
@@ -1470,7 +1337,6 @@
   }
 
   .logo-image,
-  .drawer-logo-image,
   .drawer-brand img {
     // Increase contrast in high contrast mode
     filter: contrast(1.2);
@@ -1484,7 +1350,6 @@
 @media (prefers-reduced-motion: reduce) {
   .brand-logo,
   .logo-image,
-  .drawer-logo-image,
   .drawer-brand img {
     transition: none !important;
     animation: none !important;
@@ -1501,10 +1366,6 @@
 
 @media print {
   .logo-image,
-  .drawer-logo-image {
-    height: 2rem;
-    filter: grayscale(1);
-  }
 
   .brand-logo {
     box-shadow: none;
@@ -1537,24 +1398,6 @@
 // ===============================
 
 // If you want a loading skeleton while logo loads
-.logo-skeleton {
-  height: 2.5rem;
-  width: 150px;
-  background: linear-gradient(
-    90deg,
-    rgba(99, 102, 241, 0.1) 0%,
-    rgba(99, 102, 241, 0.2) 50%,
-    rgba(99, 102, 241, 0.1) 100%
-  );
-  background-size: 200% 100%;
-  border-radius: 4px;
-  animation: shimmer 1.5s infinite;
-
-  @media (max-width: 640px) {
-    height: 2rem;
-    width: 120px;
-  }
-}
 
 @keyframes shimmer {
   0% {
@@ -1570,29 +1413,6 @@
 // ===============================
 
 // If you want to show text if logo fails to load
-.brand-logo-wrapper {
-  position: relative;
-
-  .logo-fallback-text {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-    font-size: 1.5rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .logo-image:not([src]),
-  .logo-image[src=''] {
-    & ~ .logo-fallback-text {
-      opacity: 1;
-      pointer-events: auto;
-    }
-  }
-}
 
 // ===============================
 // RETINA DISPLAY OPTIMIZATION
@@ -1602,7 +1422,6 @@
   only screen and (min-resolution: 192dpi),
   only screen and (min-resolution: 2dppx) {
   .logo-image,
-  .drawer-logo-image,
   .drawer-brand img {
     // Use higher resolution logo if available
     // content: url('assets/logo@2x.PNG');
@@ -1613,3 +1432,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+
+// NOTE: ~175 lines of dead CSS were removed from this file: .brand-text (and
+// its 6 responsive / reduced-motion / high-contrast variants plus the
+// brandGradient keyframes), .drawer-logo-image, .logo-skeleton,
+// .brand-logo-wrapper, .logo-fallback-text and .switcher-label. None of
+// those classes exist in the component's inline template, so the browser
+// never matched any of them.

@@ -31,18 +31,18 @@
   
   &:hover {
     background: var(--color-surface, rgba(248, 250, 252, 1));
-    border-color: var(--color-primary-light, rgba(99, 102, 241, 0.3));
+    border-color: var(--color-primary-light, rgba(211, 91, 92, 0.3));
     transform: translateY(-2px);
     box-shadow: var(--shadow-md, 0 4px 16px rgba(15, 23, 42, 0.1));
     
     .sun-icon,
     .moon-icon {
-      color: var(--color-primary, #4f46e5);
+      color: var(--color-primary, #D35B5C);
     }
   }
   
   &:focus-visible {
-    box-shadow: 0 0 0 3px var(--color-primary-light, rgba(99, 102, 241, 0.3));
+    box-shadow: 0 0 0 3px var(--color-primary-light, rgba(211, 91, 92, 0.3));
   }
 }
 
@@ -85,12 +85,12 @@
     left: 0;
     width: 0;
     height: 1px;
-    background: var(--color-primary, #4f46e5);
+    background: var(--color-primary, #D35B5C);
     transition: width var(--timing-fast, 0.3s) ease;
   }
   
   &:hover, &:focus {
-    color: var(--color-primary, #4f46e5);
+    color: var(--color-primary, #D35B5C);
     
     &::before {
       width: 100%;
@@ -98,7 +98,7 @@
   }
   
   &:focus-visible {
-    outline: 2px solid var(--color-primary-light, rgba(99, 102, 241, 0.5));
+    outline: 2px solid var(--color-primary-light, rgba(211, 91, 92, 0.5));
     outline-offset: 2px;
     border-radius: var(--radius-sm, 4px);
   }
@@ -111,7 +111,7 @@
   right: var(--space-xl, 2rem);
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, var(--color-primary, #4f46e5), var(--color-secondary, #7c3aed));
+  background: linear-gradient(135deg, var(--color-primary, #D35B5C), var(--color-secondary, #C38C57));
   border: none;
   border-radius: var(--radius-lg, 12px);
   color: var(--color-text-inverse, white);
@@ -119,7 +119,7 @@
   opacity: 0;
   visibility: hidden;
   transition: all var(--timing-fast, 0.3s) var(--easing-smooth, cubic-bezier(0.4, 0, 0.2, 1));
-  box-shadow: var(--shadow-lg, 0 4px 20px rgba(79, 70, 229, 0.3));
+  box-shadow: var(--shadow-lg, 0 4px 20px rgba(184, 69, 70, 0.3));
   z-index: 1000;
   outline: none;
   
@@ -130,14 +130,14 @@
   
   &:hover {
     transform: translateY(-3px);
-    box-shadow: var(--shadow-xl, 0 8px 30px rgba(79, 70, 229, 0.4));
-    background: linear-gradient(135deg, var(--color-primary-hover, #3730a3), var(--color-secondary-hover, #6b21a8));
+    box-shadow: var(--shadow-xl, 0 8px 30px rgba(184, 69, 70, 0.4));
+    background: linear-gradient(135deg, var(--color-primary-hover, #B84546), var(--color-secondary-hover, #A67745));
   }
   
   &:focus-visible {
     box-shadow: 
-      var(--shadow-xl, 0 8px 30px rgba(79, 70, 229, 0.4)),
-      0 0 0 3px var(--color-primary-light, rgba(99, 102, 241, 0.3));
+      var(--shadow-xl, 0 8px 30px rgba(184, 69, 70, 0.4)),
+      0 0 0 3px var(--color-primary-light, rgba(211, 91, 92, 0.3));
   }
   
   svg {
@@ -158,139 +158,15 @@
   }
 }
 
-// Dark Mode Support
-:global(.dark) {
-  .footer {
-    background: var(--color-background-dark, #0f172a);
-    color: var(--color-text-secondary-dark, #94a3b8);
-    
-    &::before {
-      background: 
-        radial-gradient(circle at 25% 25%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 75% 75%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
-    }
-  }
-  
-  .footer-newsletter {
-    background: var(--glass-background-dark, rgba(30, 41, 59, 0.8));
-    border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.3));
-    
-    &::before {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(236, 72, 153, 0.03));
-    }
-  }
-  
-  .newsletter-title {
-    color: var(--color-text-primary-dark, #f8fafc);
-  }
-  
-  .newsletter-description {
-    color: var(--color-text-secondary-dark, #94a3b8);
-  }
-  
-  .newsletter-input {
-    background: var(--glass-background-dark, rgba(51, 65, 85, 0.8));
-    border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.4));
-    color: var(--color-text-primary-dark, #f8fafc);
-    
-    &::placeholder {
-      color: var(--color-text-muted-dark, #64748b);
-    }
-    
-    &:focus {
-      background: var(--color-surface-dark, rgba(51, 65, 85, 1));
-      border-color: var(--color-primary, #4f46e5);
-    }
-  }
-  
-  .newsletter-privacy {
-    color: var(--color-text-secondary-dark, #94a3b8);
-  }
-  
-  .brand-tagline {
-    color: var(--color-text-secondary-dark, #94a3b8);
-  }
-  
-  .brand-description {
-    color: var(--color-text-secondary-dark, #94a3b8);
-  }
-  
-  .contact-item {
-    color: var(--color-text-secondary-dark, #94a3b8);
-    
-    &:hover {
-      color: var(--color-secondary, #7c3aed);
-    }
-  }
-  
-  .social-links h4 {
-    color: var(--color-text-primary-dark, #f8fafc);
-  }
-  
-  .social-link {
-    background: var(--glass-background-dark, rgba(51, 65, 85, 0.6));
-    border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.3));
-    color: var(--color-text-secondary-dark, #94a3b8);
-    
-    &:hover {
-      color: var(--color-text-inverse, white);
-    }
-  }
-  
-  .column-title {
-    color: var(--color-text-primary-dark, #f8fafc);
-  }
-  
-  .footer-link {
-    color: var(--color-text-secondary-dark, #94a3b8);
-    
-    &:hover, &:focus {
-      color: var(--color-secondary, #7c3aed);
-    }
-  }
-  
-  .footer-bottom {
-    border-color: var(--color-border-secondary-dark, rgba(71, 85, 105, 0.2));
-  }
-  
-  .copyright p {
-    color: var(--color-text-secondary-dark, #94a3b8);
-  }
-  
-  .theme-toggle {
-    background: var(--glass-background-dark, rgba(51, 65, 85, 0.6));
-    border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.3));
-    
-    .sun-icon {
-      transform: rotate(90deg) scale(0.8);
-      opacity: 0;
-      color: var(--color-text-secondary-dark, #94a3b8);
-    }
-    
-    .moon-icon {
-      transform: rotate(0deg) scale(1);
-      opacity: 1;
-      color: var(--color-text-secondary-dark, #94a3b8);
-    }
-    
-    &:hover {
-      background: var(--color-surface-dark, rgba(51, 65, 85, 1));
-      
-      .sun-icon,
-      .moon-icon {
-        color: var(--color-secondary, #7c3aed);
-      }
-    }
-  }
-  
-  .legal-link {
-    color: var(--color-text-secondary-dark, #94a3b8);
-    
-    &:hover, &:focus {
-      color: var(--color-secondary, #7c3aed);
-    }
-  }
-}
+// NOTE: a `:global(.dark)` dark-mode block used to sit here (~132 lines).
+// It was dead twice over: (1) Angular's ShadowCss does not understand :global,
+// so the browser discarded every rule; (2) it keyed off class `dark`, while the
+// whole theme system uses `theme-dark`. Its declarations only restated values
+// that the `.theme-dark` override in styles.scss already supplies, via
+// undefined `--color-*-dark` tokens whose fallbacks were off-brand slate-blue
+// and indigo. Dark mode for this component now works through the semantic
+// tokens alone. Do not reinstate it.
+
 
 // RTL Support
 [dir="rtl"] {
@@ -519,7 +395,7 @@
 .footer {
   a, button, input {
     &:focus-visible {
-      outline: 2px solid var(--color-primary, #4f46e5);
+      outline: 2px solid var(--color-primary, #D35B5C);
       outline-offset: 2px;
       border-radius: var(--radius-sm, 4px);
     }
@@ -568,7 +444,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.02), rgba(236, 72, 153, 0.01));
+    background: linear-gradient(135deg, rgba(211, 91, 92, 0.02), rgba(212, 167, 106, 0.01));
     border-radius: var(--radius-2xl, 24px);
   }
   
@@ -632,14 +508,14 @@
   
   &:focus {
     background: var(--color-surface, rgba(255, 255, 255, 1));
-    border-color: var(--color-primary, #4f46e5);
-    box-shadow: 0 0 0 3px var(--color-primary-light, rgba(99, 102, 241, 0.1));
+    border-color: var(--color-primary, #D35B5C);
+    box-shadow: 0 0 0 3px var(--color-primary-light, rgba(211, 91, 92, 0.1));
   }
 }
 
 .newsletter-btn {
   padding: var(--space-md, 1rem) var(--space-xl, 2rem);
-  background: linear-gradient(135deg, var(--color-primary, #4f46e5), var(--color-secondary, #7c3aed));
+  background: linear-gradient(135deg, var(--color-primary, #D35B5C), var(--color-secondary, #C38C57));
   color: var(--color-text-inverse, white);
   border: none;
   border-radius: var(--radius-lg, 12px);
@@ -667,13 +543,13 @@
   }
   
   &:hover:not(:disabled) {
-    background: linear-gradient(135deg, var(--color-primary-hover, #3730a3), var(--color-secondary-hover, #6b21a8));
+    background: linear-gradient(135deg, var(--color-primary-hover, #B84546), var(--color-secondary-hover, #A67745));
     transform: translateY(-2px);
-    box-shadow: var(--shadow-lg, 0 8px 24px rgba(79, 70, 229, 0.3));
+    box-shadow: var(--shadow-lg, 0 8px 24px rgba(184, 69, 70, 0.3));
   }
   
   &:focus-visible {
-    box-shadow: 0 0 0 3px var(--color-primary-light, rgba(99, 102, 241, 0.3));
+    box-shadow: 0 0 0 3px var(--color-primary-light, rgba(211, 91, 92, 0.3));
   }
   
   &:disabled {
@@ -720,9 +596,9 @@
 }
 
 .brand-text {
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-size: var(--font-h3);
   font-weight: var(--font-weight-extrabold, 900);
-  background: linear-gradient(135deg, var(--color-primary, #4f46e5) 0%, var(--color-secondary, #7c3aed) 50%, var(--color-accent, #ec4899) 100%);
+  background: linear-gradient(135deg, var(--color-primary, #D35B5C) 0%, var(--color-secondary, #C38C57) 50%, var(--color-accent, #D4A76A) 100%);
   background-size: 200% 200%;
   background-clip: text;
   -webkit-background-clip: text;
@@ -780,7 +656,7 @@
   transition: color var(--timing-fast, 0.3s) ease;
   
   &:hover {
-    color: var(--color-primary, #4f46e5);
+    color: var(--color-primary, #D35B5C);
   }
   
   svg {
@@ -833,7 +709,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, var(--color-primary, #4f46e5), var(--color-secondary, #7c3aed));
+    background: linear-gradient(135deg, var(--color-primary, #D35B5C), var(--color-secondary, #C38C57));
     opacity: 0;
     transition: opacity var(--timing-fast, 0.3s) ease;
     border-radius: var(--radius-lg, 12px);
@@ -850,7 +726,7 @@
   &:hover {
     color: var(--color-text-inverse, white);
     transform: translateY(-3px);
-    box-shadow: var(--shadow-lg, 0 8px 24px rgba(79, 70, 229, 0.3));
+    box-shadow: var(--shadow-lg, 0 8px 24px rgba(184, 69, 70, 0.3));
     border-color: transparent;
     
     &::before {
@@ -890,8 +766,8 @@
     left: 0;
     width: 30px;
     height: 2px;
-    background: linear-gradient(135deg, var(--color-primary, #4f46e5), var(--color-secondary, #7c3aed));
-    border-radius: 1px;
+    background: linear-gradient(135deg, var(--color-primary, #D35B5C), var(--color-secondary, #C38C57));
+    border-radius: 1px; // icon-intrinsic: hairline rule cap, not a design-system corner
     transition: width var(--timing-fast, 0.3s) ease;
   }
   
@@ -942,12 +818,12 @@
     left: 0;
     width: 0;
     height: 1px;
-    background: linear-gradient(135deg, var(--color-primary, #4f46e5), var(--color-secondary, #7c3aed));
+    background: linear-gradient(135deg, var(--color-primary, #D35B5C), var(--color-secondary, #C38C57));
     transition: width var(--timing-fast, 0.3s) ease;
   }
   
   &:hover, &:focus {
-    color: var(--color-primary, #4f46e5);
+    color: var(--color-primary, #D35B5C);
     
     &::before {
       width: 100%;
@@ -955,7 +831,7 @@
   }
   
   &:focus-visible {
-    outline: 2px solid var(--color-primary-light, rgba(99, 102, 241, 0.5));
+    outline: 2px solid var(--color-primary-light, rgba(211, 91, 92, 0.5));
     outline-offset: 2px;
     border-radius: var(--radius-sm, 4px);
   }
@@ -976,8 +852,8 @@
     height: 1px;
     background: linear-gradient(90deg, 
       transparent,
-      var(--color-primary-light, rgba(99, 102, 241, 0.3)),
-      var(--color-accent-light, rgba(236, 72, 153, 0.2)),
+      var(--color-primary-light, rgba(211, 91, 92, 0.3)),
+      var(--color-accent-light, rgba(212, 167, 106, 0.2)),
       transparent
     );
   }
@@ -1015,17 +891,6 @@
   justify-content: center;
 }
 
-.theme-toggle {
-  width: 48px;
-  height: 48px;
-  background: var(--glass-background, rgba(248, 250, 252, 0.8));
-  backdrop-filter: var(--glass-backdrop, blur(10px));
-  -webkit-backdrop-filter: var(--glass-backdrop, blur(10px));
-  border: 1px solid var(--glass-border, rgba(203, 213, 225, 0.3));
-  border-radius: var(--radius-lg, 12px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all var(--timing-fast, 0.3s) ease 
-}
+// NOTE: the footer's own `.theme-toggle` styles lived here. The footer no
+// longer renders its own theme button — it embeds <app-theme-toggle>, which
+// carries its own styling. `.theme-controls` above is kept as the layout slot.

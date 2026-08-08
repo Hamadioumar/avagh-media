@@ -13,11 +13,11 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.06) 0%, transparent 50%),
-      radial-gradient(circle at 40% 60%, rgba(79, 70, 229, 0.04) 0%, transparent 50%);
+    background: radial-gradient(circle at 20% 20%, rgba(211, 91, 92, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(212, 167, 106, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, rgba(184, 69, 70, 0.04) 0%, transparent 50%);
     pointer-events: none;
-    animation: heroBackground 20s ease-in-out infinite;
+    // motion policy: removed `heroBackground` — ditto
   }
 
   @keyframes heroBackground {
@@ -48,10 +48,10 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(ellipse at 30% 30%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 70%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 80%, rgba(124, 58, 237, 0.06) 0%, transparent 50%);
-  animation: meshRotate 30s linear infinite;
+  background: radial-gradient(ellipse at 30% 30%, rgba(211, 91, 92, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(212, 167, 106, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(195, 140, 87, 0.06) 0%, transparent 50%);
+  // motion policy: removed `meshRotate` — ditto
 
   @keyframes meshRotate {
     0% {
@@ -72,7 +72,7 @@
     position: absolute;
     width: clamp(6px, 1vw, 10px);
     height: clamp(6px, 1vw, 10px);
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(236, 72, 153, 0.3));
+    background: linear-gradient(135deg, rgba(211, 91, 92, 0.4), rgba(212, 167, 106, 0.3));
     border-radius: var(--radius-full);
     animation: floatUpDown 8s ease-in-out infinite;
     filter: blur(1px);
@@ -129,7 +129,7 @@
 
 // Enhanced typography with theme integration
 .section-title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: var(--font-h2);
   font-weight: var(--font-weight-extrabold);
   line-height: var(--line-height-tight);
   margin-bottom: 0;
@@ -145,7 +145,7 @@
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  animation: titleGradient 6s ease-in-out infinite;
+  // motion policy: removed `titleGradient` — ditto
 
   @keyframes titleGradient {
     0%,
@@ -191,7 +191,7 @@
     width: 60px;
     height: 4px;
     background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
-    border-radius: 2px;
+    border-radius: 2px; // icon-intrinsic: section-heading accent bar cap
   }
 
   @media (max-width: 768px) {
@@ -297,13 +297,13 @@
   width: 40px;
   height: 40px;
   background: linear-gradient(135deg, #f59e0b, #ef4444);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   z-index: 10;
-  animation: pulse 2s infinite;
+  animation: pulse 2s 3; // motion policy: 3 iterations, not infinite — a hint, then it settles
 }
 .member-card {
   background: var(--glass-background);
@@ -347,7 +347,7 @@
 .member-icon {
   width: 80px;
   height: 80px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -362,7 +362,7 @@
   }
 
   &[data-gender='male'] {
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
 
     svg {
       color: white;
@@ -370,7 +370,7 @@
   }
 
   &[data-gender='female'] {
-    background: linear-gradient(135deg, #ec4899, #f472b6);
+    background: linear-gradient(135deg, var(--color-desert-sand), var(--color-desert-sand));
 
     svg {
       color: white;
@@ -386,12 +386,12 @@
   width: 32px;
   height: 32px;
   background: linear-gradient(135deg, #f59e0b, #ef4444);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  animation: pulse 2s infinite;
+  animation: pulse 2s 3; // motion policy: 3 iterations, not infinite — a hint, then it settles
   transition: all 0.4s ease;
 
   svg {
@@ -481,7 +481,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.03), rgba(236, 72, 153, 0.02));
+    background: linear-gradient(135deg, rgba(211, 91, 92, 0.03), rgba(212, 167, 106, 0.02));
     border-radius: var(--radius-3xl);
   }
 
@@ -502,7 +502,7 @@
   z-index: 2;
 
   .cta-title {
-    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-size: var(--font-h3);
     font-weight: var(--font-weight-extrabold);
     color: var(--color-text-primary);
     margin-bottom: var(--space-md);

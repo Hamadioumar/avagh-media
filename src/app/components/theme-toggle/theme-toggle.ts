@@ -94,7 +94,7 @@ import { Subscription } from 'rxjs';
       padding: 0.75rem;
       background: rgba(248, 250, 252, 0.8);
       border: 1px solid rgba(203, 213, 225, 0.3);
-      border-radius: 12px;
+      border-radius: var(--radius-lg);
       cursor: pointer;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       outline: none;
@@ -104,13 +104,13 @@ import { Subscription } from 'rxjs';
       
       &:hover {
         background: rgba(248, 250, 252, 1);
-        border-color: rgba(99, 102, 241, 0.2);
+        border-color: rgba(211, 91, 92, 0.2);
         transform: translateY(-1px);
         box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
       }
       
       &:focus-visible {
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        box-shadow: 0 0 0 3px rgba(211, 91, 92, 0.3);
       }
       
       &:active {
@@ -118,14 +118,14 @@ import { Subscription } from 'rxjs';
       }
     }
 
-    :global(.theme-dark) .theme-toggle {
+    :host-context(.theme-dark) .theme-toggle {
       background: rgba(51, 65, 85, 0.8);
       border-color: rgba(71, 85, 105, 0.4);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       
       &:hover {
         background: rgba(51, 65, 85, 1);
-        border-color: rgba(99, 102, 241, 0.3);
+        border-color: rgba(211, 91, 92, 0.3);
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
       }
     }
@@ -151,14 +151,14 @@ import { Subscription } from 'rxjs';
       &.active {
         opacity: 1;
         transform: scale(1) rotate(0deg);
-        color: #4f46e5;
+        color: var(--color-primary);
       }
       
-      :global(.theme-dark) & {
+      :host-context(.theme-dark) & {
         color: #94a3b8;
         
         &.active {
-          color: #6366f1;
+          color: var(--color-primary);
         }
       }
     }
@@ -169,12 +169,12 @@ import { Subscription } from 'rxjs';
     }
 
     .icon-moon.active {
-      color: #6366f1;
-      filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.3));
+      color: var(--color-primary);
+      filter: drop-shadow(0 0 8px rgba(211, 91, 92, 0.3));
     }
 
     .icon-auto.active {
-      color: #8b5cf6;
+      color: var(--color-accent);
     }
 
     .theme-label {
@@ -185,7 +185,7 @@ import { Subscription } from 'rxjs';
       letter-spacing: 0.05em;
       transition: color 0.3s ease;
       
-      :global(.theme-dark) & {
+      :host-context(.theme-dark) & {
         color: #94a3b8;
       }
     }
@@ -193,13 +193,13 @@ import { Subscription } from 'rxjs';
     .indicator {
       width: 6px;
       height: 6px;
-      border-radius: 50%;
+      border-radius: var(--radius-full);
       background: #10b981;
       opacity: 0.6;
       transition: all 0.3s ease;
       
       &.dark {
-        background: #6366f1;
+        background: var(--color-primary);
       }
     }
 
@@ -211,7 +211,7 @@ import { Subscription } from 'rxjs';
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(203, 213, 225, 0.2);
-      border-radius: 16px;
+      border-radius: var(--radius-xl);
       padding: 0.5rem;
       min-width: 150px;
       opacity: 0;
@@ -227,7 +227,7 @@ import { Subscription } from 'rxjs';
         transform: translateY(0) scale(1);
       }
       
-      :global(.theme-dark) & {
+      :host-context(.theme-dark) & {
         background: rgba(30, 41, 59, 0.95);
         border-color: rgba(71, 85, 105, 0.3);
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
@@ -246,7 +246,7 @@ import { Subscription } from 'rxjs';
       gap: 0.75rem;
       padding: 0.75rem 1rem;
       border: none;
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       background: transparent;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -255,34 +255,34 @@ import { Subscription } from 'rxjs';
       text-align: left;
       
       &:hover {
-        background: rgba(99, 102, 241, 0.08);
+        background: rgba(211, 91, 92, 0.08);
       }
       
       &:focus-visible {
-        background: rgba(99, 102, 241, 0.08);
-        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+        background: rgba(211, 91, 92, 0.08);
+        box-shadow: 0 0 0 2px rgba(211, 91, 92, 0.3);
       }
       
       &.active {
-        background: rgba(99, 102, 241, 0.1);
+        background: rgba(211, 91, 92, 0.1);
         
         .option-icon {
           filter: drop-shadow(0 0 4px currentColor);
         }
         
         .option-label {
-          color: #4f46e5;
+          color: var(--color-primary);
           font-weight: 600;
         }
       }
       
-      :global(.theme-dark) & {
+      :host-context(.theme-dark) & {
         &:hover {
-          background: rgba(99, 102, 241, 0.12);
+          background: rgba(211, 91, 92, 0.12);
         }
         
         &.active .option-label {
-          color: #6366f1;
+          color: var(--color-primary);
         }
       }
     }
@@ -298,21 +298,21 @@ import { Subscription } from 'rxjs';
       color: #475569;
       transition: all 0.3s ease;
       
-      :global(.theme-dark) & {
+      :host-context(.theme-dark) & {
         color: #cbd5e1;
       }
     }
 
     /* Smooth theme transitions */
-    :global(.theme-transitions-enabled) .theme-toggle {
+    :host-context(.theme-transitions-enabled) .theme-toggle {
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1),
                   background 0.4s ease,
                   border-color 0.4s ease;
     }
 
-    :global(.theme-transitions-enabled) .icon,
-    :global(.theme-transitions-enabled) .theme-label,
-    :global(.theme-transitions-enabled) .option-label {
+    :host-context(.theme-transitions-enabled) .icon,
+    :host-context(.theme-transitions-enabled) .theme-label,
+    :host-context(.theme-transitions-enabled) .option-label {
       transition: all 0.4s ease,
                   color 0.4s ease;
     }
@@ -343,7 +343,7 @@ import { Subscription } from 'rxjs';
         border: 2px solid #1e293b;
         background: white;
         
-        :global(.theme-dark) & {
+        :host-context(.theme-dark) & {
           border-color: #f8fafc;
           background: #1e293b;
         }
@@ -352,7 +352,7 @@ import { Subscription } from 'rxjs';
       .icon.active {
         color: #1e293b !important;
         
-        :global(.theme-dark) & {
+        :host-context(.theme-dark) & {
           color: #f8fafc !important;
         }
       }

@@ -14,11 +14,11 @@
     right: 0;
     bottom: 0;
     background: 
-      radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.06) 0%, transparent 50%),
-      radial-gradient(circle at 40% 60%, rgba(79, 70, 229, 0.04) 0%, transparent 50%);
+      radial-gradient(circle at 20% 20%, rgba(211, 91, 92, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(212, 167, 106, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, rgba(184, 69, 70, 0.04) 0%, transparent 50%);
     pointer-events: none;
-    animation: heroBackground 20s ease-in-out infinite;
+    // motion policy: removed `heroBackground` — opacity pulse on a full-section gradient — invisible effect, constant repaint
   }
   
   @keyframes heroBackground {
@@ -52,7 +52,7 @@
 
 // Enhanced typography with theme integration
 .about-title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: var(--font-h2);
   font-weight: var(--font-weight-extrabold, 900);
   line-height: var(--line-height-tight, 1.2);
   margin-bottom: var(--space-lg, 1.5rem);
@@ -60,15 +60,15 @@
   
   background: linear-gradient(
     135deg, 
-    var(--color-primary, #4f46e5) 0%, 
-    var(--color-secondary, #7c3aed) 40%, 
-    var(--color-accent, #ec4899) 80%
+    var(--color-primary, #D35B5C) 0%, 
+    var(--color-secondary, #C38C57) 40%, 
+    var(--color-accent, #D4A76A) 80%
   );
   background-size: 300% 300%;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  animation: titleGradient 6s ease-in-out infinite;
+  // motion policy: removed `titleGradient` — kept on the hero H1 only; section titles use the static gradient
   
   @keyframes titleGradient {
     0%, 100% { background-position: 0% 50%; }
@@ -77,7 +77,7 @@
 }
 
 .about-description {
-  font-size: clamp(1.125rem, 3vw, 1.375rem);
+  font-size: var(--font-lead);
   line-height: var(--line-height-relaxed, 1.7);
   color: var(--color-text-secondary, #64748b);
   margin-bottom: var(--space-2xl, 2.5rem);
@@ -117,8 +117,8 @@
     right: 0;
     bottom: 0;
     background: linear-gradient(135deg, 
-      rgba(99, 102, 241, 0.05), 
-      rgba(236, 72, 153, 0.03));
+      rgba(211, 91, 92, 0.05), 
+      rgba(212, 167, 106, 0.03));
     opacity: 0;
     transition: opacity var(--timing-normal, 0.4s);
     border-radius: var(--radius-2xl, 24px);
@@ -127,14 +127,14 @@
   &:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-xl, 0 20px 60px rgba(15, 23, 42, 0.15));
-    border-color: var(--color-primary, #4f46e5);
+    border-color: var(--color-primary, #D35B5C);
     
     &::before {
       opacity: 1;
     }
     
     .stat-icon {
-      background: linear-gradient(135deg, var(--color-primary, #4f46e5), var(--color-secondary, #7c3aed));
+      background: linear-gradient(135deg, var(--color-primary, #D35B5C), var(--color-secondary, #C38C57));
       transform: scale(1.1);
       
       svg {
@@ -171,9 +171,9 @@
 }
 
 .stat-number {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-size: var(--font-h3);
   font-weight: var(--font-weight-extrabold, 900);
-  background: linear-gradient(135deg, var(--color-primary, #4f46e5), var(--color-secondary, #7c3aed));
+  background: linear-gradient(135deg, var(--color-primary, #D35B5C), var(--color-secondary, #C38C57));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -233,11 +233,11 @@
   &:hover {
     background: var(--color-surface-hover, rgba(248, 250, 252, 0.95));
     transform: translateX(8px);
-    border-color: var(--color-primary, #4f46e5);
+    border-color: var(--color-primary, #D35B5C);
     box-shadow: var(--shadow-lg, 0 8px 24px rgba(15, 23, 42, 0.08));
     
     .value-icon {
-      background: linear-gradient(135deg, var(--color-primary, #4f46e5), var(--color-secondary, #7c3aed));
+      background: linear-gradient(135deg, var(--color-primary, #D35B5C), var(--color-secondary, #C38C57));
       transform: scale(1.05);
       
       svg {
@@ -314,14 +314,15 @@
   border: 1px solid var(--glass-border, rgba(203, 213, 225, 0.3));
   
   &:hover, &:focus {
-    transform: translateY(-8px) scale(1.02);
+    // Lift only. scale() on a card holding a photograph softens the image.
+    transform: translateY(-8px);
     box-shadow: var(--shadow-xl, 0 20px 60px rgba(15, 23, 42, 0.15));
-    border-color: var(--color-primary, #4f46e5);
+    border-color: var(--color-primary, #D35B5C);
     
     .play-button {
-      background: var(--color-primary, #4f46e5);
+      background: var(--color-primary, #D35B5C);
       transform: scale(1.1);
-      box-shadow: var(--shadow-glow, 0 0 20px rgba(79, 70, 229, 0.4));
+      box-shadow: var(--shadow-glow, 0 0 20px rgba(184, 69, 70, 0.4));
       
       svg {
         color: var(--color-text-inverse, white);
@@ -335,7 +336,7 @@
   }
   
   &:focus-visible {
-    box-shadow: var(--shadow-glow, 0 0 20px rgba(79, 70, 229, 0.4)), 0 0 0 3px var(--color-primary-light, rgba(99, 102, 241, 0.3));
+    box-shadow: var(--shadow-glow, 0 0 20px rgba(184, 69, 70, 0.4)), 0 0 0 3px var(--color-primary-light, rgba(211, 91, 92, 0.3));
   }
 }
 
@@ -401,7 +402,7 @@
   svg {
     width: 28px;
     height: 28px;
-    color: var(--color-primary, #4f46e5);
+    color: var(--color-primary, #D35B5C);
     margin-left: 3px;
     transition: all var(--timing-normal, 0.4s);
   }
@@ -478,7 +479,7 @@
     svg {
       width: 24px;
       height: 24px;
-      color: var(--color-primary, #4f46e5);
+      color: var(--color-primary, #D35B5C);
     }
     
     &.element-1 {
@@ -557,8 +558,8 @@
     right: 0;
     bottom: 0;
     background: linear-gradient(135deg, 
-      rgba(99, 102, 241, 0.03), 
-      rgba(236, 72, 153, 0.02));
+      rgba(211, 91, 92, 0.03), 
+      rgba(212, 167, 106, 0.02));
     opacity: 0;
     transition: opacity var(--timing-normal, 0.4s);
     border-radius: var(--radius-2xl, 24px);
@@ -567,14 +568,14 @@
   &:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-xl, 0 20px 60px rgba(15, 23, 42, 0.15));
-    border-color: var(--color-primary, #4f46e5);
+    border-color: var(--color-primary, #D35B5C);
     
     &::before {
       opacity: 1;
     }
     
     .card-icon {
-      background: linear-gradient(135deg, var(--color-primary, #4f46e5), var(--color-secondary, #7c3aed));
+      background: linear-gradient(135deg, var(--color-primary, #D35B5C), var(--color-secondary, #C38C57));
       transform: scale(1.1);
       
       svg {
@@ -653,8 +654,8 @@
     right: 0;
     bottom: 0;
     background: linear-gradient(135deg, 
-      rgba(99, 102, 241, 0.03), 
-      rgba(236, 72, 153, 0.02));
+      rgba(211, 91, 92, 0.03), 
+      rgba(212, 167, 106, 0.02));
     border-radius: var(--radius-2xl, 24px);
   }
   
@@ -664,7 +665,7 @@
   }
   
   h3 {
-    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-size: var(--font-h3);
     font-weight: var(--font-weight-extrabold, 800);
     color: var(--color-text-primary, #1e293b);
     margin-bottom: var(--space-md, 1rem);
@@ -718,18 +719,18 @@
   }
   
   &:focus-visible {
-    box-shadow: 0 0 0 3px var(--color-primary-light, rgba(99, 102, 241, 0.3));
+    box-shadow: 0 0 0 3px var(--color-primary-light, rgba(211, 91, 92, 0.3));
   }
   
   &.primary {
-    background: linear-gradient(135deg, var(--color-primary, #4f46e5), var(--color-secondary, #7c3aed));
+    background: linear-gradient(135deg, var(--color-primary, #D35B5C), var(--color-secondary, #C38C57));
     color: var(--color-text-inverse, white);
-    box-shadow: var(--shadow-lg, 0 4px 16px rgba(79, 70, 229, 0.3));
+    box-shadow: var(--shadow-lg, 0 4px 16px rgba(184, 69, 70, 0.3));
     
     &:hover, &:focus {
-      background: linear-gradient(135deg, var(--color-primary-hover, #3730a3), var(--color-secondary-hover, #6b21a8));
+      background: linear-gradient(135deg, var(--color-primary-hover, #B84546), var(--color-secondary-hover, #A67745));
       transform: translateY(-2px);
-      box-shadow: var(--shadow-xl, 0 8px 24px rgba(79, 70, 229, 0.4));
+      box-shadow: var(--shadow-xl, 0 8px 24px rgba(184, 69, 70, 0.4));
       
       svg {
         transform: translateX(4px);
@@ -746,7 +747,7 @@
     
     &:hover, &:focus {
       background: var(--color-surface-hover, rgba(248, 250, 252, 0.95));
-      border-color: var(--color-primary, #4f46e5);
+      border-color: var(--color-primary, #D35B5C);
       transform: translateY(-2px);
       box-shadow: var(--shadow-lg, 0 8px 24px rgba(15, 23, 42, 0.08));
       
@@ -763,121 +764,15 @@
   }
 }
 
-// Dark Mode Support
-:global(.dark) {
-  .about {
-    background: var(--color-background-dark, #0f172a);
-    
-    &::before {
-      background: 
-        radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 40% 60%, rgba(79, 70, 229, 0.06) 0%, transparent 50%);
-    }
-  }
-  
-  .about-title {
-    background: linear-gradient(
-      135deg, 
-      #f8fafc 0%, 
-      #6366f1 40%, 
-      #a78bfa 80%
-    );
-    background-size: 300% 300%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-  }
-  
-  .about-description {
-    color: var(--color-text-secondary-dark, #94a3b8);
-  }
-  
-  .stat-item {
-    background: var(--glass-background-dark, rgba(30, 41, 59, 0.8));
-    border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.3));
-  }
-  
-  .stat-label {
-    color: var(--color-text-primary-dark, #f8fafc);
-  }
-  
-  .stat-description {
-    color: var(--color-text-muted-dark, #94a3b8);
-  }
-  
-  .values-title {
-    color: var(--color-text-primary-dark, #f8fafc);
-  }
-  
-  .value-item {
-    background: var(--glass-background-dark, rgba(30, 41, 59, 0.8));
-    border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.3));
-    
-    &:hover {
-      background: var(--color-surface-hover-dark, rgba(51, 65, 85, 0.8));
-    }
-  }
-  
-  .value-content h4 {
-    color: var(--color-text-primary-dark, #f8fafc);
-  }
-  
-  .value-content p {
-    color: var(--color-text-secondary-dark, #94a3b8);
-  }
-  
-  .video-card {
-    background: var(--glass-background-dark, rgba(30, 41, 59, 0.8));
-    border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.3));
-  }
-  
-  .floating-elements .floating-element {
-    background: var(--glass-background-dark, rgba(30, 41, 59, 0.8));
-    border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.3));
-  }
-  
-  .mission-card,
-  .vision-card {
-    background: var(--glass-background-dark, rgba(30, 41, 59, 0.8));
-    border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.3));
-    
-    h3 {
-      color: var(--color-text-primary-dark, #f8fafc);
-    }
-    
-    p {
-      color: var(--color-text-secondary-dark, #94a3b8);
-    }
-  }
-  
-  .about-cta {
-    background: var(--glass-background-dark, rgba(30, 41, 59, 0.8));
-    border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.3));
-    
-    h3 {
-      color: var(--color-text-primary-dark, #f8fafc);
-    }
-    
-    p {
-      color: var(--color-text-secondary-dark, #94a3b8);
-    }
-    
-    &::before {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(236, 72, 153, 0.03));
-    }
-  }
-  
-  .cta-btn.secondary {
-    background: var(--glass-background-dark, rgba(30, 41, 59, 0.8));
-    color: var(--color-text-primary-dark, #f8fafc);
-    border-color: var(--glass-border-dark, rgba(71, 85, 105, 0.3));
-    
-    &:hover, &:focus {
-      background: var(--color-surface-hover-dark, rgba(51, 65, 85, 0.8));
-    }
-  }
-}
+// NOTE: a `:global(.dark)` dark-mode block used to sit here (~114 lines).
+// It was dead twice over: (1) Angular's ShadowCss does not understand :global,
+// so the browser discarded every rule; (2) it keyed off class `dark`, while the
+// whole theme system uses `theme-dark`. Its declarations only restated values
+// that the `.theme-dark` override in styles.scss already supplies, via
+// undefined `--color-*-dark` tokens whose fallbacks were off-brand slate-blue
+// and indigo. Dark mode for this component now works through the semantic
+// tokens alone. Do not reinstate it.
+
 
 // Responsive Design
 @media (max-width: 768px) {

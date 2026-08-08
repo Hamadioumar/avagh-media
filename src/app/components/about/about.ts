@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
+import { scrollBehavior } from '../../services/motion';
 
 interface CompanyStat {
   number: string;
@@ -525,7 +526,7 @@ export class AboutComponent implements OnInit {
       
       window.scrollTo({
         top: elementPosition,
-        behavior: 'smooth'
+        behavior: scrollBehavior()
       });
     }
   }
@@ -538,7 +539,7 @@ export class AboutComponent implements OnInit {
       
       window.scrollTo({
         top: elementPosition,
-        behavior: 'smooth'
+        behavior: scrollBehavior()
       });
     }
   }

@@ -4,6 +4,7 @@ import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme';
 import { ThemeToggleComponent } from '../theme-toggle/theme-toggle';
 import { Subscription } from 'rxjs';
+import { scrollBehavior } from '../../services/motion';
 
 @Component({
   selector: 'app-header',
@@ -493,14 +494,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
     // Smooth scroll to top after language change
     setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
     }, 100);
   }
 
   scrollToTop() {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: scrollBehavior(),
     });
 
     if (this.menuOpen) {
