@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "package": "ng build && python scripts/package-for-cpanel.py",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
