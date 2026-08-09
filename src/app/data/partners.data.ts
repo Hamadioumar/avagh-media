@@ -157,15 +157,20 @@ export const PARTNERS: readonly Partner[] = [
   {
     // Remark 6: "Remove duplicate PANPA / Port of Friendship entry."
     //
-    // The old data had this institution twice: id 8 "Port Autonome de Nouakchott"
-    // and id 11 "Nouakchott Independent Port" / "الميناء المستقل بنواكشوط", with
-    // near-identical descriptions and two different logo files. Because the
-    // marquee renders the list twice, it appeared four times on screen.
+    // The old data described this institution twice — id 8 "Port Autonome de
+    // Nouakchott" and id 11 "Nouakchott Independent Port" / "الميناء المستقل
+    // بنواكشوط" — with near-identical descriptions in all three languages. Since
+    // the marquee renders the list twice, it appeared four times on screen.
+    // id 11 is removed, as asked.
     //
-    // id 11 is deleted. This entry keeps port-autonome-de-nouakchott.PNG (262KB)
-    // over nouakchott-independent-port.PNG (30KB), on the assumption that the
-    // larger file is the higher-resolution asset. The unused file is left on disk
-    // so that choice is trivially reversible.
+    // IMPORTANT: opening the two logo files shows they are NOT the same
+    // organisation. This one is the star-and-waves mark reading
+    // "ميناء أنواكشوط المستقل الصداقة" (Port de l'Amitié) — genuinely PANPA. The
+    // file attached to id 11 is the anchor-and-wheel mark reading "PORT DE TANIT",
+    // a separate port complex 60km north of Nouakchott. So the DESCRIPTIONS were
+    // duplicated but one of the logos was mislabelled. Rather than discard a
+    // partner that is already live on the site, Tanit now has its own correct
+    // entry below (id 24) and its file was renamed to match.
     id: 8,
     slug: 'port-autonome-de-nouakchott',
     shortName: 'PANPA',
@@ -243,8 +248,9 @@ export const PARTNERS: readonly Partner[] = [
   //   tags: [],
   // },
 
-  // NOTE: id 11 ("Nouakchott Independent Port") was the PANPA duplicate. Removed
-  // per remark 6 — see id 8 above.
+  // NOTE: id 11 ("Nouakchott Independent Port") was the duplicated PANPA
+  // description. Removed per remark 6 — see id 8 above. Its logo file turned out
+  // to be Port de Tanit's, which is why id 24 exists.
 
   {
     id: 12,
@@ -477,6 +483,42 @@ export const PARTNERS: readonly Partner[] = [
       { ar: 'ميناء', en: 'Port', fr: 'Port' },
       { ar: 'لوجستيات', en: 'Logistics', fr: 'Logistique' },
       { ar: 'حاويات', en: 'Containers', fr: 'Conteneurs' },
+    ],
+  },
+  {
+    // ⚠ TODO: CLIENT TO CONFIRM.
+    //
+    // This entry is not from remark 7 — it exists because of what removing the
+    // "duplicate" in remark 6 uncovered. The logo file previously attached to the
+    // duplicate entry ("Nouakchott Independent Port") is in fact the mark of PORT
+    // DE TANIT: an anchor and ship's wheel over a fish, captioned "PORT DE TANIT"
+    // and "ميناء تانيت". Tanit is a separate port complex about 60km north of
+    // Nouakchott, inaugurated in December 2018, primarily a fishing port.
+    //
+    // That logo is ALREADY displayed on the live site (under the wrong name), so
+    // deleting it outright would have quietly dropped a partner. It is kept here
+    // under its correct name instead. The file was renamed
+    // nouakchott-independent-port.PNG -> port-de-tanit.PNG to match.
+    //
+    // If Tanit is not in fact a partner, delete this whole entry — one block, no
+    // other code depends on it.
+    id: 24,
+    slug: 'port-de-tanit',
+    shortName: 'Port de Tanit',
+    name: {
+      ar: 'ميناء تانيت',
+      en: 'Port de Tanit',
+      fr: 'Port de Tanit',
+    },
+    description: {
+      ar: 'مجمع ميناء تانيت لصيد الأسماك شمال نواكشوط؛ شريك في تغطية العمليات الميناوية',
+      en: 'The Tanit fishing port complex north of Nouakchott; partner in port operations coverage',
+      fr: 'Complexe portuaire de pêche de Tanit, au nord de Nouakchott ; partenaire pour la couverture des opérations portuaires',
+    },
+    tags: [
+      { ar: 'ميناء', en: 'Port', fr: 'Port' },
+      { ar: 'صيد', en: 'Fishing', fr: 'Pêche' },
+      { ar: 'لوجستيات', en: 'Logistics', fr: 'Logistique' },
     ],
   },
 ];

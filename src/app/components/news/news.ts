@@ -227,8 +227,12 @@ export class NewsComponent implements OnInit, OnDestroy {
           category: 'مسؤولية اجتماعية',
           date: '18 أكتوبر 2025',
           author: 'عزيزة حسنه',
-          image:
-            'https://images.unsplash.com/photo-1529390079861-591de354faf5?w=800&h=400&fit=crop',
+          // Our own photograph of this event, not stock. This was an Unsplash
+          // hotlink — a generic stock image standing in for a Mauritanian event
+          // that AVAGH MEDIA itself covered and photographed, which is exactly
+          // the impression remark 3 is trying to correct. It also meant the
+          // article broke if Unsplash was blocked or unreachable.
+          image: '/assets/images/school_charity/school-charity-1.jpeg',
           isFeatured: true,
         },
       ],
@@ -251,8 +255,12 @@ export class NewsComponent implements OnInit, OnDestroy {
           category: 'Social Responsibility',
           date: 'October 18, 2025',
           author: 'Aziza Hassana',
-          image:
-            'https://images.unsplash.com/photo-1529390079861-591de354faf5?w=800&h=400&fit=crop',
+          // Our own photograph of this event, not stock. This was an Unsplash
+          // hotlink — a generic stock image standing in for a Mauritanian event
+          // that AVAGH MEDIA itself covered and photographed, which is exactly
+          // the impression remark 3 is trying to correct. It also meant the
+          // article broke if Unsplash was blocked or unreachable.
+          image: '/assets/images/school_charity/school-charity-1.jpeg',
           isFeatured: true,
         },
       ],
@@ -275,8 +283,12 @@ export class NewsComponent implements OnInit, OnDestroy {
           category: 'Responsabilité Sociale',
           date: '18 octobre 2025',
           author: 'Aziza Hassana',
-          image:
-            'https://images.unsplash.com/photo-1529390079861-591de354faf5?w=800&h=400&fit=crop',
+          // Our own photograph of this event, not stock. This was an Unsplash
+          // hotlink — a generic stock image standing in for a Mauritanian event
+          // that AVAGH MEDIA itself covered and photographed, which is exactly
+          // the impression remark 3 is trying to correct. It also meant the
+          // article broke if Unsplash was blocked or unreachable.
+          image: '/assets/images/school_charity/school-charity-1.jpeg',
           isFeatured: true,
         },
       ],
