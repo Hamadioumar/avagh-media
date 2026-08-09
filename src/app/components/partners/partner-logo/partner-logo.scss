@@ -39,6 +39,16 @@
     cursor: default;
     pointer-events: none;
   }
+
+  // Partner logos are drawn for light backgrounds — several are black or dark
+  // ink on transparency (the CSA wreath, the SNIM mark), which disappears on a
+  // dark tile. Keep the tile light in dark mode so every mark stays legible and
+  // its colours stay exactly as its owner intends. Same reasoning as the header
+  // logo plate.
+  :host-context(.theme-dark) &.has-logo {
+    background: #ffffff;
+    border-color: rgba(255, 255, 255, 0.16);
+  }
 }
 
 // Base layer. Styled as an intentional brand tile — uppercase, tightly tracked,

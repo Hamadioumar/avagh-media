@@ -215,13 +215,13 @@
   display: contents;
 }
 
-[dir='rtl'] .logos-scroll {
+:host-context([dir='rtl']) .logos-scroll {
   animation-name: scrollRtl;
 }
 
 // NOTE: these two MUST stay at the root and MUST have distinct names.
 // Previously there was one `@keyframes scroll` here and another nested inside
-// `[dir="rtl"] { ... }`. Sass cannot nest @keyframes in a style rule, so it hoists
+// `:host-context([dir='rtl']) { ... }`. Sass cannot nest @keyframes in a style rule, so it hoists
 // it to the root — and animation names are global, unscoped by Angular's view
 // encapsulation. The later definition therefore won for BOTH directions, so LTR
 // animated 0 -> +50% and slid the logos rightwards out of the container, exposing
@@ -332,7 +332,7 @@
 }
 
 // RTL Support
-[dir="rtl"] {
+:host-context([dir='rtl']) {
   .cta-button:hover svg {
     transform: translateX(-4px);
   }

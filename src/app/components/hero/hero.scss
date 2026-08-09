@@ -806,7 +806,7 @@
 }
 
 // RTL Support enhancements
-[dir="rtl"] {
+:host-context([dir='rtl']) {
   
   
   .btn-primary:hover .btn-icon {

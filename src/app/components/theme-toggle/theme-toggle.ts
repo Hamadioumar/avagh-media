@@ -369,12 +369,12 @@ import { Subscription } from 'rxjs';
     }
 
     /* RTL support */
-    [dir="rtl"] .theme-menu {
+    :host-context([dir='rtl']) .theme-menu {
       right: auto;
       left: 0;
     }
 
-    [dir="rtl"] .theme-option {
+    :host-context([dir='rtl']) .theme-option {
       text-align: right;
     }
   `]

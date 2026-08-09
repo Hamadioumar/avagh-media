@@ -191,7 +191,7 @@
     border-color: var(--color-primary);
     box-shadow: var(--shadow-lg);
     
-    [dir="rtl"] & {
+    :host-context([dir='rtl']) & {
       transform: translateX(-8px);
     }
     
@@ -609,7 +609,7 @@
 }
 
 // RTL Support
-[dir="rtl"] {
+:host-context([dir='rtl']) {
   .contact-item:hover {
     transform: translateX(-8px);
   }

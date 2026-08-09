@@ -169,7 +169,7 @@
 
 
 // RTL Support
-[dir="rtl"] {
+:host-context([dir='rtl']) {
   .link-list li:hover {
     transform: translateX(-4px);
   }

@@ -369,7 +369,7 @@
   }
 
   // RTL Support
-  [dir='rtl'] & {
+  :host-context([dir='rtl']) & {
     right: auto;
     left: -100%;
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
@@ -521,7 +521,7 @@
     color: var(--color-text-primary);
     transform: translateX(8px);
 
-    [dir='rtl'] & {
+    :host-context([dir='rtl']) & {
       transform: translateX(-8px);
     }
 
@@ -634,7 +634,7 @@
 }
 
 // RTL animation
-[dir='rtl'] .mobile-drawer.open {
+:host-context([dir='rtl']) .mobile-drawer.open {
   .drawer-link {
     animation-name: slideInFromLeft;
   }
@@ -694,7 +694,7 @@
   box-shadow: -4px 0 24px rgba(0, 0, 0, 0.4);
   border-left-color: rgba(255, 255, 255, 0.1);
 
-  [dir='rtl'] & {
+  :host-context([dir='rtl']) & {
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.4);
     border-right-color: rgba(255, 255, 255, 0.1);
   }
@@ -1223,7 +1223,7 @@
 // RTL (Right-to-Left) SUPPORT
 // ===============================
 
-[dir='rtl'] {
+:host-context([dir='rtl']) {
   .brand-logo {
     // Mirror any asymmetric effects if needed
   }

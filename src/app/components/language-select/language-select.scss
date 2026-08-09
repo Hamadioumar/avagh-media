@@ -1,6 +1,6 @@
 // Language selector (remark 1).
 // All positioning uses logical properties (inset-inline-*, margin-inline-*) so
-// the panel flips correctly for Arabic with no [dir='rtl'] overrides.
+// the panel flips correctly for Arabic with no :host-context([dir='rtl']) overrides.
 
 .lang-select {
   position: relative;

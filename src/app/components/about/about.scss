@@ -730,7 +730,7 @@
 }
 
 // RTL Support
-[dir="rtl"] {
+:host-context([dir='rtl']) {
   .value-item:hover {
     transform: translateX(-8px);
   }

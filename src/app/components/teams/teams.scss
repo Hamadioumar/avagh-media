@@ -725,7 +725,7 @@
 }
 
 // RTL Support
-[dir='rtl'] {
+:host-context([dir='rtl']) {
   .join-btn:hover svg {
     transform: translateX(-4px);
   }

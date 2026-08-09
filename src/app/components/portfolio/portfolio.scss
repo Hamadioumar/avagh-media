@@ -360,7 +360,7 @@
     height: 16px;
     transition: transform var(--timing-fast);
     // The chevron points the way the card takes you, in both directions.
-    [dir='rtl'] & {
+    :host-context([dir='rtl']) & {
       transform: scaleX(-1);
     }
   }
@@ -542,7 +542,7 @@
 }
 
 // RTL Support
-[dir="rtl"] {
+:host-context([dir='rtl']) {
   .view-btn svg {
     transform: scaleX(-1);
   }
