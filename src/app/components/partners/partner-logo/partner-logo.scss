@@ -1,0 +1,111 @@
+// One partner tile. The wordmark sits underneath and the logo image fades in over
+// it, so a missing file degrades to a deliberate brand tile rather than a gap.
+
+.logo-item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 160px;
+  height: 90px;
+  padding: var(--space-sm);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--radius-xl); // radius policy: cards/frames are xl
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--timing-fast) var(--easing-smooth),
+    box-shadow var(--timing-fast) var(--easing-smooth),
+    transform var(--timing-fast) var(--easing-smooth);
+
+  @media (max-width: 640px) {
+    width: 132px;
+    height: 76px;
+  }
+
+  &:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-border-focus);
+  }
+
+  // The duplicated marquee set is decorative only.
+  &.is-clone {
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+// Base layer. Styled as an intentional brand tile — uppercase, tightly tracked,
+// with a copper rule beneath — so a partner without a logo file does not read as
+// a missing image.
+.logo-wordmark {
+  max-width: 100%;
+  padding: var(--space-xs) 0;
+  border-bottom: 2px solid var(--color-accent);
+  color: var(--color-text-primary);
+  font-size: clamp(0.7rem, 1.4vw, 0.95rem);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+// Sits over the wordmark once the file decodes. Starts transparent so a 404 shows
+// nothing at all rather than a broken-image glyph.
+//
+// Logos are shown in FULL COLOUR, deliberately. A greyscale-until-hover treatment
+// looks tidy but alters the partner's mark, which many brand guidelines forbid
+// outright — and remark 6 asks for official logos, so they should appear as their
+// owners intend. Hover lifts the tile instead.
+.logo-item img {
+  position: absolute;
+  inset: var(--space-sm);
+  width: calc(100% - var(--space-md));
+  height: calc(100% - var(--space-md));
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity var(--timing-normal) var(--easing-smooth);
+
+  &.is-loaded {
+    opacity: 1;
+  }
+}
+
+// Hide the wordmark once a real logo is showing. Without this the two layers
+// overlap: logo PNGs are transparent and object-fit: contain leaves margins, so
+// the wordmark text reads straight through the middle of the mark.
+.logo-item.has-logo .logo-wordmark {
+  opacity: 0;
+}
+
+.logo-item .logo-wordmark {
+  color: var(--color-text-secondary);
+  transition: opacity var(--timing-normal) var(--easing-smooth),
+    color var(--timing-fast) var(--easing-smooth),
+    border-bottom-color var(--timing-fast) var(--easing-smooth);
+}
+
+.logo-item:hover .logo-wordmark {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-accent-hover);
+}
+
+// Forced-colours / high-contrast: greyscale filters and subtle borders disappear,
+// so state has to be carried by something that survives.
+@media (prefers-contrast: high) {
+  .logo-item {
+    border-color: var(--color-text-primary);
+  }
+
+  .logo-item .logo-wordmark {
+    color: var(--color-text-primary);
+  }
+}

@@ -144,184 +144,14 @@
 }
 
 // Partners Grid with theme integration
-.partners-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--space-xl);
-  max-width: 1200px;
-  margin: 0 auto var(--space-3xl);
-  padding: 0 var(--space-xl);
-  position: relative;
-  z-index: 2;
-  
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
-    padding: 0 var(--space-md);
-  }
-}
 
 // Enhanced Partner Card with glass morphism
-.partner-card {
-  background: var(--glass-background);
-  backdrop-filter: var(--glass-backdrop);
-  -webkit-backdrop-filter: var(--glass-backdrop);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-2xl);
-  padding: var(--space-2xl);
-  box-shadow: var(--glass-shadow);
-  transition: all var(--timing-normal) var(--easing-smooth);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, 
-      rgba(211, 91, 92, 0.013), 
-      rgba(212, 167, 106, 0.009));
-    opacity: 0;
-    transition: opacity var(--timing-normal);
-    border-radius: var(--radius-2xl);
-  }
-  
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-xl);
-    border-color: var(--color-primary);
-    
-    &::before {
-      opacity: 1;
-    }
-    
-    .partner-logo {
-      transform: scale(1.1);
-      box-shadow: var(--shadow-lg);
-    }
-    
-    .partner-btn {
-      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-      color: var(--color-text-inverse);
-      transform: translateY(-2px);
-      
-      svg {
-        transform: translateX(4px);
-      }
-    }
-  }
-}
 
-.partner-logo {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto var(--space-lg);
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-secondary);
-  transition: all var(--timing-normal) var(--easing-smooth);
-  position: relative;
-  z-index: 2;
-  
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: var(--space-sm);
-  }
-}
 
-.partner-name {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
-  margin-bottom: var(--space-md);
-  position: relative;
-  z-index: 2;
-}
 
-.partner-description {
-  color: var(--color-text-secondary);
-  line-height: var(--line-height-relaxed);
-  margin-bottom: var(--space-lg);
-  position: relative;
-  z-index: 2;
-}
 
-.partner-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  justify-content: center;
-  margin-bottom: var(--space-lg);
-  position: relative;
-  z-index: 2;
-}
 
-.tag {
-  background: linear-gradient(135deg, 
-    rgba(211, 91, 92, 0.045), 
-    rgba(212, 167, 106, 0.023));
-  color: var(--color-primary);
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-full);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  border: 1px solid rgba(211, 91, 92, 0.2);
-  transition: all var(--timing-fast) var(--easing-smooth);
-  
-  &:hover {
-    background: linear-gradient(135deg, 
-      rgba(211, 91, 92, 0.2), 
-      rgba(212, 167, 106, 0.045));
-    transform: translateY(-1px);
-  }
-}
 
-.partner-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-sm) var(--space-md);
-  background: var(--glass-background);
-  color: var(--color-text-primary);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-  transition: all var(--timing-normal) var(--easing-smooth);
-  outline: none;
-  backdrop-filter: var(--glass-backdrop);
-  -webkit-backdrop-filter: var(--glass-backdrop);
-  position: relative;
-  z-index: 2;
-  
-  svg {
-    width: 16px;
-    height: 16px;
-    transition: transform var(--timing-normal) var(--easing-smooth);
-  }
-  
-  &:focus-visible {
-    box-shadow: 0 0 0 3px var(--color-primary-light);
-  }
-  
-  &:hover {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    color: var(--color-text-inverse);
-    border-color: transparent;
-    box-shadow: var(--shadow-md);
-  }
-}
 
 // Enhanced Partners Marquee
 .partners-marquee {
@@ -363,53 +193,49 @@
 
 .logos-scroll {
   display: flex;
-  animation: scroll 40s linear infinite;
+  align-items: center;
+  // 80s, not 40s. The animation translates a fixed -50% regardless of how many
+  // logos there are, so going from 11 partners to 21 doubled the pixel speed
+  // (~46px/s to ~88px/s) and made a moving logo genuinely hard to click.
+  animation: scrollLtr 80s linear infinite;
   gap: var(--space-2xl);
   padding: 0 var(--space-xl);
-  
-  &:hover {
+
+  // :focus-within is not optional. Without it a keyboard user tabs into a logo
+  // that immediately slides away from under the focus ring.
+  &:hover,
+  &:focus-within {
     animation-play-state: paused;
   }
 }
 
-@keyframes scroll {
+// display: contents keeps the cloned tiles on the same flex line as the originals,
+// which the -50% translate depends on, while letting the wrapper carry aria-hidden.
+.logos-clone-group {
+  display: contents;
+}
+
+[dir='rtl'] .logos-scroll {
+  animation-name: scrollRtl;
+}
+
+// NOTE: these two MUST stay at the root and MUST have distinct names.
+// Previously there was one `@keyframes scroll` here and another nested inside
+// `[dir="rtl"] { ... }`. Sass cannot nest @keyframes in a style rule, so it hoists
+// it to the root — and animation names are global, unscoped by Angular's view
+// encapsulation. The later definition therefore won for BOTH directions, so LTR
+// animated 0 -> +50% and slid the logos rightwards out of the container, exposing
+// a blank half. Never nest @keyframes inside a selector.
+@keyframes scrollLtr {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
-.logo-item {
-  flex-shrink: 0;
-  width: 120px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.7;
-  transition: all var(--timing-normal) var(--easing-smooth);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-secondary);
-  border-radius: var(--radius-lg);
-  padding: var(--space-sm);
-  
-  &:hover {
-    opacity: 1;
-    transform: scale(1.05);
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-sm);
-  }
-  
-  img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    filter: grayscale(1);
-    transition: filter var(--timing-normal) var(--easing-smooth);
-  }
-  
-  &:hover img {
-    filter: grayscale(0);
-  }
+@keyframes scrollRtl {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
 }
+
 
 // Enhanced Partners CTA Section
 .partners-cta {
@@ -507,15 +333,11 @@
 
 // RTL Support
 [dir="rtl"] {
-  .partner-btn:hover svg,
   .cta-button:hover svg {
     transform: translateX(-4px);
   }
   
-  @keyframes scroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(50%); }
-  }
+  // (the RTL marquee keyframes moved to the root as `scrollRtl` — see above)
 }
 
 // Responsive Design
@@ -528,23 +350,13 @@
     margin-bottom: var(--space-2xl);
   }
   
-  .partners-grid {
-    margin-bottom: var(--space-2xl);
-  }
   
-  .partner-card:hover {
-    transform: translateY(-4px);
-  }
   
   .logos-scroll {
     gap: var(--space-xl);
     padding: 0 var(--space-md);
   }
   
-  .logo-item {
-    width: 100px;
-    height: 50px;
-  }
 }
 
 // Accessibility and motion preferences
@@ -556,16 +368,26 @@
   .logos-scroll {
     animation: none;
   }
-  
-  .partner-card,
-  .partner-btn,
-  .cta-button,
-  .logo-item {
-    transition-duration: var(--timing-fast);
+
+  // Stopping the animation is not enough on its own. With 21 partners the track
+  // is far wider than the viewport, so a frozen single-line marquee would leave
+  // most logos permanently off-screen and unreachable. Wrap them instead, and drop
+  // the duplicate set — it exists only to make the scroll seamless.
+  .logos-scroll {
+    flex-wrap: wrap;
+    justify-content: center;
   }
-  
-  .partner-card:hover {
-    transform: none;
+
+  .logos-clone-group {
+    display: none;
+  }
+
+  .marquee-container {
+    overflow: visible;
+  }
+
+  .cta-button {
+    transition-duration: var(--timing-fast);
   }
 }
 
@@ -579,7 +401,6 @@
     }
   }
   
-  .partner-card,
   .marquee-container,
   .partners-cta {
     border: 2px solid var(--color-border-primary);
@@ -593,7 +414,6 @@
     animation: none;
   }
   
-  .partner-btn,
   .cta-button {
     background: var(--color-primary);
     color: var(--color-text-inverse);
@@ -612,14 +432,8 @@
     }
   }
   
-  .partner-card {
-    break-inside: avoid;
-    box-shadow: none;
-    border: 1px solid var(--color-border-secondary);
-  }
   
   .partners-cta,
-  .partner-btn,
   .cta-button {
     display: none;
   }
@@ -628,3 +442,10 @@
     display: none;
   }
 }
+
+// NOTE: ~221 lines removed here. .partners-grid / .partner-card /
+// .partner-name / .partner-description / .partner-tags / .tag /
+// .partner-btn belonged to a static grid that only ever existed in the
+// stale partners.html, never in the compiled template (remark 6 asks for
+// that grid to go). .logo-item moved to partner-logo.scss, and .tag moved
+// to partner-case-study.scss, where it is genuinely reused.

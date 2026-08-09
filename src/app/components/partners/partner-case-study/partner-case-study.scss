@@ -1,0 +1,241 @@
+// Partner case study. Note the .tag styles here were moved out of partners.scss,
+// where they belonged to a static grid that no longer exists.
+
+.pcs-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  // Clear the shell's absolutely-positioned close button.
+  padding-inline-end: 56px;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+}
+
+.pcs-logo {
+  flex: none;
+}
+
+.pcs-heading {
+  min-width: 0;
+}
+
+.pcs-name {
+  font-size: var(--font-h3);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-xs);
+}
+
+.pcs-date {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.pcs-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.pcs-website {
+  display: inline-block;
+  color: var(--color-primary-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pcs-description {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-xl);
+}
+
+.pcs-block {
+  margin-bottom: var(--space-xl);
+
+  p {
+    margin: 0;
+  }
+}
+
+.pcs-subhead {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-md);
+}
+
+// ── Services / deliverables ──────────────────────────────────────────────────
+.pcs-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+  }
+
+  svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: var(--color-primary);
+  }
+}
+
+// ── Testimonial ──────────────────────────────────────────────────────────────
+.pcs-testimonial {
+  margin: 0 0 var(--space-xl);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  // Accent rule on the reading edge, so it flips for Arabic.
+  border-inline-start: 4px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+
+  blockquote {
+    margin: 0 0 var(--space-sm);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-lg);
+    font-style: italic;
+    line-height: var(--line-height-relaxed);
+  }
+
+  figcaption {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+}
+
+.pcs-author {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+// ── Related campaigns ────────────────────────────────────────────────────────
+.pcs-related {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+  }
+}
+
+.pcs-related-title {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.pcs-related-category {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+// ── Tags ─────────────────────────────────────────────────────────────────────
+.pcs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.pcs-tag {
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-full); // radius policy: pills are full
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+// ── Stats row ────────────────────────────────────────────────────────────────
+.pcs-stats-block {
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border-secondary);
+}
+
+.pcs-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pcs-stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'check value'
+    'check label';
+  align-items: center;
+  gap: 0 var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.pcs-stat-check {
+  grid-area: check;
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent);
+}
+
+.pcs-stat-value {
+  grid-area: value;
+  // Force LTR: figures like "180+" get bidi-reordered to "+180" beside Arabic.
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: var(--font-stat);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.pcs-stat-label {
+  grid-area: label;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+@media (prefers-contrast: high) {
+  .pcs-stat-value {
+    background: none;
+    color: var(--color-text-primary);
+  }
+}
