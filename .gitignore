@@ -40,3 +40,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Full-resolution camera originals of the team photos (6000x4000, ~5MB each).
+# The deployed copies in public/assets/images/team/ are resized to 600x400 because
+# they render as 96-120px circles. Keep a copy of this folder somewhere off this
+# machine - it is intentionally NOT committed (it would add ~68MB to the repo).
+/original-assets/

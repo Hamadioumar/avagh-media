@@ -1,0 +1,128 @@
+# ============================================================================
+# Apache configuration for Namecheap cPanel shared hosting.
+#
+# This file lives in public/ so the Angular build copies it into the output
+# automatically — you never have to remember to upload it separately.
+#
+# Everything here is optional in the sense that the site loads without it, but
+# without it you get: no HTTPS redirect, no compression, and browsers caching
+# index.html so visitors keep seeing the old site after you deploy.
+# ============================================================================
+
+
+# ----------------------------------------------------------------------------
+# 1. HTTPS + canonical hostname
+# ----------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS. Namecheap terminates SSL upstream, so checking HTTPS alone is
+  # unreliable on shared hosting — X-Forwarded-Proto is the dependable signal.
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Send www to the bare domain so there is one canonical address.
+  # To prefer www instead, comment these two lines and uncomment the pair below.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # RewriteCond %{HTTP_HOST} !^www\. [NC]
+  # RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+
+  # --------------------------------------------------------------------------
+  # 2. Single-page-app fallback
+  #
+  # Serve index.html for any path that is not a real file, so the Angular app
+  # boots instead of Apache returning its own 404 page.
+  #
+  # Today the app has no router (navigation is same-page anchors), so this only
+  # affects mistyped URLs — they land on the homepage. The moment routing is
+  # added (for example a dedicated partner case-study URL), this rule is what
+  # makes those links work when opened directly or refreshed.
+  # --------------------------------------------------------------------------
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+
+# ----------------------------------------------------------------------------
+# 3. Compression — roughly a 4x reduction on the JS bundle and CSS
+# ----------------------------------------------------------------------------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
+  AddOutputFilterByType BROTLI_COMPRESS image/svg+xml
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+  # Images, video and fonts are already compressed — recompressing wastes CPU.
+</IfModule>
+
+
+# ----------------------------------------------------------------------------
+# 4. Caching
+#
+# The critical rule is the LAST one. Angular fingerprints its filenames
+# (main-EDCX46GI.js), so those are safe to cache forever — but index.html is the
+# file that points at them. If index.html is cached, visitors keep loading the
+# old bundle after you deploy and wonder why nothing changed.
+# ----------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Fingerprinted build output: safe to cache indefinitely.
+  <FilesMatch "-[A-Z0-9]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Never cache the entry point.
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # Modest security headers. No CSP here: the app loads Google Fonts, and a
+  # wrong CSP silently breaks the site — add one deliberately, not by default.
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+
+# ----------------------------------------------------------------------------
+# 5. Character set and MIME types
+# ----------------------------------------------------------------------------
+AddDefaultCharset UTF-8
+
+<IfModule mod_mime.c>
+  AddType application/javascript .js
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+  AddType video/mp4 .mp4
+  AddType video/webm .webm
+</IfModule>
+
+# Don't advertise the directory listing of a folder with no index file.
+Options -Indexes
