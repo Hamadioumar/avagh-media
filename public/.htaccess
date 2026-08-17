@@ -16,8 +16,13 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Force HTTPS. Namecheap terminates SSL upstream, so checking HTTPS alone is
-  # unreliable on shared hosting — X-Forwarded-Proto is the dependable signal.
+  # Force HTTPS. Both conditions must hold (RewriteCond is ANDed), so the redirect
+  # only fires when NEITHER signal says the request is already secure — direct TLS
+  # sets HTTPS=on, while a proxy in front sets X-Forwarded-Proto instead.
+  #
+  # NOTE: Namecheap's own SSL plugin may already force an HTTPS redirect. If the
+  # site ever returns "too many redirects", comment these three lines out — see
+  # the troubleshooting section of DEPLOYMENT.md.
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
@@ -42,16 +47,19 @@
   # added (for example a dedicated partner case-study URL), this rule is what
   # makes those links work when opened directly or refreshed.
   # --------------------------------------------------------------------------
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
-
-  RewriteRule ^ /index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
 </IfModule>
 
 
 # ----------------------------------------------------------------------------
 # 3. Compression — roughly a 4x reduction on the JS bundle and CSS
+#
+# mod_deflate is confirmed installed on Namecheap shared hosting. mod_brotli is
+# NOT in their module list, so the block below is a deliberate no-op there —
+# it is kept, guarded by <IfModule>, so it starts working if the site ever moves
+# to a host that has Brotli (and LiteSpeed-based hosts apply Brotli themselves).
 # ----------------------------------------------------------------------------
 <IfModule mod_brotli.c>
   AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml

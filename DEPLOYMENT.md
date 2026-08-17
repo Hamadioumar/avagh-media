@@ -28,25 +28,40 @@ cannot serve a website by itself. Step 1 checks it is pointed correctly; Steps
 
 ## Step 1 — Check the domain points at your hosting
 
+**You may already be done.** Namecheap sets this automatically when the domain and
+the hosting are bought in the same order. It is only when hosting is added to a
+domain you already owned that you have to change it by hand.
+
 1. Go to **Namecheap → Domain List → Manage** next to `avaghmedia.com`.
 2. Find the **NAMESERVERS** box on that page.
 
-**If it says "Namecheap Web Hosting DNS"** — you are done, skip to Step 2.
+| What it says | What to do |
+|---|---|
+| **Namecheap Web Hosting DNS** | Nothing. Skip to Step 2. |
+| `dns1.namecheaphosting.com` + `dns2.namecheaphosting.com` | Nothing. Skip to Step 2. |
+| **Namecheap BasicDNS**, or anything else | Change it — see below. |
 
-**If it lists custom nameservers** that look like `dns1.namecheaphosting.com`
-and `dns2.namecheaphosting.com` — also fine, skip to Step 2.
+To change it: open the dropdown, choose **Namecheap Web Hosting DNS**, then click
+the small green tick to save.
 
-**If it says "Namecheap BasicDNS" or anything else**, change it:
+> ### ⚠ Read this before changing nameservers
+>
+> Namecheap's own documentation warns: *"Once the nameservers are changed, all the
+> custom DNS records for your domain will be overwritten to our hosting ones."*
+>
+> **If `avaghmedia.com` currently receives email**, its MX records live in the
+> current DNS and switching will break mail delivery until you recreate them in
+> cPanel under **Zone Editor** and **Email Routing**. Screenshot your existing DNS
+> records first (Namecheap → Manage → **Advanced DNS**) so you can put them back.
+>
+> If the domain is not yet used for anything, there is nothing to lose — go ahead.
 
-- Open the dropdown and choose **Namecheap Web Hosting DNS**.
-- Click the small green tick / **Save**.
+Nameserver changes are not instant. Namecheap allows **up to 24 hours**, though in
+practice it is usually much quicker. You can do Steps 2 and 3 while you wait.
 
-DNS changes are not instant. Usually 15–30 minutes; occasionally longer. You can
-continue with the next steps while it propagates.
-
-> To check later whether it has taken effect, open a terminal and run
-> `nslookup avaghmedia.com`. The IP it returns should match the "Shared IP
-> Address" shown in your cPanel sidebar.
+> To check whether it has taken effect, run `nslookup avaghmedia.com` in a
+> terminal. The IP returned should match the **Shared IP Address** shown in your
+> cPanel sidebar.
 
 ---
 
@@ -84,9 +99,10 @@ Ready to upload to public_html.
 
 ## Step 3 — Upload to cPanel
 
-1. In Namecheap, go to your account → **Hosting List** → **Manage** →
-   **Go to cPanel**. (Or `https://avaghmedia.com:2083` once DNS has propagated.)
-2. In cPanel, open **File Manager**.
+1. In Namecheap, go to your account → **Hosting List** → **Go to cPanel**.
+   (Your welcome email, subject "Your Hosting Account Details for
+   avaghmedia.com", also contains direct cPanel login details.)
+2. In cPanel, under **Files**, open **File Manager**.
 3. In the left sidebar, click the **`public_html`** folder. This is your website
    root — whatever is in here is what the world sees.
 4. **Turn on hidden files** (do this now, you will need it):
@@ -119,18 +135,35 @@ level, or delete everything and redo step 7 more carefully.
 
 ---
 
-## Step 4 — Turn on HTTPS
+## Step 4 — HTTPS (you probably do not have to do anything)
 
-1. In cPanel, open **SSL/TLS Status** (under Security).
-2. Tick `avaghmedia.com` and `www.avaghmedia.com`.
-3. Click **Run AutoSSL**.
+**On Namecheap Shared Hosting this is automatic.** Namecheap issues and installs a
+free cPanel Standard SSL certificate through their own plugin as soon as a domain
+is added to the cPanel account: *"The SSL certificates will be automatically
+issued and installed whenever a domain or subdomain is added."*
 
-It takes a few minutes and is free. Once it finishes, the padlock appears in the
-browser and the redirect rules in `.htaccess` take over — anyone typing
-`http://` or `www.` is sent to `https://avaghmedia.com`.
+So there is normally no button to press. Just check for the padlock at
+`https://avaghmedia.com`.
 
-> AutoSSL fails if DNS is not pointing at the hosting yet. If it errors, wait for
-> Step 1 to propagate and run it again.
+> **Do not go looking for "Run AutoSSL".** cPanel's AutoSSL feature is *not*
+> available on Namecheap Shared or Reseller plans — it is a VPS/dedicated feature.
+> An older version of this guide told you to use it; that was wrong.
+
+**To confirm the certificate is installed:** cPanel → **SSL/TLS** →
+**Manage SSL sites**. You should see `avaghmedia.com` listed with a certificate
+and an expiry date.
+
+**If there is no certificate after DNS has propagated**, open a Namecheap support
+ticket — issuing it is on their side, not something you can force from cPanel.
+
+> ### ⚠ Diary note: the free certificate lasts 12 months
+>
+> The complimentary certificate covers **one year**, once per domain. After that
+> you must buy a renewal or the site starts showing security warnings. Put a
+> reminder in your calendar for ~11 months from launch.
+
+Once the certificate exists, the rules in `.htaccess` send anyone typing `http://`
+or `www.` to `https://avaghmedia.com`.
 
 ---
 
@@ -204,13 +237,28 @@ Step 3.
 old `index.html`. Upload it, then hard-refresh with `Ctrl+Shift+R`.
 
 **HTTPS shows "not secure"**
-AutoSSL has not completed, or DNS is not pointing at the hosting yet. Re-run
-Step 1 then Step 4.
+The certificate has not been issued yet, usually because DNS is not pointing at
+the hosting. Confirm Step 1, then check cPanel → **SSL/TLS** → **Manage SSL
+sites**. If DNS is correct and there is still no certificate, raise a Namecheap
+support ticket — issuance is on their side. Do not look for "Run AutoSSL"; it is
+not available on shared plans.
 
 **Redirect loop / "too many redirects"**
-Some hosts already force HTTPS at their proxy, which can fight the rule in
-`.htaccess`. Open `.htaccess` in File Manager's editor and comment out the three
-lines under `# Force HTTPS` by putting `#` at the start of each.
+This is the most likely single problem you will hit, and it has a known cause:
+Namecheap's SSL plugin can force its own HTTPS redirect, which then fights the one
+in `.htaccess` and the two bounce the browser back and forth.
+
+Fix: open `.htaccess` in File Manager (right-click → **Edit**) and comment out the
+three lines under `# Force HTTPS` by putting `#` at the start of each:
+
+```apache
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+```
+
+Save, then hard-refresh with `Ctrl+Shift+R`. HTTPS still works — Namecheap is
+simply handling the redirect instead of us.
 
 **Arabic text shows as boxes or the wrong font**
 The Cairo font is loaded from Google Fonts, so the visitor needs internet access
