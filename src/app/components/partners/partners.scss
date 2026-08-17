@@ -194,13 +194,20 @@
 .logos-scroll {
   display: flex;
   align-items: center;
-  // 40s, back to the original speed at the client's request. Worth knowing why it
-  // had been 80s: the animation translates a fixed -50% however many logos there
-  // are, so growing from 11 partners to 21 already doubled the pixel speed to
-  // ~88px/s, and 40s doubles it again. The two mitigations below carry more weight
-  // at this speed — the track pauses on hover AND on keyboard focus, without which
-  // a focused logo slides out from under the focus ring.
-  animation: scrollLtr 40s linear infinite;
+  // 25s. Asked to be faster twice, so this is a deliberate step past the original
+  // 40s rather than a return to it.
+  //
+  // The duration is for one full pass of the logo set however many logos there are,
+  // because the animation translates a fixed -50%. With 21 partners the track is
+  // roughly 4370px, so: 80s was ~55px/s, 40s ~109px/s, and 25s is ~175px/s — a
+  // given logo crosses its own width in about a second.
+  //
+  // That makes the pause behaviour below load-bearing rather than a nicety: every
+  // logo is a button that opens a case study, and at this speed the way you click
+  // one is to hover (which pauses the track) and then click. Keyboard focus pauses
+  // it too, without which a focused logo would slide out from under the focus ring.
+  // To go faster still, lower this number and nothing else.
+  animation: scrollLtr 25s linear infinite;
   gap: var(--space-2xl);
   padding: 0 var(--space-xl);
 
