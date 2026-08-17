@@ -135,18 +135,31 @@ just as quick and completely reversible:
    > It must be **outside** `public_html`. A folder inside `public_html` would be
    > publicly reachable at `avaghmedia.com/old-site-2026-08-09/`, which you do not
    > want; outside, it is invisible to the web but still one click from restoring.
-3. Go back into `public_html`, **Select All**, then **Move** (toolbar) and enter
-   the path `/home/yourusername/old-site-2026-08-09`.
-4. **Un-move the things that must stay.** Go into that folder and move these back
-   into `public_html` if they were there:
+3. Go back into `public_html` and tick everything **except** the items in the table
+   below — leave those exactly where they are, do not move them.
 
-| Item | Why it must stay |
+| Leave in place | What it is |
 |---|---|
-| `.well-known/` | Used for SSL certificate validation — moving it can break HTTPS renewal |
-| `cgi-bin/` | cPanel default folder; harmless, expected to be there |
-| Any addon-domain folder from step (a) | It is another live website |
+| `.well-known` | Hidden folder used to prove you own the domain when the SSL certificate is issued or renewed. Remove it and HTTPS can fail. |
+| `cgi-bin` | An empty folder cPanel creates on every account. Harmless. |
+| Any addon-domain folder from step (a) | Another live website's files. |
 
-`public_html` should now be empty apart from those. Continue to Step 3.
+4. With everything else ticked, click **Move** in the toolbar and enter
+   `/home/yourusername/old-site-2026-08-09`.
+
+If none of the three items above exist in your `public_html`, then **Select All →
+Move** is fine.
+
+Worked example — if `public_html` contains:
+
+```
+.htaccess   .well-known   assets   cgi-bin   index.html   main-OLD123.js   styles-OLD.css
+```
+
+tick `.htaccess`, `assets`, `index.html`, `main-OLD123.js`, `styles-OLD.css` and
+move those. `public_html` is then left holding only `.well-known` and `cgi-bin`.
+
+Continue to Step 3.
 
 ### d) If the old deployment was an earlier build of this same site
 
