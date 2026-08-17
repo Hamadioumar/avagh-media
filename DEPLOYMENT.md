@@ -97,6 +97,73 @@ Ready to upload to public_html.
 
 ---
 
+## Step 2.5 — Replacing a site that is already deployed
+
+If `public_html` already contains a live site, do **not** just select everything
+and delete. Work through this first — it takes five minutes and gives you a
+rollback.
+
+### a) Check whether anything else lives in public_html
+
+This is the one step that can cause real damage. **Addon domains and subdomains on
+cPanel usually store their files in a folder inside `public_html`**, so deleting
+everything can take down a second website.
+
+cPanel → **Domains**. Look at the **Document Root** column for every domain
+listed. Anything like `/home/user/public_html/something` means that folder belongs
+to another site — leave it alone.
+
+### b) Take a backup you can actually restore from
+
+In File Manager, inside `public_html`:
+
+1. Click **Select All** in the toolbar.
+2. Click **Compress** → choose **Zip Archive** → name it
+   `backup-before-YYYY-MM-DD.zip` → **Compress Files**.
+3. When it finishes, tick that zip and click **Download**. Keep it on your
+   computer, not only on the server.
+
+### c) Move the old site out of the way instead of deleting it
+
+Deleting is irreversible in File Manager — there is no recycle bin. Moving is
+just as quick and completely reversible:
+
+1. Still in `public_html`, click **+ Folder** in the toolbar — but first navigate
+   **up one level** to your home directory (click `/home/yourusername` in the left
+   sidebar, the folder *above* `public_html`).
+2. Create a folder there called `old-site-2026-08-09`.
+   > It must be **outside** `public_html`. A folder inside `public_html` would be
+   > publicly reachable at `avaghmedia.com/old-site-2026-08-09/`, which you do not
+   > want; outside, it is invisible to the web but still one click from restoring.
+3. Go back into `public_html`, **Select All**, then **Move** (toolbar) and enter
+   the path `/home/yourusername/old-site-2026-08-09`.
+4. **Un-move the things that must stay.** Go into that folder and move these back
+   into `public_html` if they were there:
+
+| Item | Why it must stay |
+|---|---|
+| `.well-known/` | Used for SSL certificate validation — moving it can break HTTPS renewal |
+| `cgi-bin/` | cPanel default folder; harmless, expected to be there |
+| Any addon-domain folder from step (a) | It is another live website |
+
+`public_html` should now be empty apart from those. Continue to Step 3.
+
+### d) If the old deployment was an earlier build of this same site
+
+Angular puts a fingerprint in its filenames (`main-A1B2C3D4.js`). Old builds leave
+their old files behind, and they are never referenced again — harmless, but they
+accumulate. Clearing `public_html` as above removes them, which is the tidy option.
+
+### e) Rolling back
+
+If something is wrong after deploying, empty `public_html` again and move the
+contents of `old-site-2026-08-09` back into it. The site is exactly as it was.
+
+Once the new site has been live and correct for a few days, delete the
+`old-site-…` folder to reclaim disk space.
+
+---
+
 ## Step 3 — Upload to cPanel
 
 1. In Namecheap, go to your account → **Hosting List** → **Go to cPanel**.
