@@ -17,7 +17,7 @@
   @media (min-width: 1400px) {
     --logo-h: 60px;
   }
-  @media (max-width: 968px) {
+  @media (max-width: 1080px) {
     --logo-h: 46px;
     --logo-max-w: 170px;
   }
@@ -43,7 +43,7 @@
   }
 
   &.menu-open {
-    @media (max-width: 968px) {
+    @media (max-width: 1080px) {
       background: var(--color-background);
     }
   }
@@ -54,6 +54,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  // min-width: 0 on the flex children below only works if the container allows it.
+  flex-wrap: nowrap;
   padding: 1rem 2rem;
   max-width: 1400px;
   margin: 0 auto;
@@ -73,6 +75,13 @@
 }
 
 // Enhanced Brand Design
+.nav-brand {
+  // Allowed to shrink: .brand-tagline already truncates with an ellipsis, so the
+  // brand block yields space before the nav or the controls have to.
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
 
 // Desktop Navigation Menu
 .desktop-menu {
@@ -83,7 +92,7 @@
   padding: 0;
   align-items: center;
 
-  @media (max-width: 968px) {
+  @media (max-width: 1080px) {
     display: none; // Hide on mobile
   }
 
@@ -101,7 +110,7 @@
   font-size: 0.95rem;
   position: relative;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  padding: 0.75rem 1.25rem;
+  padding: 0.75rem 0.75rem;
   border-radius: var(--radius-lg);
   outline: none;
   display: flex;
@@ -139,8 +148,8 @@
     background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     color: white;
     font-weight: 600;
-    margin-left: 0.5rem;
-    margin-right: 1rem;
+    margin-inline-start: 0.5rem;
+    margin-inline-end: 0.5rem;
     box-shadow: 0 4px 12px rgba(0, 71, 204, 0.3);
     white-space: nowrap;
 
@@ -178,8 +187,14 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+  // Never shrink and never be pushed out of view. Without this the theme toggle
+  // was rendered off-screen entirely in French: .nav is capped at 1400px, French
+  // nav labels make the menu ~894px and the French tagline makes the brand block
+  // 350px, so the row needed 1543px and .nav-actions ended up at x=1490-1550 on a
+  // 1422px viewport. The menu gives way now, not the controls.
+  flex: 0 0 auto;
 
-  @media (max-width: 968px) {
+  @media (max-width: 1080px) {
     gap: 0.75rem;
   }
 
@@ -205,7 +220,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 
-  @media (max-width: 968px) {
+  @media (max-width: 1080px) {
     display: none; // Hidden on mobile — the drawer carries its own copy
   }
 
@@ -302,7 +317,7 @@
   overflow: hidden;
   z-index: 1001;
 
-  @media (max-width: 968px) {
+  @media (max-width: 1080px) {
     display: flex; // Show on mobile
   }
 
@@ -454,11 +469,11 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 
-  @media (max-width: 968px) {
+  @media (max-width: 1080px) {
     display: block;
   }
 
-  @media (min-width: 969px) {
+  @media (min-width: 1081px) {
     display: none; // Hide on desktop
   }
 
@@ -822,7 +837,7 @@
 
 // Global body lock when menu is open
 :host-context(body.menu-open) {
-  @media (max-width: 968px) {
+  @media (max-width: 1080px) {
     overflow: hidden;
     position: fixed;
     width: 100%;
@@ -959,7 +974,7 @@
   }
 }
 
-@media (max-width: 968px) {
+@media (max-width: 1080px) {
   .nav {
     padding: 0.75rem 1rem;
   }
@@ -1134,7 +1149,7 @@
   }
 
   // Tablet adjustments
-  @media (max-width: 968px) {
+  @media (max-width: 1080px) {
     padding: 0.375rem;
     margin: -0.375rem;
   }
@@ -1197,7 +1212,7 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   // Hide on smaller screens
-  @media (max-width: 968px) {
+  @media (max-width: 1080px) {
     display: none;
   }
 
