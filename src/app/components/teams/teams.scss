@@ -13,9 +13,9 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: radial-gradient(circle at 20% 20%, rgba(211, 91, 92, 0.036) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(212, 167, 106, 0.027) 0%, transparent 50%),
-      radial-gradient(circle at 40% 60%, rgba(184, 69, 70, 0.018) 0%, transparent 50%);
+    background: radial-gradient(circle at 20% 20%, rgba(0, 91, 255, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(212, 167, 106, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, rgba(0, 71, 204, 0.04) 0%, transparent 50%);
     pointer-events: none;
     // motion policy: removed `heroBackground` — ditto
   }
@@ -48,9 +48,9 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(ellipse at 30% 30%, rgba(211, 91, 92, 0.054) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 70%, rgba(212, 167, 106, 0.036) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 80%, rgba(195, 140, 87, 0.027) 0%, transparent 50%);
+  background: radial-gradient(ellipse at 30% 30%, rgba(0, 91, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(212, 167, 106, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(195, 140, 87, 0.06) 0%, transparent 50%);
   // motion policy: removed `meshRotate` — ditto
 
   @keyframes meshRotate {
@@ -72,7 +72,7 @@
     position: absolute;
     width: clamp(6px, 1vw, 10px);
     height: clamp(6px, 1vw, 10px);
-    background: linear-gradient(135deg, rgba(211, 91, 92, 0.4), rgba(212, 167, 106, 0.3));
+    background: linear-gradient(135deg, rgba(0, 91, 255, 0.4), rgba(212, 167, 106, 0.3));
     border-radius: var(--radius-full);
     animation: floatUpDown 8s ease-in-out infinite;
     filter: blur(1px);
@@ -205,7 +205,7 @@
 // Team Grid - FIXED LAYOUT
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: var(--space-lg);
   margin-top: var(--space-xl);
 
@@ -233,7 +233,7 @@
     gap: var(--space-xl);
 
     .team-member {
-      flex: 0 1 240px;
+      flex: 0 1 280px;
     }
   }
 }
@@ -251,9 +251,14 @@
   display: flex;
   flex-direction: column;
 }
-// Remark 5 asks for a SMALL ROUNDED profile picture. This was a 280px-tall
-// full-width block, which made the section enormous and read as a photo gallery
-// rather than an org chart.
+// Round profile pictures, per brief remark 5. Originally a 280px-tall full-width
+// block; that became a 96px circle, and the client then asked for the photos to be
+// bigger — so 150px, and 190px for leadership. Still circular and still reading as
+// an org chart rather than a photo gallery, just more present.
+//
+// 190px is close to the practical ceiling: the deployed photos are 600x400, and a
+// 190px circle on a 2x screen needs 380px on the short side. Going much larger
+// means re-exporting from original-assets/ at a higher resolution.
 //
 // The split into container + avatar is required, not cosmetic: the circle needs
 // overflow: hidden to clip the photo, but .member-badge is positioned at
@@ -267,8 +272,8 @@
 }
 
 .member-avatar {
-  width: 96px;
-  height: 96px;
+  width: 150px;
+  height: 150px;
   border-radius: var(--radius-full);
   overflow: hidden;
   background: var(--color-surface);
@@ -276,8 +281,8 @@
   place-items: center;
 
   .team-member.featured & {
-    width: 120px;
-    height: 120px;
+    width: 190px;
+    height: 190px;
   }
 }
 
@@ -292,14 +297,14 @@
   background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   color: #fff;
   font-weight: var(--font-weight-extrabold);
-  font-size: 2rem;
+  font-size: 2.6rem;
   letter-spacing: 0.04em;
   // Latin initials even when the UI is Arabic.
   direction: ltr;
   unicode-bidi: isolate;
 
   .team-member.featured & {
-    font-size: 2.5rem;
+    font-size: 3.2rem;
   }
 }
 
@@ -530,7 +535,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(211, 91, 92, 0.013), rgba(212, 167, 106, 0.009));
+    background: linear-gradient(135deg, rgba(0, 91, 255, 0.029), rgba(212, 167, 106, 0.02));
     border-radius: var(--radius-3xl);
   }
 

@@ -3,14 +3,17 @@ import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme';
 import { ThemeToggleComponent } from '../theme-toggle/theme-toggle';
-import { LanguageSelectComponent } from '../language-select/language-select';
+// NOTE: LanguageSelectComponent (the flag dropdown built for brief remark 1) is
+// intentionally NOT imported. The client asked for the three-button bar back after
+// seeing it live. The component is kept in the repo so restoring the dropdown is a
+// two-line change here.
 import { Subscription } from 'rxjs';
 import { scrollBehavior } from '../../services/motion';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, ThemeToggleComponent, LanguageSelectComponent],
+  imports: [CommonModule, ThemeToggleComponent],
   template: `
     <header
       [class.scrolled]="isScrolled"
@@ -150,9 +153,35 @@ import { scrollBehavior } from '../../services/motion';
         </ul>
 
         <div class="nav-actions">
-          <!-- Language Switcher (remark 1): a dropdown showing only the current
-               flag, replacing the old always-visible three-button bar. -->
-          <app-language-select variant="header"></app-language-select>
+          <!--
+            Language Switcher — the original three-button bar.
+
+            NOTE FOR ANYONE COMPARING THIS TO THE CLIENT BRIEF: remark 1 of that
+            document asked to "replace the current language bar with a dropdown
+            menu" showing only the current language's flag. That was built, the
+            client reviewed it on the deployed site, and asked for this bar back.
+            The dropdown still exists at components/language-select/ and is simply
+            unused — swapping back is a two-line change here, not a rebuild.
+          -->
+          <div
+            class="language-switcher"
+            role="radiogroup"
+            [attr.aria-label]="translate('lang.switcher')"
+          >
+            <button
+              *ngFor="let lang of languages; trackBy: trackByLang"
+              class="lang-btn"
+              [class.active]="currentLanguage === lang.code"
+              (click)="switchLanguage(lang.code)"
+              role="radio"
+              [attr.aria-checked]="currentLanguage === lang.code"
+              [attr.aria-label]="lang.label"
+              type="button"
+            >
+              <span class="lang-text">{{ lang.label }}</span>
+              <span class="lang-indicator" aria-hidden="true"></span>
+            </button>
+          </div>
 
           <!-- Theme Toggle -->
           <app-theme-toggle></app-theme-toggle>
@@ -331,12 +360,27 @@ import { scrollBehavior } from '../../services/motion';
         </nav>
 
         <div class="drawer-footer">
-          <!-- Same component as the header, drawer-styled: full-width trigger,
-               panel opens upward so it cannot run off a phone screen. -->
-          <app-language-select
-            variant="drawer"
-            (languageChosen)="closeMenu()"
-          ></app-language-select>
+          <!-- Mobile Language Switcher — see the note on the desktop bar above. -->
+          <div
+            class="mobile-language-switcher"
+            role="radiogroup"
+            [attr.aria-label]="translate('lang.switcher')"
+          >
+            <div class="lang-buttons">
+              <button
+                *ngFor="let lang of languages; trackBy: trackByLang"
+                class="mobile-lang-btn"
+                [class.active]="currentLanguage === lang.code"
+                (click)="switchLanguage(lang.code)"
+                role="radio"
+                [attr.aria-checked]="currentLanguage === lang.code"
+                [attr.aria-label]="lang.label"
+                type="button"
+              >
+                {{ lang.label }}
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -360,9 +404,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private scrollThreshold = 20;
   private subscriptions: Subscription[] = [];
 
-  // NOTE: the `languages` array moved to LanguageSelectComponent, where it also
-  // gained proper endonyms ('العربية' / 'English' / 'Français') in place of the
-  // old mixed 'عربي' / 'EN' / 'FR' labels.
+  // Labels as the client had them: Arabic written in Arabic, the other two as
+  // two-letter codes. (LanguageSelectComponent, now unused, holds the fuller
+  // endonym list 'العربية' / 'English' / 'Français' if the dropdown ever returns.)
+  languages = [
+    { code: 'ar', label: 'عربي' },
+    { code: 'en', label: 'EN' },
+    { code: 'fr', label: 'FR' },
+  ];
 
   constructor(private languageService: LanguageService, private themeService: ThemeService) {}
 
@@ -460,9 +509,23 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
-  // NOTE: switchLanguage() lived here. It now belongs to LanguageSelectComponent.
-  // It also used to scroll the page to the top as a side effect of changing
-  // language, which threw away the reader's position — that is gone.
+  switchLanguage(language: string) {
+    this.languageService.setLanguage(language);
+    this.announceToScreenReader(this.translate('lang.changed'));
+
+    // Picking a language in the drawer means you are done with the drawer.
+    if (this.menuOpen && window.innerWidth <= 968) {
+      this.closeMenu();
+    }
+
+    // NOTE: this deliberately does NOT scroll the page to the top. The original
+    // version did, which threw away wherever the reader had got to. That was a
+    // bug, not part of the styling, so it stays fixed.
+  }
+
+  trackByLang(index: number, lang: { code: string }): string {
+    return lang.code;
+  }
 
   scrollToTop() {
     window.scrollTo({

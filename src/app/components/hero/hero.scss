@@ -16,10 +16,10 @@
     right: 0;
     bottom: 0;
     background:
-      radial-gradient(circle at 20% 20%, rgba(211, 91, 92, 0.045) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(195, 140, 87, 0.036) 0%, transparent 50%),
-      radial-gradient(circle at 40% 60%, rgba(195, 140, 87, 0.027) 0%, transparent 50%),
-      radial-gradient(ellipse at 50% 90%, rgba(212, 167, 106, 0.023) 0%, transparent 70%);
+      radial-gradient(circle at 20% 20%, rgba(0, 91, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(195, 140, 87, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, rgba(195, 140, 87, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, rgba(212, 167, 106, 0.051) 0%, transparent 70%);
     pointer-events: none;
     // motion policy: removed `heroBackground` — ditto
   }
@@ -33,12 +33,12 @@
     right: 0;
     height: 300px;
     background:
-      linear-gradient(180deg, transparent 0%, rgba(195, 140, 87, 0.009) 100%),
+      linear-gradient(180deg, transparent 0%, rgba(195, 140, 87, 0.02) 100%),
       repeating-linear-gradient(90deg,
         transparent,
         transparent 100px,
-        rgba(212, 167, 106, 0.009) 100px,
-        rgba(212, 167, 106, 0.009) 200px
+        rgba(212, 167, 106, 0.02) 100px,
+        rgba(212, 167, 106, 0.02) 200px
       );
     pointer-events: none;
     opacity: 0.5;
@@ -309,9 +309,9 @@
   height: 200%;
   z-index: 3; // decoration: above the scrim, below the copy
   background:
-    radial-gradient(ellipse at 30% 30%, rgba(211, 91, 92, 0.054) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 70%, rgba(195, 140, 87, 0.036) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 80%, rgba(195, 140, 87, 0.027) 0%, transparent 50%);
+    radial-gradient(ellipse at 30% 30%, rgba(0, 91, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(195, 140, 87, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(195, 140, 87, 0.06) 0%, transparent 50%);
   // motion policy: removed `meshRotate` — ditto
   
   @keyframes meshRotate {
@@ -331,7 +331,7 @@
     width: clamp(6px, 1vw, 10px);
     height: clamp(6px, 1vw, 10px);
     background: linear-gradient(135deg,
-      rgba(211, 91, 92, 0.4),
+      rgba(0, 91, 255, 0.4),
       rgba(195, 140, 87, 0.35),
       rgba(195, 140, 87, 0.3));
     border-radius: var(--radius-full);
@@ -491,7 +491,7 @@
   &.btn-primary {
     background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     color: #ffffff;
-    box-shadow: 0 8px 32px rgba(211, 91, 92, 0.35), 0 4px 16px rgba(195, 140, 87, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 91, 255, 0.35), 0 4px 16px rgba(195, 140, 87, 0.25);
     // Both hero CTAs share this padding + font-size so neither visually
     // outranks the other. Do not diverge them again.
     padding: 1rem 2.5rem;
@@ -521,7 +521,7 @@
       background: linear-gradient(135deg, var(--color-primary-hover), var(--color-accent-hover));
       // translateY only — scale() on a button containing text softens the glyphs.
       transform: translateY(-4px);
-      box-shadow: 0 12px 48px rgba(211, 91, 92, 0.45), 0 6px 24px rgba(195, 140, 87, 0.35);
+      box-shadow: 0 12px 48px rgba(0, 91, 255, 0.45), 0 6px 24px rgba(195, 140, 87, 0.35);
 
       &::before {
         opacity: 0.6;

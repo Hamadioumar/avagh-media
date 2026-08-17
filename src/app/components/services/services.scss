@@ -14,9 +14,9 @@
     right: 0;
     bottom: 0;
     background: 
-      radial-gradient(circle at 20% 20%, rgba(211, 91, 92, 0.036) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(212, 167, 106, 0.027) 0%, transparent 50%),
-      radial-gradient(circle at 40% 60%, rgba(184, 69, 70, 0.018) 0%, transparent 50%);
+      radial-gradient(circle at 20% 20%, rgba(0, 91, 255, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(212, 167, 106, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, rgba(0, 71, 204, 0.04) 0%, transparent 50%);
     pointer-events: none;
     // motion policy: removed `heroBackground` — ditto
   }
@@ -45,9 +45,9 @@
   width: 200%;
   height: 200%;
   background: 
-    radial-gradient(ellipse at 30% 30%, rgba(211, 91, 92, 0.054) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 70%, rgba(212, 167, 106, 0.036) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 80%, rgba(195, 140, 87, 0.027) 0%, transparent 50%);
+    radial-gradient(ellipse at 30% 30%, rgba(0, 91, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(212, 167, 106, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(195, 140, 87, 0.06) 0%, transparent 50%);
   // motion policy: removed `meshRotate` — ditto
   
   @keyframes meshRotate {
@@ -66,7 +66,7 @@
     width: clamp(6px, 1vw, 10px);
     height: clamp(6px, 1vw, 10px);
     background: linear-gradient(135deg, 
-      rgba(211, 91, 92, 0.4), 
+      rgba(0, 91, 255, 0.4), 
       rgba(212, 167, 106, 0.3));
     border-radius: var(--radius-full);
     animation: floatUpDown 8s ease-in-out infinite;
@@ -178,8 +178,8 @@
     right: 0;
     bottom: 0;
     background: linear-gradient(135deg, 
-      rgba(211, 91, 92, 0.023), 
-      rgba(212, 167, 106, 0.013));
+      rgba(0, 91, 255, 0.051), 
+      rgba(212, 167, 106, 0.029));
     opacity: 0;
     transition: opacity var(--timing-normal);
     border-radius: var(--radius-2xl);
@@ -336,7 +336,7 @@
   &.media-icon {
     background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
     box-shadow:
-      0 6px 15px rgba(211, 91, 92, 0.25),
+      0 6px 15px rgba(0, 91, 255, 0.25),
       0 0 0 1px rgba(195, 140, 87, 0.2);
   }
 
@@ -404,7 +404,7 @@
 
     &.media-icon {
       box-shadow:
-        0 8px 20px rgba(211, 91, 92, 0.35),
+        0 8px 20px rgba(0, 91, 255, 0.35),
         0 0 0 1px rgba(195, 140, 87, 0.25);
     }
 
@@ -587,8 +587,8 @@
     right: 0;
     bottom: 0;
     background: linear-gradient(135deg, 
-      rgba(211, 91, 92, 0.013), 
-      rgba(212, 167, 106, 0.009));
+      rgba(0, 91, 255, 0.029), 
+      rgba(212, 167, 106, 0.02));
     border-radius: var(--radius-2xl);
   }
   

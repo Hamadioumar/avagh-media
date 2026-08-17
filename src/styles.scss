@@ -30,46 +30,47 @@ html {
 
 // Enhanced CSS Custom Properties for Theme System
 :root {
-  // Light theme surfaces — warm neutrals, chosen to sit under the brick-red /
-  // charcoal brand rather than fight it (the previous values were slate-blue,
-  // inherited from the old blue palette).
+  // Light theme colors (default)
   --color-background: #ffffff;
-  --color-surface: #faf9f8;
+  --color-surface: #f8fafc;
   --color-surface-elevated: #ffffff;
-  --color-surface-hover: #f4f2f0;
-  --color-surface-active: #eae7e4;
+  --color-surface-hover: #f1f5f9;
+  --color-surface-active: #e2e8f0;
 
-  --color-text-primary: #1c1917;
-  --color-text-secondary: #44403c;
-  --color-text-muted: #6b6560;
+  --color-text-primary: #1e293b;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
   --color-text-inverse: #ffffff;
 
-  --color-border-primary: rgba(120, 113, 108, 0.28);
-  --color-border-secondary: rgba(120, 113, 108, 0.14);
-  --color-border-focus: rgba(211, 91, 92, 0.6);
+  --color-border-primary: rgba(203, 213, 225, 0.4);
+  --color-border-secondary: rgba(203, 213, 225, 0.2);
+  --color-border-focus: rgba(99, 102, 241, 0.6);
 
   // ---------------------------------------------------------------------------
-  // BRAND PALETTE — sampled directly from public/logo.PNG.
-  // The mark is black + a single muted brick red; 18% of its saturated pixels
-  // are exactly #D35B5C and it contains no blue or turquoise at all. The old
-  // blue/turquoise pair it replaced was not derived from the logo at all.
+  // BRAND PALETTE — blue / turquoise / copper.
+  //
+  // ON RECORD, because it will come up again: this palette is NOT taken from the
+  // logo. Sampling public/logo.PNG gives black plus a single muted brick red
+  // (hex D35B5C, 18% of its saturated pixels) and no blue or turquoise at all.
+  // These colours were briefly changed to match the mark, per the client brief's
+  // remark 3 ("strictly follow the visual identity of Avagh Media"), and the
+  // client reviewed that and asked for the blue back. Their call — but if anyone
+  // later asks why the site does not match its own logo, this is why.
   // ---------------------------------------------------------------------------
-  --color-primary: #D35B5C; // brand brick red — fills, borders, graphics
-  --color-primary-hover: #B84546;
-  // Hover/selected wash. Note this is a UI state, not an ambient decoration:
-  // the large background gradients use much lower alphas, because brick red at
-  // 0.05 over white reads distinctly pink where the old blue was near-invisible.
-  --color-primary-light: rgba(211, 91, 92, 0.1);
-  --color-primary-alpha: rgba(211, 91, 92, 0.35);
-  // #D35B5C is only 3.8:1 on white, which fails WCAG AA for body text.
-  // Use --color-primary-text (6.3:1) whenever the colour carries TEXT.
-  --color-primary-text: #A83A3B;
+  --color-primary: #005BFF; // Technical blue
+  --color-primary-hover: #0047CC;
+  --color-primary-light: rgba(0, 91, 255, 0.1);
+  --color-primary-alpha: rgba(0, 91, 255, 0.35);
+  // Blue is 5.2:1 on white, so it already passes AA for body text — unlike the
+  // brick red it replaced, which was 3.8:1. This token is kept because components
+  // reference it, and it gives a little extra margin on small text.
+  --color-primary-text: #0047CC;
 
-  --color-secondary: #2A2422; // warm charcoal — the logo's structural colour
-  --color-secondary-hover: #171313;
-  --color-secondary-light: rgba(42, 36, 34, 0.08);
+  --color-secondary: #00D4C7; // Digital turquoise
+  --color-secondary-hover: #00AFA4;
+  --color-secondary-light: rgba(0, 212, 199, 0.1);
 
-  --color-accent: #C38C57; // copper — harmonises with the brick red
+  --color-accent: #C38C57; // Light copper for luxury touches — same in both palettes
   --color-accent-hover: #A67745;
   --color-accent-light: rgba(195, 140, 87, 0.1);
 
@@ -101,7 +102,7 @@ html {
   --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.1);
   --shadow-xl: 0 25px 50px rgba(0, 0, 0, 0.15);
-  --shadow-glow: 0 0 20px rgba(211, 91, 92, 0.3);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
 
   // ---------------------------------------------------------------------------
   // MOTION POLICY
@@ -191,52 +192,45 @@ html {
 // Dark theme overrides
 :root.theme-dark,
 .theme-dark {
-  // Warm-neutral dark surfaces to match the brick-red / charcoal identity.
-  --color-background: #141110;
-  --color-surface: #201b1a;
-  --color-surface-elevated: #2e2827;
-  --color-surface-hover: #3b3432;
-  --color-surface-active: #4a4240;
+  --color-background: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-elevated: #334155;
+  --color-surface-hover: #475569;
+  --color-surface-active: #64748b;
 
-  --color-text-primary: #faf9f8;
-  --color-text-secondary: #d6d1cd;
-  --color-text-muted: #a19a94;
-  --color-text-inverse: #1c1917;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #1e293b;
 
-  --color-border-primary: rgba(168, 162, 158, 0.32);
-  --color-border-secondary: rgba(168, 162, 158, 0.16);
-  --color-border-focus: rgba(232, 120, 122, 0.8);
+  --color-border-primary: rgba(71, 85, 105, 0.4);
+  --color-border-secondary: rgba(71, 85, 105, 0.2);
+  --color-border-focus: rgba(0, 91, 255, 0.8);
 
-  // Lightened brick red — 6.3:1 against --color-background above.
-  --color-primary: #E8787A;
-  --color-primary-hover: #F09193;
-  --color-primary-light: rgba(232, 120, 122, 0.15);
-  --color-primary-alpha: rgba(232, 120, 122, 0.35);
-  --color-primary-text: #F0A5A6;
+  --color-primary: #3D8BFF; // Lighter technical blue for dark mode
+  --color-primary-hover: #005BFF;
+  --color-primary-light: rgba(61, 139, 255, 0.15);
+  --color-primary-alpha: rgba(61, 139, 255, 0.35);
+  --color-primary-text: #7FB2FF; // lifted for contrast on the dark surface
 
-  // On dark, the structural charcoal inverts to a warm off-white.
-  --color-secondary: #E8E3E0;
-  --color-secondary-hover: #FFFFFF;
-  --color-secondary-light: rgba(232, 227, 224, 0.12);
+  --color-secondary: #1FFFF2; // Brighter turquoise for dark mode
+  --color-secondary-hover: #00D4C7;
+  --color-secondary-light: rgba(31, 255, 242, 0.15);
 
   --color-accent: #D4A76A; // Warmer copper for dark mode
   --color-accent-hover: #C38C57;
   --color-accent-light: rgba(212, 167, 106, 0.15);
 
-  // Warm neutral to match the dark surfaces above. This was still
-  // rgba(15, 23, 42, ...) — slate navy from the old blue palette — which made
-  // every glass surface in dark mode (header, cards, caption) read blue while
-  // the page behind them was warm brown.
-  --glass-background: rgba(32, 27, 26, 0.8);
+  --glass-background: rgba(15, 23, 42, 0.8);
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  
+
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.5);
   --shadow-xl: 0 25px 50px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 20px rgba(232, 120, 122, 0.5);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.5);
 }
 
 // Enhanced Global Reset and Base Styles
@@ -296,17 +290,17 @@ body {
 
   // Ambient warm gradients, retinted from the brand brick red + copper.
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(211, 91, 92, 0.023) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(195, 140, 87, 0.018) 0%, transparent 50%),
-    radial-gradient(circle at 40% 60%, rgba(212, 167, 106, 0.013) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 100%, rgba(42, 36, 34, 0.02) 0%, transparent 70%);
+    radial-gradient(circle at 20% 20%, rgba(0, 91, 255, 0.051) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(195, 140, 87, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(212, 167, 106, 0.029) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 212, 199, 0.044) 0%, transparent 70%);
 
   .theme-dark & {
     background-image:
-      radial-gradient(circle at 20% 20%, rgba(232, 120, 122, 0.036) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(212, 167, 106, 0.023) 0%, transparent 50%),
-      radial-gradient(circle at 40% 60%, rgba(195, 140, 87, 0.018) 0%, transparent 50%),
-      radial-gradient(ellipse at 50% 100%, rgba(232, 227, 224, 0.02) 0%, transparent 70%);
+      radial-gradient(circle at 20% 20%, rgba(61, 139, 255, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(212, 167, 106, 0.051) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, rgba(195, 140, 87, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(31, 255, 242, 0.044) 0%, transparent 70%);
   }
 }
 

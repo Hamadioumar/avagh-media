@@ -1,9 +1,8 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LanguageService } from '../../services/language.service';
 import { ThemeToggleComponent } from '../theme-toggle/theme-toggle';
-import { scrollBehavior } from '../../services/motion';
 
 interface SocialLink {
   name: string;
@@ -87,7 +86,11 @@ interface FooterColumn {
                     d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                   />
                 </svg>
-                <span>+222 45292919</span>
+                <!-- dir="ltr" is required, not decorative: in an Arabic (RTL)
+                     page the two digit groups get their ORDER reversed, so this
+                     would otherwise read "45292919 00222". dir implies
+                     unicode-bidi: isolate per the HTML spec. -->
+                <span dir="ltr">00222 45292919</span>
               </div>
             </div>
 
@@ -161,33 +164,25 @@ interface FooterColumn {
           </div>
         </div>
 
-        <!-- Back to Top Button -->
-        <button
-          class="back-to-top"
-          [class.visible]="showBackToTop"
-          type="button"
-          (click)="scrollToTop()"
-          [attr.aria-label]="getBackToTopLabel()"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M7 11l5-5m0 0l5 5m-5-5v12"
-            />
-          </svg>
-        </button>
+        <!--
+          NOTE: a second "back to top" button lived here. The app shell already
+          renders one (.scroll-to-top in app.html) at the same fixed position, so
+          there were two floating buttons doing the same job. They overlapped
+          exactly and so went unnoticed for a long time — until the [dir='rtl']
+          rules started working, at which point footer.scss's RTL override moved
+          this one to the opposite corner and the duplication became obvious.
+          Removed; the shell's button is the one that stays, and it also announces
+          the jump to screen readers.
+        -->
       </div>
     </footer>
   `,
   styleUrls: ['./footer.scss'],
 })
-export class FooterComponent implements OnInit, OnDestroy {
+export class FooterComponent {
   currentYear = new Date().getFullYear();
   newsletterEmail = '';
   newsletterLoading = false;
-  showBackToTop = false;
 
   socialLinks: SocialLink[] = [
     {
@@ -218,32 +213,10 @@ export class FooterComponent implements OnInit, OnDestroy {
 
   constructor(private languageService: LanguageService) {}
 
-  // Bound once so removeEventListener actually matches on destroy. The previous
-  // code added `this.onScroll.bind(this)` but removed the unbound `this.onScroll`,
-  // so the listener leaked.
-  private readonly onScrollBound = () => {
-    this.showBackToTop = window.scrollY > 300;
-  };
-
-  ngOnInit() {
-    // Theme is owned entirely by ThemeService via <app-theme-toggle>.
-    if (typeof window !== 'undefined') {
-      window.addEventListener('scroll', this.onScrollBound, { passive: true });
-    }
-  }
-
-  ngOnDestroy() {
-    if (typeof window !== 'undefined') {
-      window.removeEventListener('scroll', this.onScrollBound);
-    }
-  }
-
-  scrollToTop(): void {
-    window.scrollTo({
-      top: 0,
-      behavior: scrollBehavior(),
-    });
-  }
+  // NOTE: this component used to attach a window scroll listener purely to toggle
+  // its own back-to-top button, duplicating the app shell's. Both are gone, which
+  // also removes one handler from every scroll frame. scrollToTop() and
+  // getBackToTopLabel() went with them.
 
   async onNewsletterSubmit(event: Event): Promise<void> {
     event.preventDefault();
@@ -360,16 +333,6 @@ export class FooterComponent implements OnInit, OnDestroy {
 
   // NOTE: getThemeToggleLabel() lived here. It was removed with the duplicate
   // theme button — <app-theme-toggle> supplies its own accessible labels.
-
-  getBackToTopLabel(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const labels = {
-      ar: 'العودة إلى الأعلى',
-      en: 'Back to top',
-      fr: 'Retour en haut',
-    };
-    return labels[currentLang as keyof typeof labels];
-  }
 
   getLocalizedLinkColumns(): FooterColumn[] {
     const currentLang = this.languageService.getCurrentLanguage();

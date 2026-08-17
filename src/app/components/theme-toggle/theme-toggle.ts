@@ -104,13 +104,13 @@ import { Subscription } from 'rxjs';
       
       &:hover {
         background: rgba(248, 250, 252, 1);
-        border-color: rgba(211, 91, 92, 0.2);
+        border-color: rgba(0, 91, 255, 0.2);
         transform: translateY(-1px);
         box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
       }
       
       &:focus-visible {
-        box-shadow: 0 0 0 3px rgba(211, 91, 92, 0.3);
+        box-shadow: 0 0 0 3px rgba(0, 91, 255, 0.3);
       }
       
       &:active {
@@ -125,7 +125,7 @@ import { Subscription } from 'rxjs';
       
       &:hover {
         background: rgba(46, 40, 39, 1);
-        border-color: rgba(211, 91, 92, 0.3);
+        border-color: rgba(0, 91, 255, 0.3);
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
       }
     }
@@ -170,7 +170,7 @@ import { Subscription } from 'rxjs';
 
     .icon-moon.active {
       color: var(--color-primary);
-      filter: drop-shadow(0 0 8px rgba(211, 91, 92, 0.3));
+      filter: drop-shadow(0 0 8px rgba(0, 91, 255, 0.3));
     }
 
     .icon-auto.active {
@@ -255,16 +255,16 @@ import { Subscription } from 'rxjs';
       text-align: left;
       
       &:hover {
-        background: rgba(211, 91, 92, 0.036);
+        background: rgba(0, 91, 255, 0.08);
       }
       
       &:focus-visible {
-        background: rgba(211, 91, 92, 0.036);
-        box-shadow: 0 0 0 2px rgba(211, 91, 92, 0.3);
+        background: rgba(0, 91, 255, 0.08);
+        box-shadow: 0 0 0 2px rgba(0, 91, 255, 0.3);
       }
       
       &.active {
-        background: rgba(211, 91, 92, 0.045);
+        background: rgba(0, 91, 255, 0.1);
         
         .option-icon {
           filter: drop-shadow(0 0 4px currentColor);
@@ -278,7 +278,7 @@ import { Subscription } from 'rxjs';
       
       :host-context(.theme-dark) & {
         &:hover {
-          background: rgba(211, 91, 92, 0.054);
+          background: rgba(0, 91, 255, 0.12);
         }
         
         &.active .option-label {

@@ -20,6 +20,15 @@ interface ContactItem {
   title: string;
   value: string;
   icon: string;
+  /**
+   * Force a text direction on the VALUE only. Set to 'ltr' for anything that must
+   * read left-to-right regardless of the page language — phone numbers, times.
+   *
+   * The HTML dir attribute is used rather than CSS because per the HTML spec it
+   * implies both `direction` and `unicode-bidi: isolate`, and it must not be
+   * applied to the whole list: the Arabic address has to stay right-to-left.
+   */
+  dir?: 'ltr';
 }
 
 interface TrustBadge {
@@ -66,7 +75,9 @@ interface TrustBadge {
                 </div>
                 <div class="contact-text">
                   <h3>{{ item.title }}</h3>
-                  <p>{{ item.value }}</p>
+                  <p>
+                    <span [attr.dir]="item.dir || null">{{ item.value }}</span>
+                  </p>
                 </div>
               </div>
             </div>
@@ -392,7 +403,8 @@ export class ContactComponent implements OnInit, OnDestroy {
       ar: [
         {
           title: 'الهاتف',
-          value: '+222 45292919',
+          value: '00222 45292919',
+          dir: 'ltr' as const,
           icon: 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z',
         },
         {
@@ -414,7 +426,8 @@ export class ContactComponent implements OnInit, OnDestroy {
       en: [
         {
           title: 'Phone',
-          value: '+222 45292919',
+          value: '00222 45292919',
+          dir: 'ltr' as const,
           icon: 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z',
         },
         {
@@ -436,7 +449,8 @@ export class ContactComponent implements OnInit, OnDestroy {
       fr: [
         {
           title: 'Téléphone',
-          value: '+222 45292919',
+          value: '00222 45292919',
+          dir: 'ltr' as const,
           icon: 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z',
         },
         {
@@ -717,7 +731,10 @@ export class ContactComponent implements OnInit, OnDestroy {
   }
 
   isValidPhone(phone: string): boolean {
-    const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+    // Accepts +222…, 00222… and a bare local number. The previous pattern was
+    // /^[\+]?[1-9][\d]{0,15}$/, which forbade a leading zero — so the 00222 form
+    // we advertise on this very page was rejected.
+    const phoneRegex = /^(?:\+|00)?[1-9][\d\s-]{5,20}$/;
     return phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''));
   }
 
