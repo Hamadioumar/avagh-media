@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef, inject, signal } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { YEARS_ACTIVE } from '../../data/stats.data';
@@ -87,61 +87,41 @@ interface CompanyValue {
               <!--
                 'Our Vision' video (remarks doc item 6).
 
-                THREE THINGS THIS BOX HAS BEEN
+                FOUR THINGS THIS BOX HAS BEEN
                 1. A fake player: a play button, a "2:30" duration and an
                    "exclusive" badge over a remote Unsplash stock photo, with a
                    playVideo() that only wrote to the console. Clicking did
                    nothing.
                 2. An honest still, once that was removed — our own photograph,
                    no play button, no promise.
-                3. This: a real video. The client supplied
-                   youtu.be/ERDT2BnGUjo, so the play button means something
-                   again.
+                3. A click-to-play facade over that photograph, which loaded the
+                   real player only when asked.
+                4. This: the player itself, in the page. The facade was the
+                   privacy-friendly choice, but it meant the first thing a visitor
+                   saw was still the old photograph, and the point of the request
+                   was that the video should be what you see. So the player is
+                   here from the start.
 
-                WHY A FACADE RATHER THAN AN IFRAME
-                An <iframe> in the page contacts Google on every page load,
-                whether or not anyone watches — a third-party connection, cookies
-                on the non-nocookie host, and a few hundred KB of player, all
-                spent on the majority of visitors who never press play. So the box
-                is a button over one of our own images until it is clicked, and
-                the player is created only then. The poster is our file, not
-                i.ytimg.com, so there is no Google request at all before the
-                click. That is verifiable: watch the network panel.
+                WHAT THAT COSTS, SO IT IS ON THE RECORD
+                An iframe contacts Google on every page load, whether or not
+                anyone watches. youtube-nocookie.com is used rather than
+                youtube.com, which is why no tracking cookie is set until someone
+                actually presses play, and loading="lazy" holds the request back
+                until the section is near the viewport rather than paying for it
+                during first paint.
 
-                It also degrades honestly. If Google is blocked or unreachable,
-                what fails is a player the visitor asked for — not the page.
+                No autoplay parameter. A video that starts itself on a page the
+                visitor has just opened is hostile, and browsers block unmuted
+                autoplay anyway — the visitor would get a silent, half-played clip
+                with no explanation. YouTube renders its own frame from the video
+                plus a play button, which is what "see the video" means here.
               -->
-              <figure class="video-card" [class.is-playing]="videoPlaying()">
-                <!-- Spans, not divs: only phrasing content is valid in a button. -->
-                <button
-                  *ngIf="!videoPlaying()"
-                  type="button"
-                  class="video-facade"
-                  (click)="playVideo()"
-                  [attr.aria-label]="getVideoPlayLabel()"
-                >
-                  <span class="video-background">
-                    <img
-                      src="/assets/images/school_charity/school-charity-3.jpeg"
-                      [alt]="getVideoTitle()"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span class="video-overlay"></span>
-                  </span>
-
-                  <span class="video-play" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </span>
-                </button>
-
+              <figure class="video-card">
                 <iframe
-                  *ngIf="videoPlaying()"
                   class="video-frame"
                   [src]="embedUrl"
                   [title]="getVideoTitle()"
+                  loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerpolicy="strict-origin-when-cross-origin"
                   allowfullscreen
@@ -246,12 +226,12 @@ export class AboutComponent implements OnInit {
 
   // ── 'Our Vision' video (remarks doc item 6) ────────────────────────────────
 
-  /** False until the visitor asks for the video. See the template for why. */
-  readonly videoPlaying = signal(false);
-
   /**
-   * youtube-nocookie.com, not youtube.com: the no-cookie host does not set
-   * tracking cookies until playback actually starts.
+   * youtube-nocookie.com, not youtube.com: the no-cookie host sets no tracking
+   * cookie until playback actually starts, which still matters now that the
+   * player sits in the page rather than behind a click.
+   *
+   * No autoplay parameter — see the template for why.
    *
    * bypassSecurityTrustResourceUrl is required because Angular refuses to bind a
    * plain string to iframe[src]. It is safe here for the reason that rule exists
@@ -259,12 +239,8 @@ export class AboutComponent implements OnInit {
    */
   readonly embedUrl: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
     'https://www.youtube-nocookie.com/embed/ERDT2BnGUjo' +
-      '?autoplay=1&rel=0&modestbranding=1&playsinline=1',
+      '?rel=0&modestbranding=1&playsinline=1',
   );
-
-  playVideo(): void {
-    this.videoPlaying.set(true);
-  }
 
   ngOnInit() {
     // Initialize component
@@ -428,19 +404,9 @@ export class AboutComponent implements OnInit {
     return subtitles[currentLang as keyof typeof subtitles];
   }
 
-  /**
-   * Label for the facade button. The button contains only an image and an icon,
-   * so without this a screen reader announces it as an unnamed button.
-   */
-  getVideoPlayLabel(): string {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const labels = {
-      ar: 'تشغيل الفيديو: ' + this.getVideoTitle(),
-      en: 'Play video: ' + this.getVideoTitle(),
-      fr: 'Lire la vidéo : ' + this.getVideoTitle(),
-    };
-    return labels[currentLang as keyof typeof labels];
-  }
+  // NOTE: getVideoPlayLabel() went with the facade button. The iframe carries the
+  // video title through its own `title` attribute, which is what a screen reader
+  // announces for an embedded frame.
 
   // NOTE: getVideoDuration() ('2:30') and getBadgeText() ('حصري' / 'Exclusive' /
   // 'Exclusif') were removed with the fake video player. The Arabic badge text is
