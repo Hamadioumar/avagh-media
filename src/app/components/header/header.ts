@@ -43,7 +43,13 @@ import { scrollBehavior } from '../../services/motion';
               width="513"
               height="389"
             />
-            <span class="brand-tagline">{{ translate('brand.tagline') }}</span>
+            <!--
+              The Arabic descriptor that used to sit under the wordmark is gone:
+              remarks doc item 4 asks for the official logo only. The
+              'brand.tagline' translation key stays in language.service.ts
+              because the footer still renders it, and it was also what made the
+              header crowded - it reserved up to 350px next to the nav.
+            -->
           </div>
         </div>
 

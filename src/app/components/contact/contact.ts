@@ -29,6 +29,21 @@ interface ContactItem {
    * applied to the whole list: the Arabic address has to stay right-to-left.
    */
   dir?: 'ltr';
+  /**
+   * A second, ALWAYS-LTR fragment appended after `value`.
+   *
+   * Exists for the business hours, which are the one entry that is genuinely
+   * mixed: Arabic day names plus a Latin-digit time range. Forcing dir="ltr" on
+   * the whole string is what an earlier attempt did, and it reordered the day
+   * names — 'الأحد - الخميس' came out reversed. Forcing nothing leaves the
+   * bidi algorithm to reorder the two digit groups instead, so '8:00 - 18:00'
+   * renders as '18:00 - 8:00', which is not a cosmetic problem: it states the
+   * wrong opening time.
+   *
+   * Splitting is the only fix that is correct in both halves. The days stay in
+   * the paragraph direction; the times get their own isolated LTR run.
+   */
+  valueLtr?: string;
 }
 
 interface TrustBadge {
@@ -77,6 +92,12 @@ interface TrustBadge {
                   <h3>{{ item.title }}</h3>
                   <p>
                     <span [attr.dir]="item.dir || null">{{ item.value }}</span>
+                    <!--
+                      Separate isolated run, not part of the string above. See
+                      valueLtr on ContactItem for why the business hours cannot
+                      be one span.
+                    -->
+                    <span *ngIf="item.valueLtr" class="value-ltr" dir="ltr">{{ item.valueLtr }}</span>
                   </p>
                 </div>
               </div>
@@ -419,7 +440,8 @@ export class ContactComponent implements OnInit, OnDestroy {
         },
         {
           title: 'ساعات العمل',
-          value: 'الأحد - الخميس: 8:00 - 18:00',
+          value: 'الأحد - الخميس:',
+          valueLtr: '8:00 - 18:00',
           icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
         },
       ],
@@ -442,7 +464,11 @@ export class ContactComponent implements OnInit, OnDestroy {
         },
         {
           title: 'Business Hours',
-          value: 'Sun - Thu: 8:00 AM - 6:00 PM',
+          // Split for consistency with the Arabic, so all three languages render
+          // through the same markup and any future styling of the time applies
+          // everywhere. In an LTR page the isolation is a no-op.
+          value: 'Sun - Thu:',
+          valueLtr: '8:00 AM - 6:00 PM',
           icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
         },
       ],
@@ -465,7 +491,8 @@ export class ContactComponent implements OnInit, OnDestroy {
         },
         {
           title: "Heures d'ouverture",
-          value: 'Dim - Jeu: 8h00 - 18h00',
+          value: 'Dim - Jeu:',
+          valueLtr: '8h00 - 18h00',
           icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
         },
       ],
@@ -635,7 +662,7 @@ export class ContactComponent implements OnInit, OnDestroy {
     const currentLang = this.languageService.getCurrentLanguage();
     const texts = {
       ar: 'إرسال الرسالة',
-      en: 'Send Message',
+      en: 'Send message',
       fr: 'Envoyer le message',
     };
     return texts[currentLang as keyof typeof texts];

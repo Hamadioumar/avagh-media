@@ -1,19 +1,36 @@
 import { Department, TeamMember } from '../models/team';
 
 /**
- * Team content (client remark 5).
+ * Team content.
  *
  * WHY THIS FILE EXISTS
  * This data used to live in four getters, each returning `{ ar: [...], en: [...],
  * fr: [...] }` — so every person was written out three times, ~390 lines in total.
- * That is not just verbose, it drifted: **Mohamed Mohamed Cheibani (id 7) was
- * present in the Arabic and English arrays but missing from the French one**, so
- * French visitors simply did not see him. Writing each person once makes that class
- * of bug impossible.
+ * That is not just verbose, it drifted: Mohamed Mohamed Cheibani was present in the
+ * Arabic and English arrays but missing from the French one, so French visitors
+ * simply did not see him. Writing each person once makes that class of bug
+ * impossible, which is what "standardize job titles in all three language
+ * versions" (remarks doc item 15) requires.
  *
- * Photos are derived from the name (`/assets/images/team/<slug>.jpg`) unless a
- * `photo` path is given. Missing photos fall back to a CSS initials avatar — there
- * is no placeholder image to ship.
+ * ROSTER AS OF THE THIRD REMARKS DOCUMENT (item 15)
+ * Removed: Mariem Towmy, Aziza Hassana, Mouhamdi Moussa, Mohamed Mohamed Cheibani.
+ * Renamed: Satugue Mohamed -> Mohamed Satigui; Ahmed -> Ahmed El Heiba Sidi Babe.
+ * Retitled: Houcein Tourad -> Editorial director (the title Mouhamdi Moussa held).
+ * Added: six people, listed under their departments below.
+ *
+ * The result is exactly 14 people, which is why the team counter reads a plain
+ * "14" rather than the old unverified "14+".
+ *
+ * ⚠ TRANSLATIONS TO CONFIRM
+ * The remarks document gave the new job titles in English only. The Arabic and
+ * French below are direct translations, not titles the client wrote — each is
+ * marked `TODO: confirm translation`. Please have them checked before publication.
+ *
+ * PHOTOS
+ * Derived from the name: `/assets/images/team/<slug>.jpg`, unless `photo` overrides
+ * it. The six new members have no file yet and fall back to a CSS initials tile in
+ * the same frame, so the grid stays uniform. Drop a correctly-named file in and it
+ * appears — no code change.
  */
 
 export const DEPARTMENTS: readonly Department[] = [
@@ -66,24 +83,16 @@ export const TEAM: readonly TeamMember[] = [
       fr: 'Directeur Général',
     },
   },
-  {
-    id: 2,
-    name: 'Aziza Hassana',
-    department: 'leadership',
-    isFeatured: true,
-    position: {
-      ar: 'مدير العمليات',
-      en: 'Chief Operations Officer',
-      fr: 'Directrice des Opérations',
-    },
-  },
-  // {
-  //   id: 3,
-  //   name: 'Tijani Mohamed Vall',
-  //   department: 'leadership',
-  //   isFeatured: true,
-  //   position: { ar: 'المدير المالي', en: 'Chief Financial Officer', fr: 'Directeur Financier' },
-  // },
+  // Aziza Hassana (Chief Operations Officer) removed per item 15.
+  //
+  // NOTE: she is still quoted by name in the news article (news.ts) and in the
+  // School Charity campaign description (campaigns.data.ts). Those are dated,
+  // published items and she did say it, so the quotes were left in place —
+  // removing someone from the team page does not unpublish their past statement.
+  // Tell me if the quotes should be attributed differently or dropped.
+  //
+  // Tijani Mohamed Vall (Chief Financial Officer) was already commented out
+  // before this round; left as-is.
   {
     id: 4,
     name: 'Ibtissam Mohamed',
@@ -97,39 +106,19 @@ export const TEAM: readonly TeamMember[] = [
   },
 
   // ── Editorial & media production ───────────────────────────────────────────
-  {
-    id: 5,
-    name: 'Mouhamdi Moussa',
-    department: 'editorial',
-    position: {
-      ar: 'مدير المحتوى / مدير التحرير',
-      en: 'Head of Content / Editorial Director',
-      fr: 'Chef du Contenu / Directeur Éditorial',
-    },
-  },
+  // Mouhamdi Moussa (Head of Content / Editorial Director) removed per item 15;
+  // Houcein Tourad now carries the Editorial director title.
   {
     id: 6,
     name: 'Houcein Tourad',
     department: 'editorial',
     position: {
-      ar: 'منتج تلفزيوني / منتج أول',
-      en: 'TV Producer / Senior Producer',
-      fr: 'Producteur TV / Producteur Senior',
+      ar: 'مدير التحرير',
+      en: 'Editorial director',
+      fr: 'Directeur éditorial',
     },
   },
-  {
-    // This is the entry that was missing from the French array entirely.
-    // The French title is a direct translation of the existing ar/en ones, not a
-    // new job title — TODO: have the client confirm the exact wording.
-    id: 7,
-    name: 'Mohamed Mohamed Cheibani',
-    department: 'editorial',
-    position: {
-      ar: 'محرر أخبار',
-      en: 'News Editor',
-      fr: 'Rédacteur d’actualités',
-    },
-  },
+  // Mohamed Mohamed Cheibani (News Editor) removed per item 15.
   {
     id: 9,
     name: 'Jibril',
@@ -150,36 +139,90 @@ export const TEAM: readonly TeamMember[] = [
       fr: 'Département Langue Anglaise',
     },
   },
-  // {
-  //   id: 8,
-  //   name: 'Maya Ag Ghali',
-  //   department: 'editorial',
-  //   // The file on disk is mariem-aghali.jpg, which does not match this name —
-  //   // hence the explicit override. That mismatch is why that image currently
-  //   // sits unused in public/assets/images/team/.
-  //   photo: '/assets/images/team/mariem-aghali.jpg',
-  //   position: { ar: '…', en: '…', fr: '…' },
-  // },
-
-  // ── Marketing & public relations ───────────────────────────────────────────
   {
-    id: 13,
-    name: 'Mariem Towmy',
-    department: 'marketing',
+    // ⚠ Selma's title spans two departments ("Journalist & Marketing
+    // specialist"). Filed under editorial because the title leads with
+    // Journalist. TODO: confirm which department she belongs to.
+    id: 17,
+    name: 'Selma Oumar Fall',
+    department: 'editorial',
     position: {
-      ar: 'مسؤول العلاقات العامة',
-      en: 'Public Relations Officer',
-      fr: 'Chargée de Relations Publiques',
+      // TODO: confirm translation
+      ar: 'صحفية ومتخصصة في التسويق',
+      en: 'Journalist & Marketing specialist',
+      fr: 'Journaliste & spécialiste marketing',
     },
   },
   {
+    id: 18,
+    name: 'Abdelwedoud Dahamane',
+    department: 'editorial',
+    position: {
+      // TODO: confirm translation
+      ar: 'صحفي',
+      en: 'Journalist',
+      fr: 'Journaliste',
+    },
+  },
+  {
+    id: 19,
+    name: 'Ahmed Yehdhih',
+    department: 'editorial',
+    position: {
+      // TODO: confirm translation
+      ar: 'صحفي',
+      en: 'Journalist',
+      fr: 'Journaliste',
+    },
+  },
+  {
+    id: 20,
+    name: 'Mohamed Leghdhaf',
+    department: 'editorial',
+    position: {
+      // TODO: confirm translation
+      ar: 'صحفي',
+      en: 'Journalist',
+      fr: 'Journaliste',
+    },
+  },
+  {
+    id: 21,
+    name: 'Mariem Cheikh Ghoutoub',
+    department: 'editorial',
+    position: {
+      // TODO: confirm translation
+      ar: 'صحفية',
+      en: 'Journalist',
+      fr: 'Journaliste',
+    },
+  },
+
+  // ── Marketing & public relations ───────────────────────────────────────────
+  // Mariem Towmy (Public Relations Officer) removed per item 15.
+  {
+    // Renamed from 'Ahmed' and retitled per item 15. The photo file is
+    // ahmed.jpg, which no longer matches the name, so it is named explicitly.
     id: 14,
-    name: 'Ahmed',
+    name: 'Ahmed El Heiba Sidi Babe',
+    department: 'marketing',
+    photo: '/assets/images/team/ahmed.jpg',
+    position: {
+      // TODO: confirm translation
+      ar: 'مدير التسويق',
+      en: 'Marketing Manager',
+      fr: 'Directeur marketing',
+    },
+  },
+  {
+    id: 22,
+    name: 'Aicha Samba Elvoulany',
     department: 'marketing',
     position: {
-      ar: 'استراتيجي رقمي / متخصص SEO',
-      en: 'Digital Strategist / SEO Specialist',
-      fr: 'Stratège Digital / Spécialiste SEO',
+      // TODO: confirm translation
+      ar: 'وكيلة تسويق',
+      en: 'Marketing Agent',
+      fr: 'Agent marketing',
     },
   },
 
@@ -195,8 +238,11 @@ export const TEAM: readonly TeamMember[] = [
     },
   },
   {
+    // Renamed from 'Satugue Mohamed' per item 15. The photo file was renamed to
+    // match (satugue-mohamed.jpg -> mohamed-satigui.jpg) so the derived path
+    // keeps working and no override is needed.
     id: 16,
-    name: 'Satugue Mohamed',
+    name: 'Mohamed Satigui',
     department: 'technical',
     position: {
       ar: 'مسؤول القسم الفني والتقني',
@@ -205,3 +251,10 @@ export const TEAM: readonly TeamMember[] = [
     },
   },
 ];
+
+/**
+ * Verified team size, used by the team counter. Derived from the roster above
+ * rather than typed as a literal, so it can never drift out of date — which is
+ * how "14+" came to be published without anyone checking it.
+ */
+export const TEAM_SIZE = TEAM.length;

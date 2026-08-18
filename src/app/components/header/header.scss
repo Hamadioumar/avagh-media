@@ -76,10 +76,13 @@
 
 // Enhanced Brand Design
 .nav-brand {
-  // Allowed to shrink: .brand-tagline already truncates with an ellipsis, so the
-  // brand block yields space before the nav or the controls have to.
-  min-width: 0;
-  flex: 0 1 auto;
+  // Never shrink. This was `flex: 0 1 auto; min-width: 0` back when the block
+  // held the Arabic tagline, which truncated with an ellipsis and could safely
+  // absorb the squeeze. With the tagline gone (remarks doc item 4) the only
+  // thing left to squeeze is the logo itself, and it was measurably being
+  // squeezed: 79px wide at a 1422px viewport, 21px at 1082px. Item 4 asks for
+  // the official logo, so it holds its size and the menu gives way instead.
+  flex: 0 0 auto;
 }
 
 
@@ -176,8 +179,14 @@
     }
   }
 
+  // This used to read `padding: 0.625rem 1rem`, which INCREASED the horizontal
+  // padding from 0.75rem as the window got narrower — so the French menu was
+  // wider at 1082px than at 1300px. Seven links x 0.25rem x 2 sides = 3.5rem of
+  // growth, against 2.25rem saved by the gap reduction above: the row got 20px
+  // bigger every time it had less room, and at 1082px the logo was crushed to
+  // 21px and the first link printed over it.
   @media (max-width: 1200px) {
-    padding: 0.625rem 1rem;
+    padding: 0.625rem 0.5rem;
     font-size: 0.9rem;
   }
 }
@@ -1199,35 +1208,9 @@
   image-rendering: -webkit-optimize-contrast;
 }
 
-// Brand Tagline
-.brand-tagline {
-  font-size: var(--font-size-xs);
-  font-weight: 500;
-  color: var(--color-text-muted, #64748b);
-  line-height: 1.2;
-  max-width: 350px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-  // Hide on smaller screens
-  @media (max-width: 1080px) {
-    display: none;
-  }
-
-  // Dark theme
-  :host-context(.theme-dark) & {
-    color: var(--color-text-muted, #a19a94);
-  }
-}
-
-// Hide tagline when header is scrolled for cleaner look
-.header.scrolled .brand-tagline {
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-}
+// .brand-tagline and its `.header.scrolled` collapse were removed with the
+// element itself (remarks doc item 4). The footer's tagline is styled by
+// footer.scss and is unaffected.
 
 // Logo with scrolled header (slightly smaller)
 // NOTE: `.header.scrolled .logo-image` lived here and shrank the logo by up to

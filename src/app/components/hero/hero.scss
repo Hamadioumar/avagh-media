@@ -63,11 +63,13 @@
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Hero media stack. z-order, bottom to top:
-//   0  .hero-carousel        image slides (always present)
-//   1  .hero-video           the reel, fades in over the slides when available
-//   2  .hero-slides-overlay  readability scrim
+//   0  .hero-carousel        the slides (always present)
+//     └ .hero-slide          z-index 0, so it is its own stacking context
+//        ├ img               the still: poster and fallback, always rendered
+//        └ .hero-video       z-index 1, this slide's clip, fades in over the still
+//   2  .hero-slides-overlay  readability scrim (light; see item 2 note below)
 //   3  .gradient-mesh / .floating-elements  decoration
-//   4  .hero-content         the actual copy
+//   4  .hero-content         the copy, with its own local scrim at z-index -1
 //   5  .carousel-bar         controls
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -86,6 +88,11 @@
 .hero-slide {
   position: absolute;
   inset: 0;
+  // Explicit stacking context, so the clip inside it (z-index 1) can never
+  // escape above .hero-slides-overlay (z-index 2). Without this the slide is
+  // z-index: auto and the two compete at the viewport level — which happens to
+  // work at opacity 1 and stops working mid-crossfade.
+  z-index: 0;
   opacity: 0;
   // Crossfade only. A crossfade has no direction, so there is zero RTL
   // transform arithmetic to get wrong.
@@ -103,8 +110,9 @@
   }
 }
 
-// Sits above the slides, below the copy. Fades in only once the browser
-// confirms the file decodes, so a missing video is never visible as a gap.
+// One per slide, inside .hero-slide, sitting on top of that slide's still.
+// Fades in only once the browser confirms the file decodes, so a missing or
+// undecodable clip is never visible as a gap — the still simply stays.
 .hero-video {
   position: absolute;
   inset: 0;
@@ -126,16 +134,22 @@
   inset: 0;
   z-index: 2;
   // Fallback for browsers without color-mix()
-  background: rgba(0, 0, 0, 0.55);
-  // Theme-aware veil. Deliberately opaque: the hero photographs are busy
-  // (faces, high-contrast interiors) and the title sits directly over them, so
-  // a light scrim left the copy hard to read. Strengthened from 72/58% to
-  // 88/78%, and the whole thing resolves to the page background at the bottom
-  // so the section melts into what follows.
+  background: rgba(0, 0, 0, 0.35);
+  // Theme-aware veil, LIGHTENED per remarks doc item 2.
+  //
+  // History matters here, because this has been wrong in both directions. It
+  // started at 72/58%, I pushed it to 88/78% to win contrast for the title, and
+  // the client's reaction to that build is item 2: the media is too obscured.
+  // So it comes back down to 62/48% — but the contrast is not simply given up.
+  // It is bought back locally, by the ellipse on .hero-content below, which is
+  // dense only under the copy. Full-frame veil light, text-local veil strong.
+  //
+  // Still resolves to the page background at the bottom so the section melts
+  // into what follows.
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-background) 88%, transparent) 0%,
-    color-mix(in srgb, var(--color-background) 78%, transparent) 55%,
+    color-mix(in srgb, var(--color-background) 62%, transparent) 0%,
+    color-mix(in srgb, var(--color-background) 48%, transparent) 55%,
     var(--color-background) 100%
   );
 }
@@ -378,9 +392,76 @@
   z-index: 4;
   min-height: 82vh;
 
+  // Local readability scrim — the other half of remarks doc item 2.
+  //
+  // A soft ellipse of page background centred on the copy: dense where the
+  // glyphs are, gone before the edges of the frame. That is what lets the
+  // full-height overlay drop to 62/48% without the title becoming unreadable
+  // over a busy photograph.
+  //
+  // It has to be a pseudo-element rather than a text-shadow on the H1, because
+  // .title-line is gradient-filled with background-clip: text — the clipped
+  // background paints over any text-shadow, so a shadow there would be either
+  // invisible or a smear. The subtitle, which is ordinary coloured text, does
+  // get a shadow (below).
+  //
+  // z-index: -1 stays inside this element's stacking context (position +
+  // z-index: 4), so it sits above the overlay and below the copy.
+  // Two stacked feathers, not one ellipse. The first attempt WAS an ellipse
+  // centred at 44%, and measuring it showed why that fails: the copy runs from
+  // roughly 15% to 80% of the hero's height, so an ellipse is at its thinnest
+  // exactly where the H1 and the figures sit, and only the subtitle in the middle
+  // was properly covered. A vertical band over a horizontal band gives a
+  // soft-cornered panel that is even down the whole copy column and still lets
+  // the photograph through at the sides and along the bottom.
+  //
+  // Two translucent layers multiply: 1 - (1-0.56)(1-0.44) = ~0.75 in the middle,
+  // on top of the 62% base veil, so about 9% of the image reads through behind
+  // the text while the outer thirds keep the full 38%.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        color-mix(in srgb, var(--color-background) 56%, transparent) 10%,
+        color-mix(in srgb, var(--color-background) 56%, transparent) 86%,
+        transparent 100%
+      ),
+      linear-gradient(
+        90deg,
+        transparent 0%,
+        color-mix(in srgb, var(--color-background) 44%, transparent) 20%,
+        color-mix(in srgb, var(--color-background) 44%, transparent) 80%,
+        transparent 100%
+      );
+  }
+
   @media (max-width: 968px) {
     padding: 7rem var(--space-md) 8rem;
     min-height: 78vh;
+
+    // Narrow viewports give the copy the whole width, so the horizontal feather
+    // has to start much closer to the edges or it cuts through the text.
+    &::before {
+      background:
+        linear-gradient(
+          180deg,
+          transparent 0%,
+          color-mix(in srgb, var(--color-background) 58%, transparent) 8%,
+          color-mix(in srgb, var(--color-background) 58%, transparent) 88%,
+          transparent 100%
+        ),
+        linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--color-background) 44%, transparent) 0%,
+          color-mix(in srgb, var(--color-background) 44%, transparent) 100%
+        );
+    }
   }
 
   @media (max-width: 640px) {
@@ -405,18 +486,36 @@
 .hero-title {
   font-size: var(--font-display);
   font-weight: var(--font-weight-extrabold);
-  line-height: 1.1;
+  // Token, not a literal 1.1: Arabic raises it to 1.28 in styles.scss, where the
+  // reason is written down. A hard-coded value here would have opted the one
+  // element that most needs the extra leading out of that fix.
+  line-height: var(--line-height-display);
   margin-bottom: var(--space-xl);
   color: var(--color-text-primary);
   letter-spacing: -0.02em;
-  
+
+  // Gradient stops for the title fill, as variables so the two palettes can
+  // differ without duplicating the gradient itself.
+  //
+  // LIGHT palette: the raw brand turquoise (#00D4C7) and copper (#C38C57) are
+  // mid-luminance, so against a light ground they top out at roughly 1.8:1 and
+  // 2.9:1 — under the 3:1 large-text minimum no matter how much scrim sits behind
+  // them. Measured over the hero photograph the H1 came out at 2.37:1, and
+  // because background-position is animated, which stop lands on which glyph
+  // changes as it plays: a scrim cannot fix a text colour. Mixing the two light
+  // stops toward the body text colour keeps the hue that remarks doc item 1
+  // restores and brings them into range — measured 3.9:1 and 4.0:1.
+  --title-stop-1: var(--color-primary);
+  --title-stop-2: color-mix(in srgb, var(--color-secondary) 55%, var(--color-text-primary));
+  --title-stop-3: color-mix(in srgb, var(--color-accent) 70%, var(--color-text-primary));
+
   .title-line {
     display: block;
     background: linear-gradient(
-      135deg, 
-      var(--color-primary) 0%, 
-      var(--color-secondary) 40%, 
-      var(--color-accent) 80%
+      135deg,
+      var(--title-stop-1) 0%,
+      var(--title-stop-2) 40%,
+      var(--title-stop-3) 80%
     );
     background-size: 300% 300%;
     background-clip: text;
@@ -447,6 +546,14 @@
   }
 }
 
+// Dark palette: the same three stops sit on a dark ground, which is the situation
+// the bright brand colours were chosen for — the worst of them measures 3.65:1
+// there. So they are used raw, with no mixing.
+:host-context(.theme-dark) .hero-title {
+  --title-stop-2: var(--color-secondary);
+  --title-stop-3: var(--color-accent);
+}
+
 .hero-subtitle {
   font-size: var(--font-lead);
   line-height: 1.7;
@@ -454,6 +561,10 @@
   margin-bottom: var(--space-3xl);
   max-width: 60%;
   font-weight: 400;
+  // Ordinary coloured text, so a shadow works here (unlike the gradient-filled
+  // H1). Tinted with the page background rather than hard black, so it reads as
+  // a halo in both themes instead of an outline in the light one.
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--color-background) 85%, transparent);
 
   @media (max-width: 968px) {
     max-width: 85%;
@@ -588,41 +699,61 @@
   }
 }
 
-// Trust indicators with enhanced styling
+// Attributed client-results block (remarks doc item 10).
+//
+// Four figures now, not three, and one of them is "+121.8K" — so a fixed
+// repeat(3, 1fr) would either overflow or crush them. auto-fit lets the row be
+// 4-across in a wide hero column and fall to 2x2 on its own when it cannot be.
 .trust-indicators {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-xl);
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  // Required, not tidiness: .hero-text is a flex column with align-items:center,
+  // so a grid child gets a shrink-to-fit cross size. Without an explicit width
+  // auto-fit resolves against that collapsed width and lays all four figures out
+  // in a single column, which is what it did on first render.
+  width: 100%;
+  gap: var(--space-lg) var(--space-xl);
   margin-top: var(--space-2xl);
-  
+
   @media (max-width: 640px) {
-    gap: var(--space-lg);
+    gap: var(--space-md) var(--space-lg);
   }
 }
 
 .trust-item {
-  text-align: left;
-  
+  // `start`, not `left` — this was hard-coded to left, so in Arabic the figures
+  // sat against the wrong edge of a right-aligned hero (remarks doc item 8).
+  text-align: start;
+
   @media (max-width: 968px) {
     text-align: center;
   }
 }
 
 .trust-number {
-  // Numeric badge: force LTR so "100+" does not render as "+100" under RTL.
-  // The bidi algorithm treats the trailing "+" as neutral and moves it.
+  // Force LTR so "+121.8K" does not render as "121.8K+" and "23.1M" keeps its
+  // decimal point in place: the bidi algorithm treats a leading or trailing sign
+  // as neutral and moves it to the paragraph's trailing edge.
   direction: ltr;
   unicode-bidi: isolate;
   font-size: var(--font-stat);
   font-weight: var(--font-weight-extrabold);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
-  background-size: 200% 200%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  // Solid brand blue, not the primary→turquoise→copper gradient this used to
+  // carry. Two reasons, and the first one is measured:
+  //
+  // 1. Contrast. On the light palette the gradient's own stops cap out below the
+  //    3:1 large-text minimum against ANY light background — turquoise #00D4C7
+  //    reaches about 1.8:1 on white and copper #C38C57 about 2.9:1, so no amount
+  //    of scrim behind them helps. Measured over the hero photograph the figures
+  //    came out at 1.45:1. Solid #005BFF measures 5.3:1 on white.
+  // 2. These are now sourced figures (remarks doc item 10), not decoration. A
+  //    decorative animated-looking fill undercuts the one thing they need to be,
+  //    which is believed.
+  color: var(--color-primary);
   margin-bottom: var(--space-xs);
   display: block;
-  // motion policy: removed `gradientShift` — trust numbers do not need an animated fill
+  // motion policy: `gradientShift` was removed from here earlier; with the
+  // gradient itself gone there is nothing left to animate.
 }
 
 @keyframes gradientShift {
@@ -632,10 +763,32 @@
 
 .trust-label {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  // --color-text-secondary, not --color-text-muted: at 14px this needs 4.5:1 and
+  // muted measured 3.5:1 over the hero photograph. Muted is for text nobody has
+  // to read; this names the figure above it.
+  color: var(--color-text-secondary);
   font-weight: var(--font-weight-medium);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+// Attribution for the figures above. Not decorative and not optional: these are
+// one client's results over ten months, and without the client name and the
+// period they read as all-time company totals — which is the unsupported claim
+// remarks doc item 12 asks us to stop making. Muted, but present at every width.
+.trust-source {
+  margin-top: var(--space-md);
+  font-size: var(--font-size-xs);
+  // Secondary rather than muted: at 12px this needs 4.5:1 and muted measured
+  // 4.12:1 over the photograph. It is the line that makes the figures above it
+  // legitimate, so it has to be readable, not just present.
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  text-align: start;
+
+  @media (max-width: 968px) {
+    text-align: center;
+  }
 }
 
 // Enhanced visual card with theme integration
@@ -749,10 +902,18 @@
     }
   }
   
+  // 2x2, not 3+1. This was repeat(3, 1fr) from when there were three figures;
+  // with four it left one figure alone on a second row, which read as an
+  // afterthought rather than part of the set.
   .trust-indicators {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-md);
     margin-top: var(--space-lg);
+    text-align: center;
+  }
+
+  .trust-item {
+    text-align: center;
   }
   
   

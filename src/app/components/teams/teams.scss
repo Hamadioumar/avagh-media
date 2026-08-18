@@ -205,7 +205,7 @@
 // Team Grid - FIXED LAYOUT
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: var(--space-lg);
   margin-top: var(--space-xl);
 
@@ -233,7 +233,7 @@
     gap: var(--space-xl);
 
     .team-member {
-      flex: 0 1 280px;
+      flex: 0 1 300px;
     }
   }
 }
@@ -251,39 +251,42 @@
   display: flex;
   flex-direction: column;
 }
-// Round profile pictures, per brief remark 5. Originally a 280px-tall full-width
-// block; that became a 96px circle, and the client then asked for the photos to be
-// bigger — so 150px, and 190px for leadership. Still circular and still reading as
-// an org chart rather than a photo gallery, just more present.
+// Portrait cards, per remarks doc item 7: square/rectangular rather than circular,
+// larger, and identical dimensions, crop position and resolution for everyone.
 //
-// 190px is close to the practical ceiling: the deployed photos are 600x400, and a
-// 190px circle on a 2x screen needs 380px on the short side. Going much larger
-// means re-exporting from original-assets/ at a higher resolution.
+// History, because this has moved three times: the original was a 280px-tall
+// full-width block; the first brief asked for a "small rounded profile picture"
+// (96px circle); round 2 asked for bigger (150/190px circle); this document asks
+// for square/rectangular and bigger again.
 //
-// The split into container + avatar is required, not cosmetic: the circle needs
+// 3:4 fills the card width rather than using a fixed px size, so every portrait is
+// the same shape at every breakpoint — which is what "consistent dimensions" needs.
+// Framing is not baked into the files: they are stored 3:2 at 1200x800 and
+// object-fit does the cropping, so the crop can be changed later without
+// re-exporting. All eight were checked through this exact crop at final size.
+//
+// The split into container + avatar is required, not cosmetic: the frame needs
 // overflow: hidden to clip the photo, but .member-badge is positioned at
-// top/inline-end -8px, OUTSIDE the circle. One element cannot do both — clipping
+// top/inline-end -8px, OUTSIDE the frame. One element cannot do both — clipping
 // would eat the badge.
 .member-image-container {
   position: relative;
-  width: fit-content;
+  width: 100%;
   margin: 0 auto var(--space-md);
   overflow: visible;
 }
 
 .member-avatar {
-  width: 150px;
-  height: 150px;
-  border-radius: var(--radius-full);
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--color-surface);
+  background: var(--color-charcoal);
   display: grid;
   place-items: center;
 
-  .team-member.featured & {
-    width: 190px;
-    height: 190px;
-  }
+  // Leadership is not a different shape, only a slightly wider card — keeping one
+  // ratio for everyone is the point of item 7.
 }
 
 // CSS initials avatar. Replaces a fallbackImage() that pointed at a
@@ -297,23 +300,23 @@
   background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   color: #fff;
   font-weight: var(--font-weight-extrabold);
-  font-size: 2.6rem;
+  // Scales with the frame instead of a fixed size, so it stays proportionate at
+  // every breakpoint.
+  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
   letter-spacing: 0.04em;
   // Latin initials even when the UI is Arabic.
   direction: ltr;
   unicode-bidi: isolate;
-
-  .team-member.featured & {
-    font-size: 3.2rem;
-  }
 }
 
 .member-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  border-radius: var(--radius-full);
+  // Bias the crop slightly upward: these are standing portraits, so the head sits
+  // above centre and a true centre crop clips foreheads on the taller frames.
+  object-position: center 40%;
+  border-radius: var(--radius-lg);
   transition: transform var(--timing-normal) var(--easing-smooth);
 }
 

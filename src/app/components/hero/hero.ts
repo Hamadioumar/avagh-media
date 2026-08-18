@@ -3,25 +3,27 @@ import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
 import { prefersReducedMotion, scrollToSection } from '../../services/motion';
 import { I18nText } from '../../models/i18n';
+import { CLIENT_RESULTS, STATS_SOURCE, Stat } from '../../data/stats.data';
 
 interface HeroSlide {
+  /** Poster/fallback still. ALWAYS required, even on a video slide. */
   src: string;
+  /**
+   * Optional clip. When present the slide plays it over `src` and advances when
+   * it finishes; when it is missing, unreachable or undecodable, the slide is
+   * just the still and the timer advances it as before.
+   */
+  videoSrc?: string;
   title: I18nText;
   caption: I18nText;
 }
 
-/** 'probing' until the browser tells us whether hero-loop.mp4 is usable. */
-type VideoState = 'probing' | 'playing' | 'unavailable';
-
-/** Auto-advance interval. WCAG 2.2.2 requires a pause control above 5s. */
-const SLIDE_INTERVAL_MS = 6000;
-
 /**
- * If neither `loadeddata` nor `error` has fired by now, treat the video as
- * absent. Covers a hung request (captive portal, proxy) where the element
- * reports nothing at all.
+ * Auto-advance interval for STILL slides. WCAG 2.2.2 requires a pause control
+ * above 5s. A video slide ignores this and advances on its own 'ended' event so
+ * clips are never cut off mid-shot.
  */
-const VIDEO_PROBE_TIMEOUT_MS = 4000;
+const SLIDE_INTERVAL_MS = 6000;
 
 /** Minimum horizontal travel before a touch counts as a swipe, in px. */
 const SWIPE_THRESHOLD_PX = 40;
@@ -34,44 +36,30 @@ const SWIPE_THRESHOLD_PX = 40;
     <section id="home" class="hero" role="banner">
       <div class="hero-background">
         <!--
-          Video-ready hero (remark 2). Plays a silent looping reel when
-          /assets/videos/hero-loop.mp4 exists and falls back to the image
-          carousel when it does not. Dropping the file in later needs NO code
-          change: angular.json ships everything under public/.
+          Hero slideshow (remarks doc item 3): a loop of slides, each of which is
+          either a still or a short clip.
 
-          We detect availability from the element's own "error" event rather than
-          a HEAD/fetch probe. The dev server and most static hosts answer unknown
-          paths under base href=/ with 200 + index.html, so a probe would
-          report "exists" and we would render a permanently black box. The video
-          error path tests decodability, so an HTML body fails with
-          MEDIA_ERR_SRC_NOT_SUPPORTED — and it costs no extra request.
+          This replaced a single site-wide reel at /assets/videos/hero-loop.mp4.
+          The mechanics that made that safe are kept, just moved per-slide:
 
-          The single src attribute is deliberate. With <source> children instead,
-          a failing resource fires "error" at the <source> element, and error
-          events do not bubble — so this handler would never run and we would be
-          relying entirely on the timeout below. Using src puts the error on the
-          media element itself, where we can actually hear it. The cost is no
-          WebM alternative; revisit only if hero-loop.mp4 proves too heavy.
+          - The still is ALWAYS rendered, and the clip fades in over it once the
+            browser confirms it decodes. A missing file is therefore invisible —
+            never a black box, never a gap.
+          - Availability is judged from the element's own 'error' event, not a
+            HEAD/fetch probe. A static host answers unknown paths under
+            base href=/ with 200 + index.html, so a probe would report "exists"
+            and we would render that black box. The error path tests
+            decodability, so an HTML body fails with MEDIA_ERR_SRC_NOT_SUPPORTED,
+            and it costs no extra request.
+          - A single src attribute, not <source> children: 'error' fires at the
+            <source> element and does not bubble, so the handler would never run.
+          - A clip that fails is remembered (failedVideos) so it is not
+            re-requested every time its slide comes round.
+
+          Only the ACTIVE slide's <video> is in the DOM, so exactly one clip is
+          ever downloading or decoding — the still underneath covers the moment
+          before it starts.
         -->
-        <video
-          *ngIf="videoState() !== 'unavailable'"
-          class="hero-video"
-          [class.is-visible]="videoState() === 'playing'"
-          src="/assets/videos/hero-loop.mp4"
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="auto"
-          disablePictureInPicture
-          aria-hidden="true"
-          tabindex="-1"
-          (loadeddata)="onVideoReady()"
-          (error)="onVideoUnavailable()"
-        ></video>
-
-        <!-- Image carousel: always the base layer, so a missing video shows
-             nothing unusual and a present video simply crossfades over it. -->
         <div
           class="hero-carousel"
           role="group"
@@ -108,6 +96,24 @@ const SWIPE_THRESHOLD_PX = 40;
                 [attr.fetchpriority]="i === 0 ? 'high' : 'auto'"
                 decoding="async"
               />
+
+              <video
+                *ngIf="shouldRenderVideo(slide, i)"
+                class="hero-video"
+                [class.is-visible]="readyVideo() === i"
+                [src]="slide.videoSrc!"
+                [loop]="slides.length === 1"
+                autoplay
+                muted
+                playsinline
+                preload="auto"
+                disablePictureInPicture
+                aria-hidden="true"
+                tabindex="-1"
+                (loadeddata)="onVideoReady(i)"
+                (ended)="onVideoEnded($event, i)"
+                (error)="onVideoError(i)"
+              ></video>
             </div>
             <div class="hero-slides-overlay" aria-hidden="true"></div>
           </div>
@@ -160,20 +166,31 @@ const SWIPE_THRESHOLD_PX = 40;
             </button>
           </div>
 
-          <!-- Trust indicators -->
+          <!--
+            Verified results (remarks doc items 10 and 12). These replace the old
+            "100+ projects / 50+ clients / 10+ years" counters, which had no source
+            and included the 10+ years figure item 11 says is wrong.
+
+            The attribution line is not decoration: these are one client's figures
+            over ten months, and without naming the client and period they would
+            read as all-time company totals — the exact kind of unsupported claim
+            the document asks to remove. Do not drop it.
+          -->
           <div class="trust-indicators" [attr.data-aos]="'fade-up'" [attr.data-aos-delay]="'600'">
-            <div class="trust-item" *ngFor="let indicator of getTrustIndicators(); trackBy: trackByTrust">
-              <div class="trust-number">{{ indicator.number }}</div>
-              <div class="trust-label">{{ indicator.label }}</div>
+            <div class="trust-item" *ngFor="let stat of clientResults; trackBy: trackByStat">
+              <div class="trust-number">{{ stat.value }}</div>
+              <div class="trust-label">{{ lang.t(stat.label) }}</div>
             </div>
           </div>
+          <p class="trust-source">{{ lang.t(statsSource) }}</p>
         </div>
       </div>
 
       <!--
-        Carousel chrome. Hidden while the video plays, since there are no slides
-        to step through then. Laid out with logical properties so the caption and
-        the controls swap sides under RTL with no override.
+        Carousel chrome. Stays visible on video slides now that every slide is
+        part of the same loop — the dots and arrows step through clips exactly as
+        they step through stills. Laid out with logical properties so the caption
+        and the controls swap sides under RTL with no override.
       -->
       <div class="carousel-bar" *ngIf="showCarouselChrome()">
         <p class="carousel-caption">
@@ -275,6 +292,17 @@ export class HeroComponent implements OnInit, OnDestroy {
    * TO ADD SLIDES: append entries below. Nothing else needs to change — the
    * dots, the keyboard handling and the captions are all driven off this array.
    * Each new slide needs a distinct project photo plus ar/en/fr title+caption.
+   *
+   * TO ADD A VIDEO (remarks doc item 3): drop the file in
+   * public/assets/videos/hero/ and set videoSrc on a slide. That is the whole
+   * task — see the commented third entry at the end of this array. src stays
+   * required on a video slide: it is the poster, and the fallback if the clip
+   * cannot be played.
+   *
+   * Recommended encode: 1920x1080, H.264/MP4, no audio track (the element is
+   * muted, so an audio track is pure download weight), 6-10s, seamless first and
+   * last frame, under about 3MB. Anything much heavier and mobile visitors pay
+   * for a background.
    */
   readonly slides: readonly HeroSlide[] = [
     {
@@ -303,10 +331,35 @@ export class HeroComponent implements OnInit, OnDestroy {
         fr: 'Couverture sur le terrain d’événements et de projets',
       },
     },
+    // A video slide, ready to switch on. No MP4 has been supplied yet, so it is
+    // commented out rather than shipped pointing at a 404 — uncomment it once
+    // public/assets/videos/hero/showreel-1.mp4 exists. Uncommenting it before the
+    // file is there breaks nothing: the poster shows and the timer advances the
+    // slide as normal.
+    //
+    // {
+    //   src: '/assets/images/hero/hero-slide-1.jpg',
+    //   videoSrc: '/assets/videos/hero/showreel-1.mp4',
+    //   title: { ar: '...', en: '...', fr: '...' },
+    //   caption: { ar: '...', en: '...', fr: '...' },
+    // },
   ];
 
   readonly currentSlide = signal(0);
-  readonly videoState = signal<VideoState>('probing');
+
+  /**
+   * Index of the slide whose clip has decoded and is on screen, or null. Drives
+   * the fade-in, and tells the auto-advance timer to stand down: while a clip is
+   * playing, its own 'ended' event decides when to move on.
+   */
+  readonly readyVideo = signal<number | null>(null);
+
+  /**
+   * Slides whose clip failed. Remembered for the life of the component so a
+   * missing or undecodable file is requested once, not every time its slide
+   * comes back round.
+   */
+  private readonly failedVideos = signal<ReadonlySet<number>>(new Set());
 
   /**
    * Set permanently once the visitor takes manual control of the carousel. Per
@@ -318,52 +371,86 @@ export class HeroComponent implements OnInit, OnDestroy {
   hovered = false;
 
   private slideTimer?: ReturnType<typeof setInterval>;
-  private videoProbeTimer?: ReturnType<typeof setTimeout>;
   private touchStartX = 0;
   private touchStartY = 0;
   private readonly reducedMotion = prefersReducedMotion();
 
-  constructor(private languageService: LanguageService) {}
+  constructor(readonly lang: LanguageService) {}
 
   ngOnInit() {
     if (this.reducedMotion) {
-      // No autoplaying video and no auto-advance when the visitor has asked the
-      // OS to reduce motion. The carousel stays fully usable by hand.
-      this.videoState.set('unavailable');
+      // No autoplaying clips and no auto-advance when the visitor has asked the
+      // OS to reduce motion — shouldRenderVideo() checks the same flag, so every
+      // slide is a still. The carousel stays fully usable by hand.
       this.paused.set(true);
       return;
     }
-
-    this.videoProbeTimer = setTimeout(() => {
-      if (this.videoState() === 'probing') this.onVideoUnavailable();
-    }, VIDEO_PROBE_TIMEOUT_MS);
 
     this.startAutoAdvance();
   }
 
   ngOnDestroy() {
     this.stopAutoAdvance();
-    if (this.videoProbeTimer) clearTimeout(this.videoProbeTimer);
   }
 
   // ── Video ──────────────────────────────────────────────────────────────────
 
-  onVideoReady(): void {
-    if (this.videoProbeTimer) clearTimeout(this.videoProbeTimer);
-    this.videoState.set('playing');
-    // The reel replaces the slideshow; stepping through stills behind a playing
-    // video would be wasted work.
-    this.stopAutoAdvance();
+  /**
+   * A clip is rendered only for the active slide: one download, one decode, and
+   * no offscreen <video> elements quietly buffering. Slides whose clip already
+   * failed, and every slide under prefers-reduced-motion, render as stills.
+   */
+  shouldRenderVideo(slide: HeroSlide, index: number): boolean {
+    return (
+      !!slide.videoSrc &&
+      index === this.currentSlide() &&
+      !this.reducedMotion &&
+      !this.failedVideos().has(index)
+    );
   }
 
-  onVideoUnavailable(): void {
-    if (this.videoProbeTimer) clearTimeout(this.videoProbeTimer);
-    this.videoState.set('unavailable');
+  onVideoReady(index: number): void {
+    // Guard against a late event from a clip whose slide has already moved on.
+    if (index !== this.currentSlide()) return;
+    this.readyVideo.set(index);
   }
 
-  /** Carousel controls are pointless while the reel is playing. */
+  onVideoError(index: number): void {
+    this.failedVideos.update((set) => new Set(set).add(index));
+    if (this.readyVideo() === index) this.readyVideo.set(null);
+  }
+
+  /**
+   * A clip finishing is what advances a video slide, instead of the 6s timer —
+   * otherwise a 9s clip would be cut off and a 3s one would sit on its last
+   * frame. When the visitor has paused, is hovering, or the tab is hidden, the
+   * clip replays in place instead: it must not steal a slide change from someone
+   * who asked the rotation to stop.
+   */
+  onVideoEnded(event: Event, index: number): void {
+    if (index !== this.currentSlide()) return;
+
+    const holding =
+      this.paused() || this.hovered || (typeof document !== 'undefined' && document.hidden);
+
+    if (holding) {
+      const el = event.target as HTMLVideoElement | null;
+      void el?.play().catch(() => {
+        /* A blocked replay is harmless: the poster is still underneath. */
+      });
+      return;
+    }
+
+    this.advance(1);
+  }
+
+  /**
+   * Chrome is about how many slides there are, not what they contain. It used to
+   * be hidden while the old single reel played, because there was nothing to step
+   * through then; now every clip is a slide in the same loop.
+   */
   showCarouselChrome(): boolean {
-    return this.videoState() !== 'playing' && this.slides.length > 1;
+    return this.slides.length > 1;
   }
 
   // ── Carousel ───────────────────────────────────────────────────────────────
@@ -374,7 +461,8 @@ export class HeroComponent implements OnInit, OnDestroy {
     this.slideTimer = setInterval(() => {
       if (this.paused() || this.hovered) return;
       if (typeof document !== 'undefined' && document.hidden) return;
-      if (this.videoState() === 'playing') return;
+      // A clip that is actually on screen advances itself when it ends.
+      if (this.readyVideo() === this.currentSlide()) return;
       this.advance(1);
     }, SLIDE_INTERVAL_MS);
   }
@@ -388,6 +476,9 @@ export class HeroComponent implements OnInit, OnDestroy {
 
   private advance(step: number): void {
     const n = this.slides.length;
+    // Cleared first: the outgoing slide's clip is about to be torn out of the
+    // DOM, and leaving readyVideo pointing at it would freeze the timer.
+    this.readyVideo.set(null);
     this.currentSlide.set((this.currentSlide() + step + n) % n);
   }
 
@@ -403,6 +494,7 @@ export class HeroComponent implements OnInit, OnDestroy {
 
   goTo(index: number, userInitiated = false): void {
     if (userInitiated) this.takeManualControl();
+    this.readyVideo.set(null);
     this.currentSlide.set(index);
   }
 
@@ -427,8 +519,8 @@ export class HeroComponent implements OnInit, OnDestroy {
   onCarouselKeydown(event: KeyboardEvent): void {
     // Left/right are physical directions, so they must be mapped through the
     // writing direction: in Arabic, ArrowLeft means "forward".
-    const forwardKey = this.languageService.isRTL ? 'ArrowLeft' : 'ArrowRight';
-    const backKey = this.languageService.isRTL ? 'ArrowRight' : 'ArrowLeft';
+    const forwardKey = this.lang.isRTL ? 'ArrowLeft' : 'ArrowRight';
+    const backKey = this.lang.isRTL ? 'ArrowRight' : 'ArrowLeft';
 
     switch (event.key) {
       case forwardKey:
@@ -466,7 +558,7 @@ export class HeroComponent implements OnInit, OnDestroy {
     if (Math.abs(dx) < SWIPE_THRESHOLD_PX || Math.abs(dx) <= Math.abs(dy)) return;
 
     const swipedLeft = dx < 0;
-    const forward = this.languageService.isRTL ? !swipedLeft : swipedLeft;
+    const forward = this.lang.isRTL ? !swipedLeft : swipedLeft;
     forward ? this.next(true) : this.prev(true);
   }
 
@@ -484,27 +576,9 @@ export class HeroComponent implements OnInit, OnDestroy {
     return this.translate('hero.title');
   }
 
-  getTrustIndicators() {
-    const currentLang = this.languageService.getCurrentLanguage();
-    const indicators = {
-      ar: [
-        { number: '100+', label: 'مشروع مُنجز' },
-        { number: '50+', label: 'عميل سعيد' },
-        { number: '10+', label: 'سنوات خبرة' },
-      ],
-      en: [
-        { number: '100+', label: 'Projects Done' },
-        { number: '50+', label: 'Happy Clients' },
-        { number: '10+', label: 'Years Experience' },
-      ],
-      fr: [
-        { number: '100+', label: 'Projets Réalisés' },
-        { number: '50+', label: 'Clients Satisfaits' },
-        { number: '10+', label: "Années d'Expérience" },
-      ],
-    };
-    return indicators[currentLang as keyof typeof indicators];
-  }
+  // Verified figures only — see stats.data.ts for the source of each.
+  readonly clientResults = CLIENT_RESULTS;
+  readonly statsSource = STATS_SOURCE;
 
   goToSection(sectionId: string) {
     // Shared helper: measures the real header height instead of assuming 80px,
@@ -513,18 +587,18 @@ export class HeroComponent implements OnInit, OnDestroy {
   }
 
   translate(key: string): string {
-    return this.languageService.translate(key);
+    return this.lang.translate(key);
   }
 
   t(text: I18nText): string {
-    return this.languageService.t(text);
+    return this.lang.t(text);
   }
 
   trackByElement(index: number, element: any): number {
     return element.id;
   }
 
-  trackByTrust(index: number, trust: any): string {
-    return trust.number;
+  trackByStat(_: number, stat: Stat): string {
+    return stat.value;
   }
 }

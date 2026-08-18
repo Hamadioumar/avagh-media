@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
 import { scrollToSection } from '../../services/motion';
-import { DEPARTMENTS, TEAM } from '../../data/team.data';
+import { DEPARTMENTS, TEAM, TEAM_SIZE } from '../../data/team.data';
 import { Department, TeamMember } from '../../models/team';
 
 interface DepartmentGroup {
@@ -68,8 +68,8 @@ interface DepartmentGroup {
                       [src]="photoPath(member)"
                       [alt]="member.name"
                       class="member-image"
-                      width="150"
-                      height="150"
+                      width="1200"
+                      height="800"
                       loading="lazy"
                       decoding="async"
                       (error)="onPhotoError(member)"
@@ -212,26 +212,22 @@ export class TeamsComponent {
     return this.lang.translate(key);
   }
 
+  /**
+   * The only team figure we can evidence (remarks doc items 10 and 12).
+   *
+   * Was "14+ experts / 100+ projects completed / 95% client satisfaction". The last
+   * two had no source and are gone; the first was wrong in a subtler way — "14+"
+   * was typed by hand and never rechecked. It now reads a plain 14 and comes from
+   * TEAM_SIZE, so it tracks the roster automatically.
+   */
   getTeamStats() {
     const currentLang = this.lang.getCurrentLanguage();
-    const stats = {
-      ar: [
-        { number: '14+', label: 'خبير محترف' },
-        { number: '100+', label: 'مشروع منجز' },
-        { number: '95%', label: 'رضا العملاء' },
-      ],
-      en: [
-        { number: '14+', label: 'Professional Experts' },
-        { number: '100+', label: 'Projects Completed' },
-        { number: '95%', label: 'Client Satisfaction' },
-      ],
-      fr: [
-        { number: '14+', label: 'Experts Professionnels' },
-        { number: '100+', label: 'Projets Réalisés' },
-        { number: '95%', label: 'Satisfaction Clients' },
-      ],
+    const labels = {
+      ar: 'عضو في الفريق',
+      en: 'Team Members',
+      fr: "Membres de l'Équipe",
     };
-    return stats[currentLang as keyof typeof stats];
+    return [{ number: String(TEAM_SIZE), label: labels[currentLang as keyof typeof labels] }];
   }
 
   getCtaTitle(): string {
@@ -258,8 +254,8 @@ export class TeamsComponent {
     const currentLang = this.lang.getCurrentLanguage();
     const texts = {
       ar: 'انضم إلينا',
-      en: 'Join Us',
-      fr: 'Nous Rejoindre',
+      en: 'Join us',
+      fr: 'Nous rejoindre',
     };
     return texts[currentLang as keyof typeof texts];
   }
@@ -268,7 +264,7 @@ export class TeamsComponent {
     const currentLang = this.lang.getCurrentLanguage();
     const texts = {
       ar: 'اعرف المزيد',
-      en: 'Learn More',
+      en: 'Learn more',
       fr: 'En savoir plus',
     };
     return texts[currentLang as keyof typeof texts];

@@ -48,15 +48,20 @@ import { scrollBehavior } from '../../services/motion';
                   <span>{{ feature }}</span>
                 </li>
               </ul>
-              
-              <div class="service-metrics" *ngIf="service.metrics">
-                <div 
-                  class="metric-item" 
-                  *ngFor="let metric of service.metrics; trackBy: trackByMetric">
-                  <span class="metric-value">{{ metric.value }}</span>
-                  <span class="metric-label">{{ metric.label }}</span>
-                </div>
-              </div>
+
+              <!--
+                A per-service metrics row used to sit here: "200+ identities /
+                98% client satisfaction" and eleven more like it. None had a
+                source, so remarks doc items 10 and 12 take them off the site.
+
+                The markup went with them rather than staying behind an *ngIf.
+                An empty row would have left every card with a gap where the
+                numbers were, and a dormant template is an invitation to refill
+                it with made-up figures. When the client sends real per-service
+                numbers, restore 'metrics' on the service objects below and this
+                row with it — the .service-metrics styles are still in
+                services.scss for exactly that.
+              -->
             </div>
             
             <footer class="card-footer">
@@ -118,10 +123,6 @@ export class ServicesComponent implements OnInit {
             'تصميم الأظرف',
             'البوسترات الإعلانية',
             'جميع المطبوعات المؤسسية'
-          ],
-          metrics: [
-            { value: '200+', label: 'هوية مصممة' },
-            { value: '98%', label: 'رضا العملاء' }
           ]
         },
         {
@@ -136,10 +137,6 @@ export class ServicesComponent implements OnInit {
             'بناء استراتيجيات نشر مدروسة',
             'تعزيز التفاعل مع الجمهور',
             'زيادة ولاء العملاء'
-          ],
-          metrics: [
-            { value: '500+', label: 'محتوى منشور' },
-            { value: '150K+', label: 'متابع نشط' }
           ]
         },
         {
@@ -154,10 +151,6 @@ export class ServicesComponent implements OnInit {
             'فيديوهات تجسد هوية العلامة',
             'توصيل الرسالة بفعالية',
             'محتوى بصري جذاب'
-          ],
-          metrics: [
-            { value: '300+', label: 'تصميم غرافيكي' },
-            { value: '150+', label: 'فيديو غرافيك' }
           ]
         },
         {
@@ -172,10 +165,6 @@ export class ServicesComponent implements OnInit {
             'المؤثرات الصوتية',
             'محتوى تفاعلي جذاب',
             'رسالة فعالة ومؤثرة'
-          ],
-          metrics: [
-            { value: '100+', label: 'رسوم متحركة' },
-            { value: '95%', label: 'معدل التفاعل' }
           ]
         },
         {
@@ -190,10 +179,6 @@ export class ServicesComponent implements OnInit {
             'إنتاج فيديو متكامل',
             'تصميم إبداعي مؤثر',
             'توصيل الرسالة للجمهور المستهدف'
-          ],
-          metrics: [
-            { value: '100+', label: 'تقرير إعلامي' },
-            { value: '50+', label: 'حملة دعائية' }
           ]
         },
         {
@@ -208,10 +193,6 @@ export class ServicesComponent implements OnInit {
             'إدارة البرامج التلفزيونية',
             'إجراء استطلاعات الرأي',
             'تنظيم المؤتمرات الصحفية'
-          ],
-          metrics: [
-            { value: '50+', label: 'فعالية منظمة' },
-            { value: '30+', label: 'استشارة استراتيجية' }
           ]
         }
       ],
@@ -228,10 +209,6 @@ export class ServicesComponent implements OnInit {
             'Envelope Design',
             'Advertising Posters',
             'All Corporate Publications'
-          ],
-          metrics: [
-            { value: '200+', label: 'Identities Designed' },
-            { value: '98%', label: 'Client Satisfaction' }
           ]
         },
         {
@@ -246,10 +223,6 @@ export class ServicesComponent implements OnInit {
             'Strategic Publishing Plans',
             'Audience Engagement Enhancement',
             'Customer Loyalty Building'
-          ],
-          metrics: [
-            { value: '500+', label: 'Published Content' },
-            { value: '150K+', label: 'Active Followers' }
           ]
         },
         {
@@ -264,10 +237,6 @@ export class ServicesComponent implements OnInit {
             'Videos Embodying Brand Identity',
             'Effective Message Delivery',
             'Attractive Visual Content'
-          ],
-          metrics: [
-            { value: '300+', label: 'Graphic Designs' },
-            { value: '150+', label: 'Video Graphics' }
           ]
         },
         {
@@ -282,10 +251,6 @@ export class ServicesComponent implements OnInit {
             'Sound Effects',
             'Engaging Interactive Content',
             'Effective Impactful Message'
-          ],
-          metrics: [
-            { value: '100+', label: 'Motion Graphics' },
-            { value: '95%', label: 'Engagement Rate' }
           ]
         },
         {
@@ -300,10 +265,6 @@ export class ServicesComponent implements OnInit {
             'Comprehensive Video Production',
             'Creative Impactful Design',
             'Targeted Audience Messaging'
-          ],
-          metrics: [
-            { value: '100+', label: 'Media Reports' },
-            { value: '50+', label: 'Promotional Campaigns' }
           ]
         },
         {
@@ -318,10 +279,6 @@ export class ServicesComponent implements OnInit {
             'TV Program Management',
             'Opinion Poll Conducting',
             'Press Conference Organization'
-          ],
-          metrics: [
-            { value: '50+', label: 'Events Organized' },
-            { value: '30+', label: 'Strategic Consultations' }
           ]
         }
       ],
@@ -338,10 +295,6 @@ export class ServicesComponent implements OnInit {
             'Design d\'Enveloppes',
             'Affiches Publicitaires',
             'Toutes Publications Corporatives'
-          ],
-          metrics: [
-            { value: '200+', label: 'Identités Conçues' },
-            { value: '98%', label: 'Satisfaction Clients' }
           ]
         },
         {
@@ -356,10 +309,6 @@ export class ServicesComponent implements OnInit {
             'Plans de Publication Stratégiques',
             'Amélioration de l\'Engagement',
             'Fidélisation de la Clientèle'
-          ],
-          metrics: [
-            { value: '500+', label: 'Contenus Publiés' },
-            { value: '150K+', label: 'Abonnés Actifs' }
           ]
         },
         {
@@ -374,10 +323,6 @@ export class ServicesComponent implements OnInit {
             'Vidéos Incarnant l\'Identité de Marque',
             'Transmission Efficace du Message',
             'Contenu Visuel Attractif'
-          ],
-          metrics: [
-            { value: '300+', label: 'Designs Graphiques' },
-            { value: '150+', label: 'Vidéo Graphics' }
           ]
         },
         {
@@ -392,10 +337,6 @@ export class ServicesComponent implements OnInit {
             'Effets Sonores',
             'Contenu Interactif Engageant',
             'Message Efficace et Percutant'
-          ],
-          metrics: [
-            { value: '100+', label: 'Motion Graphics' },
-            { value: '95%', label: 'Taux d\'Engagement' }
           ]
         },
         {
@@ -410,10 +351,6 @@ export class ServicesComponent implements OnInit {
             'Production Vidéo Complète',
             'Design Créatif Percutant',
             'Messagerie Ciblée pour le Public'
-          ],
-          metrics: [
-            { value: '100+', label: 'Reportages Médias' },
-            { value: '50+', label: 'Campagnes Promotionnelles' }
           ]
         },
         {
@@ -428,10 +365,6 @@ export class ServicesComponent implements OnInit {
             'Gestion de Programmes TV',
             'Réalisation de Sondages d\'Opinion',
             'Organisation de Conférences de Presse'
-          ],
-          metrics: [
-            { value: '50+', label: 'Événements Organisés' },
-            { value: '30+', label: 'Consultations Stratégiques' }
           ]
         }
       ]
@@ -443,7 +376,7 @@ export class ServicesComponent implements OnInit {
     const currentLang = this.languageService.getCurrentLanguage();
     const texts = {
       ar: 'اعرف المزيد',
-      en: 'Learn More',
+      en: 'Learn more',
       fr: 'En savoir plus'
     };
     return texts[currentLang as keyof typeof texts];
@@ -472,9 +405,9 @@ export class ServicesComponent implements OnInit {
   getCtaButtonText(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const texts = {
-      ar: 'تحدث معنا',
-      en: 'Talk to Us',
-      fr: 'Parlons-en'
+      ar: 'تواصل معنا',
+      en: 'Contact us',
+      fr: 'Nous contacter'
     };
     return texts[currentLang as keyof typeof texts];
   }
@@ -521,7 +454,4 @@ export class ServicesComponent implements OnInit {
     return feature;
   }
 
-  trackByMetric(index: number, metric: any): string {
-    return metric.label;
-  }
 }

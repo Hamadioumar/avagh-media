@@ -248,6 +248,20 @@
     color: var(--color-text-secondary);
     margin: 0;
     line-height: var(--line-height-relaxed);
+    // Flex + gap for the two-span values (the business hours). A margin would
+    // have been wrong: the LTR span carries dir="ltr", so margin-inline-start
+    // resolves against ITS direction, not the paragraph's, and the gap would
+    // land on the wrong side of the label in Arabic. Flex gap is just spacing
+    // between items, so it is correct in both directions. Harmless on the
+    // single-span values.
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15em 0.4em;
+  }
+
+  // Its two digit groups must never wrap apart, or the isolation buys nothing.
+  .value-ltr {
+    white-space: nowrap;
   }
 }
 

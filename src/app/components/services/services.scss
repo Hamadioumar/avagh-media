@@ -534,6 +534,11 @@
   color: var(--color-text-primary);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
+  // Explicit, because a <button> does not inherit the page font size: with no
+  // declaration it fell back to the UA default and rendered at 13.33px, against
+  // 16px on every other section CTA. That is the sort of drift remarks doc item
+  // 17 is about, and it is invisible until the buttons are measured side by side.
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
   cursor: pointer;
   transition: all var(--timing-normal) var(--easing-smooth);

@@ -74,8 +74,8 @@ export class LanguageService {
     },
     'nav.contact': {
       ar: 'تواصل معنا',
-      en: 'Get in Touch',
-      fr: 'Contactez-nous',
+      en: 'Contact us',
+      fr: 'Nous contacter',
     },
     'nav.team': {
       ar: 'الفريق',

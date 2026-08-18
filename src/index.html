@@ -11,11 +11,18 @@
 
     <!-- Brand fonts. Loaded here rather than via @import in styles.scss so the
          browser can start fetching them without waiting for styles.css.
-         Cairo = Arabic, Poppins = Latin. Only the weights actually used. -->
+         Cairo = Arabic, Poppins = Latin. Only the weights actually used.
+
+         Cairo 500 was missing while Poppins 500 was present, and the site does
+         use weight 500 (--font-weight-medium: nav links, stat labels). With 400
+         and 600 available and 500 requested, the CSS font-matching algorithm
+         falls back rather than synthesising — so those strings rendered a step
+         lighter in Arabic than in English or French. Remarks doc item 9 is about
+         exactly that kind of inconsistency. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 

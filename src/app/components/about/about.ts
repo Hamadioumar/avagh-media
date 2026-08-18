@@ -1,5 +1,8 @@
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { YEARS_ACTIVE } from '../../data/stats.data';
+import { TEAM_SIZE } from '../../data/team.data';
 import { LanguageService } from '../../services/language.service';
 import { scrollBehavior } from '../../services/motion';
 
@@ -82,31 +85,67 @@ interface CompanyValue {
             <div class="visual-container">
               
               <!--
-                Feature image card.
+                'Our Vision' video (remarks doc item 6).
 
-                This used to present itself as a video player: a play button, a
-                "2:30" duration and an "exclusive" badge, over a remote Unsplash
-                stock photo — while playVideo() only wrote to the console, so
-                clicking it did nothing. That is exactly the kind of detail the
-                client's remark 3 is about, so it is now an honest still image
-                using our own photography.
+                THREE THINGS THIS BOX HAS BEEN
+                1. A fake player: a play button, a "2:30" duration and an
+                   "exclusive" badge over a remote Unsplash stock photo, with a
+                   playVideo() that only wrote to the console. Clicking did
+                   nothing.
+                2. An honest still, once that was removed — our own photograph,
+                   no play button, no promise.
+                3. This: a real video. The client supplied
+                   youtu.be/ERDT2BnGUjo, so the play button means something
+                   again.
 
-                Remark 2 also asks for the word حصري to be removed from
-                picture/video placeholders; the badge that carried it is gone.
+                WHY A FACADE RATHER THAN AN IFRAME
+                An <iframe> in the page contacts Google on every page load,
+                whether or not anyone watches — a third-party connection, cookies
+                on the non-nocookie host, and a few hundred KB of player, all
+                spent on the majority of visitors who never press play. So the box
+                is a button over one of our own images until it is clicked, and
+                the player is created only then. The poster is our file, not
+                i.ytimg.com, so there is no Google request at all before the
+                click. That is verifiable: watch the network panel.
 
-                When hero-loop.mp4 ships, this can become a real "watch the reel"
-                control that scrolls to #home.
+                It also degrades honestly. If Google is blocked or unreachable,
+                what fails is a player the visitor asked for — not the page.
               -->
-              <figure class="video-card">
-                <div class="video-background">
-                  <img
-                    src="/assets/images/school_charity/school-charity-3.jpeg"
-                    [alt]="getVideoTitle()"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div class="video-overlay"></div>
-                </div>
+              <figure class="video-card" [class.is-playing]="videoPlaying()">
+                <!-- Spans, not divs: only phrasing content is valid in a button. -->
+                <button
+                  *ngIf="!videoPlaying()"
+                  type="button"
+                  class="video-facade"
+                  (click)="playVideo()"
+                  [attr.aria-label]="getVideoPlayLabel()"
+                >
+                  <span class="video-background">
+                    <img
+                      src="/assets/images/school_charity/school-charity-3.jpeg"
+                      [alt]="getVideoTitle()"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="video-overlay"></span>
+                  </span>
+
+                  <span class="video-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                </button>
+
+                <iframe
+                  *ngIf="videoPlaying()"
+                  class="video-frame"
+                  [src]="embedUrl"
+                  [title]="getVideoTitle()"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
 
                 <figcaption class="video-content">
                   <div class="video-info">
@@ -115,7 +154,7 @@ interface CompanyValue {
                   </div>
                 </figcaption>
               </figure>
-              
+
               <!-- Floating Elements -->
               <div class="floating-elements" aria-hidden="true">
                 <div class="floating-element element-1">
@@ -199,7 +238,33 @@ interface CompanyValue {
 })
 export class AboutComponent implements OnInit {
   
+  // inject(), not a constructor parameter: a parameter property is assigned
+  // AFTER field initializers run, so embedUrl below could not use it.
+  private readonly sanitizer = inject(DomSanitizer);
+
   constructor(private languageService: LanguageService) {}
+
+  // ── 'Our Vision' video (remarks doc item 6) ────────────────────────────────
+
+  /** False until the visitor asks for the video. See the template for why. */
+  readonly videoPlaying = signal(false);
+
+  /**
+   * youtube-nocookie.com, not youtube.com: the no-cookie host does not set
+   * tracking cookies until playback actually starts.
+   *
+   * bypassSecurityTrustResourceUrl is required because Angular refuses to bind a
+   * plain string to iframe[src]. It is safe here for the reason that rule exists
+   * to check: the URL is a constant in this file, with no interpolated input.
+   */
+  readonly embedUrl: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+    'https://www.youtube-nocookie.com/embed/ERDT2BnGUjo' +
+      '?autoplay=1&rel=0&modestbranding=1&playsinline=1',
+  );
+
+  playVideo(): void {
+    this.videoPlaying.set(true);
+  }
 
   ngOnInit() {
     // Initialize component
@@ -219,67 +284,61 @@ export class AboutComponent implements OnInit {
     return descriptions[currentLang as keyof typeof descriptions];
   }
 
+  /**
+   * Verified company facts only (remarks doc items 10-12).
+   *
+   * Previously "100+ projects / 50+ satisfied clients / 10+ years", none of which
+   * had a source and the last of which was wrong — item 11 states AVAGH MEDIA was
+   * established at the end of 2023. Only figures that can be evidenced remain:
+   * years active, and the team size derived from the roster itself so it cannot
+   * drift the way "14+" did.
+   *
+   * The reach and production figures live in the hero as an attributed TTV block;
+   * they are deliberately not repeated here as anonymous company totals.
+   */
   getLocalizedStats(): CompanyStat[] {
     const currentLang = this.languageService.getCurrentLanguage();
     const stats = {
       ar: [
-        { 
-          number: '100+', 
-          label: 'مشروع منجز',
-          description: 'مشاريع متنوعة في الإعلام والتسويق',
-          icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
-        },
-        { 
-          number: '50+', 
-          label: 'عميل راض',
-          description: 'شركات ومؤسسات أوكلت إلينا ثقتها',
-          icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
-        },
-        { 
-          number: '10+', 
-          label: 'سنوات خبرة',
-          description: 'خبرة متراكمة في السوق المحلي والإقليمي',
+        {
+          number: YEARS_ACTIVE,
+          label: 'سنوات من العمل',
+          description: 'تأسست آفاق ميديا في نهاية 2023',
           icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'
+        },
+        {
+          number: String(TEAM_SIZE),
+          label: 'عضو في الفريق',
+          description: 'فريق متعدد التخصصات في التحرير والتسويق والتقنية',
+          icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
         }
       ],
       en: [
-        { 
-          number: '100+', 
-          label: 'Projects Completed',
-          description: 'Diverse projects in media and marketing',
-          icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
-        },
-        { 
-          number: '50+', 
-          label: 'Satisfied Clients',
-          description: 'Companies and institutions that trusted us',
-          icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
-        },
-        { 
-          number: '10+', 
-          label: 'Years Experience',
-          description: 'Accumulated experience in local and regional markets',
+        {
+          number: YEARS_ACTIVE,
+          label: 'Years Active',
+          description: 'AVAGH MEDIA was established at the end of 2023',
           icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'
+        },
+        {
+          number: String(TEAM_SIZE),
+          label: 'Team Members',
+          description: 'A multidisciplinary team across editorial, marketing and technical',
+          icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
         }
       ],
       fr: [
-        { 
-          number: '100+', 
-          label: 'Projets Réalisés',
-          description: 'Projets diversifiés en médias et marketing',
-          icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
-        },
-        { 
-          number: '50+', 
-          label: 'Clients Satisfaits',
-          description: 'Entreprises et institutions qui nous ont fait confiance',
-          icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
-        },
-        { 
-          number: '10+', 
-          label: 'Années d\'Expérience',
-          description: 'Expérience accumulée sur les marchés locaux et régionaux',
+        {
+          number: YEARS_ACTIVE,
+          label: "Années d'Activité",
+          description: 'AVAGH MEDIA a été créée fin 2023',
           icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'
+        },
+        {
+          number: String(TEAM_SIZE),
+          label: "Membres de l'Équipe",
+          description: 'Une équipe pluridisciplinaire : édition, marketing et technique',
+          icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'
         }
       ]
     };
@@ -369,6 +428,20 @@ export class AboutComponent implements OnInit {
     return subtitles[currentLang as keyof typeof subtitles];
   }
 
+  /**
+   * Label for the facade button. The button contains only an image and an icon,
+   * so without this a screen reader announces it as an unnamed button.
+   */
+  getVideoPlayLabel(): string {
+    const currentLang = this.languageService.getCurrentLanguage();
+    const labels = {
+      ar: 'تشغيل الفيديو: ' + this.getVideoTitle(),
+      en: 'Play video: ' + this.getVideoTitle(),
+      fr: 'Lire la vidéo : ' + this.getVideoTitle(),
+    };
+    return labels[currentLang as keyof typeof labels];
+  }
+
   // NOTE: getVideoDuration() ('2:30') and getBadgeText() ('حصري' / 'Exclusive' /
   // 'Exclusif') were removed with the fake video player. The Arabic badge text is
   // the one remark 2 asks to be taken off picture/video placeholders.
@@ -438,9 +511,9 @@ export class AboutComponent implements OnInit {
   getPrimaryCtaText(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const texts = {
-      ar: 'تحدث معنا',
-      en: 'Talk to Us',
-      fr: 'Parlons-en'
+      ar: 'تواصل معنا',
+      en: 'Contact us',
+      fr: 'Nous contacter'
     };
     return texts[currentLang as keyof typeof texts];
   }
@@ -448,9 +521,9 @@ export class AboutComponent implements OnInit {
   getSecondaryCtaText(): string {
     const currentLang = this.languageService.getCurrentLanguage();
     const texts = {
-      ar: 'استكشف خدماتنا',
-      en: 'Explore Services',
-      fr: 'Explorer nos Services'
+      ar: 'اكتشف خدماتنا',
+      en: 'Discover our services',
+      fr: 'Découvrir nos services'
     };
     return texts[currentLang as keyof typeof texts];
   }
