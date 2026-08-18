@@ -26,8 +26,11 @@
       rel="stylesheet"
     />
 
-    <!-- Required by <mat-icon> in teams.ts. Remove once that is replaced. -->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <!-- The Material Icons stylesheet that sat here has been removed. Its own
+         comment said "Required by <mat-icon> in teams.ts. Remove once that is
+         replaced" — that <mat-icon> is inline SVG now, so the font was being
+         fetched on every page load for nothing: a render-blocking request to a
+         third party, for an icon set no element referenced. -->
   </head>
   <body>
     <app-root></app-root>

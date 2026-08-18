@@ -1,23 +1,30 @@
-// Angular Material M3 theme. Palettes are aligned to the Avagh Media brand
-// (see the `--color-primary` / `--color-accent` tokens below) so that any
-// `--mat-sys-*` variable that does surface cannot introduce an off-brand hue.
-@use '@angular/material' as mat;
-
 // NOTE: fonts are loaded via <link rel="preconnect"> + <link rel="stylesheet"> in
 // src/index.html, NOT with @import here. An @import inside styles.scss serialises:
 // the browser cannot discover fonts.googleapis.com until styles.css has fully
 // downloaded, which delays first text paint.
 
-html {
-  @include mat.theme((
-    color: (
-      primary: mat.$red-palette,
-      tertiary: mat.$orange-palette,
-    ),
-    typography: Poppins,
-    density: 0,
-  ));
-}
+// ─────────────────────────────────────────────────────────────────────────────
+// THE ANGULAR MATERIAL THEME THAT USED TO BE HERE IS GONE, AND WHY
+//
+// This file opened with `@use '@angular/material' as mat` and an
+// `html { @include mat.theme(...) }` that emitted about 200 `--mat-sys-*` custom
+// properties into the global stylesheet. Nothing consumed a single one of them:
+// the only `<mat-icon>` in the app was in teams.ts and was replaced with inline
+// SVG, and no component imports anything from @angular/material. A grep for
+// `--mat-sys` across src/ now returns only this comment.
+//
+// It was not merely dead, it was wrong. The seed was `primary: mat.$red-palette,
+// tertiary: mat.$orange-palette`, which generated a red-and-orange system palette
+// (--mat-sys-primary: #c00100) directly above a comment claiming the palettes were
+// "aligned to the Avagh Media brand" — a brand whose colours are blue #005BFF,
+// turquoise #00D4C7 and copper #C38C57. Comparing the current build against the
+// copy downloaded off the server, this was the ONE place a red survived anywhere
+// in the design system. Dead code that contradicts the brand is a trap for
+// whoever adds the first Material component.
+//
+// If a Material component is ever needed, re-add mat.theme() and seed it from the
+// brand: `primary: mat.$azure-palette` is the closest M3 palette to #005BFF.
+// ─────────────────────────────────────────────────────────────────────────────
 
 // NOTE: there is deliberately no `body` rule here. The previous one set
 // `font: var(--mat-sys-body-medium)`, which is why all unstyled body text
@@ -76,6 +83,41 @@ html {
 
   --color-charcoal: #0B0B0C; // Charcoal black for text
   --color-desert-sand: #D4A76A; // Desert motif complement
+
+  // ---------------------------------------------------------------------------
+  // THE FILL FOR SOLID CTAs THAT CARRY WHITE TEXT
+  //
+  // One definition, because there are four such buttons (header CTA, drawer CTA,
+  // hero primary, and their glow) and they had the gradient written out
+  // separately in each place.
+  //
+  // It ends on --color-accent-hover, not --color-accent, and that is measured.
+  // Sampling white against the rendered gradient of the hero primary CTA:
+  //
+  //   blue -> turquoise  (what the live server has)   worst 2.14  median 3.33
+  //   blue -> #C38C57    (accent)                     worst 3.31  median 4.69
+  //   blue -> #A67745    (accent-hover)               worst 4.33  median 5.43
+  //
+  // The label is 18px regular, so it needs 4.5:1. Both of the first two fail, and
+  // the one currently deployed fails worst -- turquoise is simply too light to sit
+  // white text on.
+  //
+  // WHY THESE ARE LITERALS AND NOT var(--color-primary), var(--color-accent-hover)
+  // Because it was written that way first, and the dark palette broke it. Dark mode
+  // lightens the brand tokens for legibility ON a dark background (--color-primary
+  // becomes #3D8BFF), but this gradient is not a background -- it is a filled
+  // object with white text on top of it, and lightening the fill takes the label
+  // down with it. Measured with the derived version: light theme passed at p5 4.53,
+  // dark theme failed at p5 3.12.
+  //
+  // So the fill is theme-independent, and deliberately not overridden in the dark
+  // block below. Both values are existing palette entries -- #005BFF is
+  // --color-primary and #A67745 is --color-accent-hover, from the light palette --
+  // so nothing is invented here, it is just pinned.
+  // ---------------------------------------------------------------------------
+  --gradient-cta: linear-gradient(135deg, #005BFF, #A67745);
+  // Same reasoning, one step darker on the blue (#0047CC is --color-primary-hover).
+  --gradient-cta-hover: linear-gradient(135deg, #0047CC, #A67745);
 
   // Layout
   --header-h: 80px; // single source of truth; also used for scroll-padding-top

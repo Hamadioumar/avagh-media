@@ -600,7 +600,7 @@
   
   // Enhanced primary button - "Contact Us" with high prominence
   &.btn-primary {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    background: var(--gradient-cta);
     color: #ffffff;
     box-shadow: 0 8px 32px rgba(0, 91, 255, 0.35), 0 4px 16px rgba(195, 140, 87, 0.25);
     // Both hero CTAs share this padding + font-size so neither visually
@@ -620,7 +620,7 @@
       left: -2px;
       right: -2px;
       bottom: -2px;
-      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      background: var(--gradient-cta);
       border-radius: inherit;
       filter: blur(12px);
       opacity: 0;
@@ -629,7 +629,7 @@
     }
 
     &:hover:not(:disabled) {
-      background: linear-gradient(135deg, var(--color-primary-hover), var(--color-accent-hover));
+      background: var(--gradient-cta-hover);
       // translateY only — scale() on a button containing text softens the glyphs.
       transform: translateY(-4px);
       box-shadow: 0 12px 48px rgba(0, 91, 255, 0.45), 0 6px 24px rgba(195, 140, 87, 0.35);

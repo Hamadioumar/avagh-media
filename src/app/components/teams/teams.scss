@@ -347,21 +347,11 @@
   font-weight: 600;
 }
 
-.member-badge {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 40px;
-  height: 40px;
-  background: linear-gradient(135deg, #f59e0b, #ef4444);
-  border-radius: var(--radius-full);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  z-index: 10;
-  animation: pulse 2s 3; // motion policy: 3 iterations, not infinite — a hint, then it settles
-}
+// NOTE: a second, conflicting `.member-badge` rule used to sit here, 40x40 with a
+// heavier shadow. Both were top-level, so the later one below simply won on
+// width, height and box-shadow, and all this block actually contributed was
+// `z-index: 10` — which has been folded into the surviving rule. Two definitions
+// of one badge is how you end up "fixing" the copy that is not rendering.
 .member-card {
   background: var(--glass-background);
   backdrop-filter: var(--glass-backdrop);
@@ -439,15 +429,24 @@
 .member-badge {
   position: absolute;
   top: -8px;
-  right: -8px;
+  // Logical, not `right`: the badge marks the leadership cards and belongs at the
+  // same corner relative to the reading direction, so it mirrors in Arabic like
+  // the rest of the layout does.
+  inset-inline-end: -8px;
   width: 32px;
   height: 32px;
+  // Amber to red. Off the brand palette, but this is what the live site has
+  // always used for the star badge, so it is left alone: the ask was to restore
+  // the previous theming, not to redesign details nobody has raised.
   background: linear-gradient(135deg, #f59e0b, #ef4444);
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  // Folded in from the duplicate rule that used to sit above: the badge overhangs
+  // .member-avatar and must paint over it.
+  z-index: 10;
   animation: pulse 2s 3; // motion policy: 3 iterations, not infinite — a hint, then it settles
   transition: all 0.4s ease;
 

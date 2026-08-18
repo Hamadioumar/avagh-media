@@ -148,7 +148,7 @@
   }
 
   &.cta {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    background: var(--gradient-cta);
     color: white;
     font-weight: 600;
     margin-inline-start: 0.5rem;
@@ -168,7 +168,7 @@
 
     &:hover,
     &:focus {
-      background: linear-gradient(135deg, var(--color-primary-hover), var(--color-accent-hover));
+      background: var(--gradient-cta-hover);
       color: white;
       transform: translateY(-1px);
       box-shadow: 0 6px 16px rgba(0, 71, 204, 0.4);
@@ -659,7 +659,7 @@
   }
 
   &.cta {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    background: var(--gradient-cta);
     color: white;
     font-weight: 600;
     margin: 1rem 2rem;
@@ -677,7 +677,7 @@
 
     &:hover,
     &:focus {
-      background: linear-gradient(135deg, var(--color-primary-hover), var(--color-accent-hover));
+      background: var(--gradient-cta-hover);
       color: white;
       transform: translateX(0) scale(1.02);
       box-shadow: 0 6px 20px rgba(0, 71, 204, 0.3);
